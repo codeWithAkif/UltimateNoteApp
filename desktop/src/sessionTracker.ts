@@ -3,7 +3,7 @@
 // yazımlar onu bozuyor): ilk kayıt öncesi not içeriği (baseline) saklanır, oturum bitince baseline ile güncel içerik karşılaştırılır.
 // Yapay zekâ yok: cümleler kural tabanlıdır. Tüm işlevler saftır (ağ/disk yok), yalnızca load/save yardımcıları localStorage kullanır.
 
-import { PROJECT_TAG_REGEX } from './quickSlots';
+import { PROJECT_TAG_REGEX, isNestedUnderProjeler } from './quickSlots';
 import { PROJECT_KICKOFF_CHECKLIST } from './projectTemplate';
 import { MINUTE, MIN_ACTIVE_ONLY_MIN, type Run } from './activityLog';
 
@@ -473,7 +473,7 @@ export const projectContextFrom = (notes: { name: string; path: string; type: st
   const projectBySlug: Record<string, string> = {};
   notes.forEach(n => {
     if (n.type !== 'note' || n.path.split('/').some(seg => seg.startsWith('.'))) return;
-    if (!PROJECT_TAG_REGEX.test(contents[n.path] || '')) return;
+    if (!PROJECT_TAG_REGEX.test(contents[n.path] || '') || isNestedUnderProjeler(n.path)) return;
     const name = n.name.replace(/\.md$/i, '');
     projectByPath[n.path] = name;
     projectBySlug[name.toLocaleLowerCase('tr').replace(/\s+/g, '-')] = name;

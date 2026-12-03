@@ -19,7 +19,7 @@ import { type ParsedCall } from './teamsCalls';
 import { runAssignedSync, isAssignedSupported } from './services/assignedSync';
 import { NOTIFY_LOG_PATH, parseLog, pickNew, toNotification } from './services/assignedNotify';
 import { loadCfg as loadAssignedCfg, loadState as loadAssignedState, type AssignedState } from './services/assignedTasks';
-import { loadSlots, saveSlots, slotFromEvent, projectNamesFrom, type QuickSlot, type ProjectNavRequest, type CalendarNavRequest } from './quickSlots';
+import { loadSlots, saveSlots, slotFromEvent, projectNamesFrom, isProjectNote, type QuickSlot, type ProjectNavRequest, type CalendarNavRequest } from './quickSlots';
 import { useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback, Fragment } from 'react';
 import Sidebar from './components/Sidebar';
 import InboxView from './components/InboxView';
@@ -905,7 +905,7 @@ export default function App() {
   // fiziksel olarak YAZILMAZ.
   const projectNames = useMemo(
     () => notes
-      .filter(n => n.type === 'note' && (fileContents[n.path] || '').toLowerCase().includes('#proje'))
+      .filter(n => n.type === 'note' && isProjectNote(n.path, fileContents[n.path]))
       .map(n => n.name.replace('.md', '')),
     [notes, fileContents]
   );
@@ -931,7 +931,7 @@ export default function App() {
   const projectColors = useMemo(() => {
     const map: Record<string, { color: string; icon: string }> = {};
     const clientNotes = notes.filter(n => n.type === 'note' && (fileContents[n.path] || '').toLowerCase().includes('#müşteri'));
-    const projectNotesLocal = notes.filter(n => n.type === 'note' && (fileContents[n.path] || '').toLowerCase().includes('#proje'));
+    const projectNotesLocal = notes.filter(n => n.type === 'note' && isProjectNote(n.path, fileContents[n.path]));
 
     clientNotes.forEach(client => {
       const clientContent = fileContents[client.path] || '';
@@ -981,7 +981,7 @@ export default function App() {
   const clientProjectSlugs = useMemo(() => {
     const map: Record<string, string[]> = {};
     const clientNotes = notes.filter(n => n.type === 'note' && (fileContents[n.path] || '').toLowerCase().includes('#müşteri'));
-    const projectNotesLocal = notes.filter(n => n.type === 'note' && (fileContents[n.path] || '').toLowerCase().includes('#proje'));
+    const projectNotesLocal = notes.filter(n => n.type === 'note' && isProjectNote(n.path, fileContents[n.path]));
 
     clientNotes.forEach(client => {
       const clientContent = fileContents[client.path] || '';

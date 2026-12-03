@@ -1,4 +1,5 @@
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { isProjectNote } from '../quickSlots';
 import { Hand, Orbit, Settings2, Sparkles, X, Send, Check, Mic, Navigation, FileText, Bell, Repeat, MousePointerClick, RefreshCw, Undo2, Trash2, Square } from 'lucide-react';
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
@@ -290,7 +291,7 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
     const m = new Map<string, string>();
     for (const [path, content] of Object.entries(fileContents)) {
       if (!/\.md$/i.test(path) || path.startsWith('Hatırlatmalar/') || path.startsWith('Sistem/')) continue;
-      if (/#proje(?![a-zçğıöşü0-9_])/i.test(content || '')) m.set((path.split('/').pop() || path).replace(/\.md$/i, ''), path);
+      if (isProjectNote(path, content)) m.set((path.split('/').pop() || path).replace(/\.md$/i, ''), path);
     }
     return m;
   }, [fileContents]);

@@ -83,9 +83,14 @@ export const describeTarget = (t: SlotTarget | null): string => {
 
 // Kasadaki proje adları (#proje etiketli notlar) — ProjectsView ile aynı kural ve aynı ad (".md" olmadan).
 export const PROJECT_TAG_REGEX = /(^|[\s,;(])#proje(?![0-9A-Za-zçğıöşüÇĞİÖŞÜ_-])/i;
+/** `Projeler` klasörünün ALT klasöründeki notlar (ör. Müşteriler/Borusan/Projeler/Datahub/EAK.md, Projeler/Periscope/Araştırma 1.md) projenin kendisi değil, projeye ait notlardır:
+ *  başlarına `#proje #periscope` gibi etiket yazılsa da proje sayılmaz. Proje = Projeler klasörünün DOĞRUDAN çocuğu ({Müşteri}/Projeler/{Ad}.md) ya da Projeler klasörü dışındaki #proje notu (eski davranış). */
+export const isNestedUnderProjeler = (path: string): boolean => { const s = path.split('/'), i = s.findIndex(x => x.toLowerCase() === 'projeler'); return i >= 0 && i < s.length - 2; };
+/** Tek ölçüt: tam #proje etiketi + gizli klasör dışı + Projeler altında iç içe değil. Proje listesi, takvim, asistan, toplantı özeti hep bunu kullanır. */
+export const isProjectNote = (path: string, content: string | undefined): boolean => !path.split('/').some(seg => seg.startsWith('.')) && !isNestedUnderProjeler(path) && PROJECT_TAG_REGEX.test(content || '');
 export const projectNamesFrom = (notes: { name: string; path: string; type: string }[], contents: Record<string, string>): string[] =>
   notes
-    .filter(n => n.type === 'note' && !n.path.split('/').some(seg => seg.startsWith('.')) && PROJECT_TAG_REGEX.test(contents[n.path] || ''))
+    .filter(n => n.type === 'note' && isProjectNote(n.path, contents[n.path]))
     .map(n => n.name.replace('.md', ''))
     .sort((a, b) => a.localeCompare(b, 'tr'));
 

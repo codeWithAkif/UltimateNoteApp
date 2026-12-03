@@ -25,7 +25,7 @@ async function once(): Promise<FaceLandmarker> {
     minFacePresenceConfidence: 0.5,
     minTrackingConfidence: 0.5,
     outputFaceBlendshapes: true, // modelin öğrendiği bakış yönü skorları (eyeLookIn/Out/Up/Down): ham iris geometrisinden çoğu zaman daha kararlı
-    outputFacialTransformationMatrixes: false,
+    outputFacialTransformationMatrixes: true, // gerçek 3 boyutlu baş duruşu (yaw/pitch/roll + konum): burun kayması vekilinden çok daha bilgilidir
   });
   try { return await make('GPU'); }
   catch (e) { console.warn('[yüz] GPU açılamadı, CPU ile devam', e); return await make('CPU'); }
@@ -36,7 +36,9 @@ async function once(): Promise<FaceLandmarker> {
  *  gx/gy: irisin göz içindeki konumu (0..1; gx sağa baktıkça artar, gy aşağı baktıkça artar): GÖZ. İris noktaları modelde hazır gelir (478 nokta). */
 export interface FaceFeat { nx: number; ny: number; yaw: number; pitch: number; gx: number; gy: number; /** göz açıklığı (göz arası mesafeye oranla): göz kırpmayı yakalamak için */ open?: number; /** baş yana eğimi (derece): kişinin kendi sağına eğince pozitif */ roll?: number;
   /** Aday göz sinyalleri (kalibrasyon hangisi bu kişide en iyi çalışıyorsa onu seçer): g2 = iris, göz çizgisi eksenine göre (baş eğimine dayanıklı), bx/by = modelin bakış skorları */
-  g2x?: number; g2y?: number; bx?: number; by?: number }
+  g2x?: number; g2y?: number; bx?: number; by?: number;
+  /** 3 boyutlu baş duruşu (yüz dönüşüm matrisinden): hyw/hpt/hrl = dönüş açıları (radyan), tx/ty/tz = kameraya göre konum (cm) */
+  hyw?: number; hpt?: number; hrl?: number; tx?: number; ty?: number; tz?: number }
 
 export function detectFace(fl: FaceLandmarker, video: HTMLVideoElement, ts: number): FaceFeat | null {
   const r = fl.detectForVideo(video, ts);
@@ -66,7 +68,11 @@ export function detectFace(fl: FaceLandmarker, video: HTMLVideoElement, ts: numb
   }
   // Eğim: göz çizgisinin açısı. Görüntü ayna değil ham olduğundan kişinin sağ gözü (33) görüntünün solundadır; sağa eğince o göz aşağı iner. En-boy oranı açıyı bozmasın diye piksel oranıyla hesaplanır.
   const roll = (Math.atan2((a.y - b.y) * vh, (b.x - a.x) * vw) * 180) / Math.PI;
-  return { nx: 1 - nose.x, ny: nose.y, yaw: ((1 - nose.x) - (1 - mx)) / eye, pitch: (nose.y - my) / eye, gx, gy, open, roll, g2x, g2y, bx, by };
+  // Baş duruşu: MediaPipe 4x4 dönüşüm matrisi (sütun öncelikli). Açılar sarmalanmayan biçimde çıkarılır; eksen/işaret önemli değil, regresyon öğrenir.
+  let hyw: number | undefined, hpt: number | undefined, hrl: number | undefined, tx: number | undefined, ty: number | undefined, tz: number | undefined;
+  const md: ArrayLike<number> | undefined = (r as any).facialTransformationMatrixes?.[0]?.data;
+  if (md && md.length >= 16) { hyw = Math.atan2(md[8], md[10]); hpt = Math.atan2(-md[9], Math.hypot(md[8], md[10])); hrl = Math.atan2(md[1], md[5]); tx = md[12]; ty = md[13]; tz = md[14]; }
+  return { nx: 1 - nose.x, ny: nose.y, yaw: ((1 - nose.x) - (1 - mx)) / eye, pitch: (nose.y - my) / eye, gx, gy, open, roll, g2x, g2y, bx, by, hyw, hpt, hrl, tx, ty, tz };
 }
 
 /** Kalibrasyon sonucu. x = ax·taban(f), y = ay·taban(f). Katsayı sayısı modeli belirler:
@@ -74,7 +80,15 @@ export function detectFace(fl: FaceLandmarker, video: HTMLVideoElement, ts: numb
  *  m: veri ortalaması [nx,ny,yaw,pitch,gx,gy] (merkezleme, kararlılık). eg: "göz payı" çarpanı (1 = öğrenilen). */
 export type GazeSrc = 'i' | 'a' | 'b'; // i: iris/göz kapakları · a: iris/göz ekseni · b: modelin bakış skorları
 export const GAZE_NAME: Record<GazeSrc, string> = { i: 'iris (kapaklara göre)', a: 'iris (göz eksenine göre)', b: 'model bakış skoru' };
-export interface FaceCal { ax: number[]; ay: number[]; m?: number[]; eg?: number; src?: GazeSrc }
+/** Ridge modeli: seçili özelliklerin (isteğe bağlı ikinci derece) doğrusal birleşimi. Çok sinyali birlikte kullanır; ax/ay boş kalır. */
+export interface RidgeModel { keys: string[]; quad: boolean; mu: number[]; sd: number[]; wx: number[]; wy: number[]; bx: number; by: number }
+export const quadExpand = (v: number[]) => { const o = [...v]; for (let i = 0; i < v.length; i++) for (let j = i; j < v.length; j++) o.push(v[i] * v[j]); return o; };
+export const evalRidge = (m: RidgeModel, f: FaceFeat): { x: number; y: number } => {
+  const v = m.keys.map(k => ((f as any)[k] as number | undefined) ?? 0), row = m.quad ? quadExpand(v) : v;
+  let x = m.bx, y = m.by; for (let j = 0; j < row.length; j++) { const z = (row[j] - m.mu[j]) / m.sd[j]; x += m.wx[j] * z; y += m.wy[j] * z; }
+  return { x, y };
+};
+export interface FaceCal { ax: number[]; ay: number[]; m?: number[]; eg?: number; src?: GazeSrc; rr?: RidgeModel }
 /** Seçilen göz sinyalini gx/gy yerine koyar (kalibrasyon ve çalışma aynı sinyali kullansın) */
 export const srcFeat = (src: GazeSrc | undefined, f: FaceFeat): FaceFeat => (src === 'a' && f.g2x !== undefined ? { ...f, gx: f.g2x, gy: f.g2y ?? f.gy } : src === 'b' && f.bx !== undefined ? { ...f, gx: f.bx, gy: f.by ?? f.gy } : f);
 
@@ -122,7 +136,7 @@ export interface CalPoint { f: FaceFeat; x: number; y: number; ph?: CalPhase }
 
 /** Kare özelliklerinin ortalaması (tüm alanlar) */
 export function avgFeat(fs: FaceFeat[]): FaceFeat {
-  const o: any = {}, keys = ['nx', 'ny', 'yaw', 'pitch', 'gx', 'gy', 'g2x', 'g2y', 'bx', 'by', 'roll', 'open'] as const;
+  const o: any = {}, keys = ['nx', 'ny', 'yaw', 'pitch', 'gx', 'gy', 'g2x', 'g2y', 'bx', 'by', 'roll', 'open', 'hyw', 'hpt', 'hrl', 'tx', 'ty', 'tz'] as const;
   for (const k of keys) { const v = fs.map(f => f[k]).filter((x): x is number => typeof x === 'number'); if (v.length === fs.length && v.length) o[k] = v.reduce((a, b) => a + b, 0) / v.length; }
   return o as FaceFeat;
 }
@@ -132,6 +146,7 @@ const eyeTerm = (k: number, i: number): boolean => (k === 4 ? i === 3 : k === 7 
 
 /** Ekran konumunu baş ve göz payı olarak ayrı verir: baş = kaba bölge (yavaş, ağır yumuşatılır), göz = bölge içi ince konum (hızlı). Toplamları mapFeat'tir. */
 export const mapParts = (c: FaceCal, f0: FaceFeat): { hx: number; hy: number; ex: number; ey: number } => {
+  if (c.rr) { const q = evalRidge(c.rr, f0); return { hx: 0, hy: 0, ex: q.x, ey: q.y }; } // birleşik model: baş/göz ayrılamaz, tümü hızlı filtreden geçer (hata titreme değil kalıcı sapmadır)
   const f = srcFeat(c.src, f0);
   const m = c.m || [0, 0, 0, 0, 0, 0], eg = c.eg ?? 1;
   const bx = baseX(f, m, c.ax.length, eg), by = baseY(f, m, c.ay.length, eg);

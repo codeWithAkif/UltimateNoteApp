@@ -7,6 +7,7 @@ import {
   nk, mapKey, type AssignedState, type AssignedTask, type SourceResult, type ProjectMapEntry, type PendingItem
 } from './assignedTasks';
 import { diffTasks, appendLog, NOTIFY_LOG_PATH } from './assignedNotify';
+import { isNestedUnderProjeler } from '../quickSlots';
 
 export const isAssignedSupported = (): boolean => typeof window !== 'undefined' && !!(window as any).electron?.taskSourceSync;
 
@@ -52,7 +53,7 @@ export const resolveDestinations = async (
     if (inClient.length === 0) { pending.push({ client: g.client, project: g.project, count: g.tasks.length }); continue; } // müşteri klasörü yok: kendiliğinden açılmaz
     // müşterinin mevcut proje notu (aynı ad, #proje)
     let found: string | undefined;
-    for (const p of inClient.filter(p => nk(baseOf(p)) === nk(m.project))) { const c = await deps.readNote(p); if (c && c.toLowerCase().includes('#proje')) { found = p; break; } }
+    for (const p of inClient.filter(p => nk(baseOf(p)) === nk(m.project) && !isNestedUnderProjeler(p))) { const c = await deps.readNote(p); if (c && c.toLowerCase().includes('#proje')) { found = p; break; } }
     if (found) { dests.push({ path: found, name: baseOf(found).replace(/\.md$/i, ''), header: '', tasks: g.tasks }); continue; }
     // yeni proje notu: müşterinin kendi notunun adından etiket (Borusan → #borusan)
     const clientNote = inClient.find(p => !p.toLowerCase().includes('/projeler/') && /\.md$/i.test(p));

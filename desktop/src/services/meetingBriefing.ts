@@ -2,6 +2,7 @@
 // görevlerden bağlamı toplar, Gemini'ye yalnızca bu seçili bağlamı gönderip kısa bir brifing üretir.
 // Veri toplama ve eşleştirme saf fonksiyonlardır (ağ yok) — ayrı ayrı test edilebilir.
 import { callAIJson } from './geminiMentor';
+import { isProjectNote as isProjectNoteAt } from '../quickSlots';
 
 export interface BriefNote { path: string; name: string; updatedAt: number; type?: string }
 export interface BriefTask {
@@ -78,7 +79,7 @@ export const gatherBriefingContext = (input: GatherInput): BriefingContext => {
 
   // Müşteri ve proje notları (kasadaki mevcut kurallarla aynı: #müşteri / #proje etiketi).
   const isClientNote = (n: BriefNote) => /#müşteri/i.test(fileContents[n.path] || '');
-  const isProjectNote = (n: BriefNote) => /(^|[\s,;(])#proje(?![0-9A-Za-zçğıöşüÇĞİÖŞÜ_-])/i.test(fileContents[n.path] || '');
+  const isProjectNote = (n: BriefNote) => isProjectNoteAt(n.path, fileContents[n.path]);
 
   const clientNotes = visible.filter(isClientNote).filter(n => nameMatchesTitle(baseName(n), titleTokens, titleNorm));
   const projectNotes = visible.filter(isProjectNote).filter(n => nameMatchesTitle(baseName(n), titleTokens, titleNorm));

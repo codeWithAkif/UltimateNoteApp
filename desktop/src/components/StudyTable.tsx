@@ -4,7 +4,7 @@ import NoteText from './NoteText';
 import { HandBank, OneEuro, type P } from '../services/hands/gestures';
 import { openCamera, loadLandmarker, landmarkerReady, detect } from '../services/hands/tracker';
 import { loadFaceLandmarker, faceReady, detectFace, calibrate, fitCal, mapFeat, mapParts, BlinkGate, fitBest, avgFeat, GAZE_NAME, type GazeSrc, type FaceFeat, type FaceCal, type CalPoint, type CalPhase } from '../services/hands/face';
-import { fitRecorded, fitPursuit, loadTrain, saveTrain, clearTrain, trainCount, REG_COLS, type RecFrame, type RecMouse, type Sample, type FitResult } from '../services/hands/faceRec';
+import { fitRecorded, fitPursuit, type Diag, loadTrain, saveTrain, clearTrain, trainCount, REG_COLS, type RecFrame, type RecMouse, type Sample, type FitResult } from '../services/hands/faceRec';
 import { makeBallPath, type BallPath } from '../services/hands/ballPath';
 import { titleOf, folderOf, noteTags, outline, excerpt, hueOf, resolveLinks, linkTargets, parseCards } from '../services/noteSpaceUtils';
 import DeskObjects, { DESK_OBJECTS_CSS } from './DeskObjects';
@@ -49,7 +49,9 @@ const CSS = `
 .st-plane{position:absolute;left:2%;right:2%;top:0;bottom:0;transform:rotateX(30deg);transform-origin:50% 100%;transform-style:preserve-3d;border-radius:20px;background:repeating-linear-gradient(92deg,rgba(0,0,0,.07) 0 3px,rgba(255,225,170,.035) 3px 9px),linear-gradient(180deg,#5b3a1f,#7a5028 45%,#4a2e16);border:1px solid rgba(255,214,150,.3);box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 0 70px rgba(0,0,0,.45)}
 .st-grid{position:absolute;left:22px;right:22px;top:22px;bottom:22px;display:grid;gap:22px;justify-content:center;align-content:center;transform-style:preserve-3d}
 .st-lines{position:absolute;left:22px;right:22px;top:22px;bottom:22px;pointer-events:none}
-.st-ballwrap{position:absolute;inset:0;z-index:40;background:#02060a;cursor:none;overflow:hidden}
+.st-ballwrap{position:absolute;inset:0;z-index:40;background:#02060a;overflow:hidden}
+.st-bpause{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(720px,92vw);padding:26px 30px;border-radius:18px;background:rgba(4,22,36,.96);border:1px solid rgba(0,200,255,.55);box-shadow:0 0 60px rgba(0,0,0,.8);display:flex;flex-direction:column;gap:14px;text-align:center;z-index:2}
+.st-bmini{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-size:11px;color:rgba(159,211,230,.55);pointer-events:none}
 .st-ball{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:radial-gradient(circle,#fff 0 16%,#7fffd4 18% 38%,rgba(127,255,212,.22) 40% 100%);box-shadow:0 0 26px rgba(127,255,212,.85);will-change:transform}
 .st-bhud{position:absolute;left:50%;transform:translateX(-50%);top:14px;max-width:min(860px,94vw);display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:10px 16px;border-radius:14px;background:rgba(4,22,36,.78);border:1px solid rgba(0,200,255,.4);cursor:default;pointer-events:auto}
 .st-bhud .p{font-size:17px;font-weight:600;color:#7fffd4}.st-bhud .s{font-size:12px;color:#9fd3e6}
@@ -234,7 +236,7 @@ export default function StudyTable({ files, items, onOpenInApp, onBack, onClose,
       if (!res) { say(why === 'yayilim' ? 'Fare ekranın yeterince geniş bölümüne gitmedi (ya da bakışla uyuşmadı). Fareyi bakışınızın peşinden ekranın her yerine sürerek tekrar kaydedin.' : 'Yeterli kayıt yok: yüzünüz görünmedi ya da fare çok az kullanıldı. En az ~1 dakika fareyi bakışınızın peşinden sürün.', 12000); return; }
       res.cal.eg = eyeGainRef.current; calRef.current = res.cal; setHasCal(true);
       try { localStorage.setItem(CAL_KEY, JSON.stringify(res.cal)); } catch { /* yoksay */ }
-      say(`Kayıttan kalibrasyon kaydedildi: ${res.used}/${res.total} örnek · fare gecikmesi ${res.lag} ms · göz sinyali: ${GAZE_NAME[res.src]} · model ${res.k} katsayı · yeni zaman bloklarında tahmini sapma ~${Math.round(res.cv)} px`, 14000);
+      say(`Kayıttan kalibrasyon kaydedildi: ${res.used}/${res.total} örnek · fare gecikmesi ${res.lag} ms · model: ${res.model} · yeni zaman bloklarında tahmini sapma ~${Math.round(res.cv)} px`, 14000);
     }, 30);
   };
   const finishRecRef = useRef(finishRec); finishRecRef.current = finishRec;
@@ -243,26 +245,36 @@ export default function StudyTable({ files, items, onOpenInApp, onBack, onClose,
   // Topun konumu bilindiği için etiket kusursuzdur; 30 sn'de bir ara eğitim yapılıp tahmini doğruluk gösterilir. Sonuç onayınızla kaydedilir; veri biriktirilebilir.
   const POSTURES = ['Rahat ve doğal oturun', 'Başınızı sola çevirerek izleyin', 'Başınızı sağa çevirerek izleyin', 'Çenenizi biraz kaldırın', 'Çenenizi biraz indirin', 'Ekrana biraz yaklaşın', 'Biraz geri yaslanın', 'Başınızı hafifçe sola yatırın (kulak omza)', 'Başınızı hafifçe sağa yatırın', 'Başınız sabit, yalnızca gözlerinizle izleyin', 'Başınızı serbest bırakın, nasıl isterse hareket etsin'];
   const POSTURE_SEC = 25, BALL_M = 28;
-  const ballRef = useRef<{ t0: number; dur: number; path: BallPath; frames: RecFrame[]; W: number; H: number; lastF: number; lastTrain: number; busy: boolean } | null>(null);
+  const ballRef = useRef<{ t0: number; dur: number; path: BallPath; frames: RecFrame[]; W: number; H: number; lastF: number; lastTrain: number; busy: boolean; pauseAt: number | null; paused: number; pi: number } | null>(null);
   const ballEl = useRef<HTMLDivElement>(null);
-  const [ballUi, setBallUi] = useState<{ sec: number; dur: number; n: number; prompt: string; q: string; face: boolean } | null>(null);
-  const [ballRes, setBallRes] = useState<{ res: FitResult; fresh: Sample[]; prior: Sample[]; W: number; H: number; withPrior: boolean } | null>(null);
+  const [ballUi, setBallUi] = useState<{ sec: number; dur: number; n: number; prompt: string; q: string; face: boolean; paused: boolean } | null>(null);
+  const [ballRes, setBallRes] = useState<{ res: FitResult; fresh: Sample[]; prior: Sample[]; W: number; H: number; withPrior: boolean; diag?: Diag } | null>(null);
   const ballPos = (b: { path: BallPath; W: number; H: number }) => (tm: number) => { const q = b.path.pos(tm); return { x: BALL_M + q.x * (b.W - 2 * BALL_M), y: BALL_M + q.y * (b.H - 2 * BALL_M) }; };
   const startBall = (min: number) => {
     const W = window.innerWidth, H = window.innerHeight, dur = min * 60000;
     calRun.current = null; tmpCal.current = null; calMode.current = 'ball'; ptr.current.active = false; setBallRes(null);
-    ballRef.current = { t0: performance.now(), dur, path: makeBallPath(dur, Date.now() & 0xffffff), frames: [], W, H, lastF: 0, lastTrain: 0, busy: false };
-    setCalUi(null); setBallUi({ sec: 0, dur: dur / 1000, n: 0, prompt: POSTURES[0], q: '', face: true });
+    ballRef.current = { t0: performance.now(), dur, path: makeBallPath(dur, Date.now() & 0xffffff), frames: [], W, H, lastF: 0, lastTrain: 0, busy: false, pauseAt: performance.now(), paused: 0, pi: 0 };
+    setCalUi(null); setBallUi({ sec: 0, dur: dur / 1000, n: 0, prompt: POSTURES[0], q: '', face: true, paused: true });
   };
   const calcBall = (withPrior: boolean) => {
     const b = ballRef.current; if (!b) return;
     const prior = withPrior ? loadTrain(b.W, b.H) : [];
-    const { res, samples, why } = fitPursuit(b.frames, ballPos(b), b.W, b.H, prior);
+    const { res, samples, why, diag } = fitPursuit(b.frames, (tm) => ballPos(b)(tm - b.t0), b.W, b.H, prior); // kare zamanları sistem saatidir, yol kayıt başından sayılır: t0 çıkarılır
     if (!res) { const m = why === 'az' ? 'Yeterli kayıt yok: yüzünüz çoğu zaman görünmedi. Işığı ve kamera açısını kontrol edip tekrar deneyin.' : 'Kayıttan model kurulamadı (göz hareketi top ile uyuşmadı). Topu daha dikkatle izleyerek tekrar deneyin.'; setStatus(m); setTimeout(() => setStatus(x => (x === m ? '' : x)), 12000); ballRef.current = null; return; }
-    setBallRes({ res, fresh: samples, prior, W: b.W, H: b.H, withPrior });
+    setBallRes({ res, fresh: samples, prior, W: b.W, H: b.H, withPrior, diag });
+  };
+  // Kaydı dosyaya yazar (yalnız sayısal yüz özellikleri + topun konumu; görüntü yok): gerçek veride neyin yanlış gittiğini çözümlemek için
+  const exportBall = () => {
+    const b = ballRef.current; if (!b) return;
+    const pos = ballPos(b), rd = (v: number | undefined) => (typeof v === 'number' ? Math.round(v * 1e5) / 1e5 : null);
+    const data = { v: 1, W: b.W, H: b.H, durMs: b.dur, lagMs: ballRes?.res.lag, frames: b.frames.map(fr => { const q = pos(fr.t - b.t0); return { t: Math.round(fr.t - b.t0), bx: Math.round(q.x), by: Math.round(q.y), f: Object.fromEntries(Object.entries(fr.f).map(([k, v]) => [k, rd(v as number)])) }; }) };
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' })); a.download = `top-takibi-kaydi-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   };
   const finishBall = () => { const b = ballRef.current; calMode.current = null; setBallUi(null); if (!b) return; setStatus('Kayıt hesaplanıyor…'); setTimeout(() => { calcBall(true); setStatus(x => (x === 'Kayıt hesaplanıyor…' ? '' : x)); }, 30); };
   const finishBallRef = useRef(finishBall); finishBallRef.current = finishBall;
+  // Yönergeleri okumak için top ve kayıt durur; "Devam" (Boşluk/Enter) ile sürer. Duraklama süresi yoldan ve kare zamanlarından çıkarılır.
+  const resumeBall = () => { const b = ballRef.current; if (!b || b.pauseAt === null) return; b.paused += performance.now() - b.pauseAt; b.pauseAt = null; setBallUi(u => (u ? { ...u, paused: false } : u)); };
+  const resumeBallRef = useRef(resumeBall); resumeBallRef.current = resumeBall;
   const acceptBall = () => {
     const r = ballRes; if (!r) return;
     r.res.cal.eg = eyeGainRef.current; calRef.current = r.res.cal; setHasCal(true);
@@ -277,7 +289,9 @@ export default function StudyTable({ files, items, onOpenInApp, onBack, onClose,
     const loop = () => {
       if (!alive) return; raf = requestAnimationFrame(loop);
       const b = ballRef.current; if (!b) return;
-      const now = performance.now(), el = now - b.t0, q = ballPos(b)(el);
+      const now = performance.now(), el = (b.pauseAt ?? now) - b.t0 - b.paused, q = ballPos(b)(el);
+      const pi = Math.floor(el / 1000 / POSTURE_SEC);
+      if (b.pauseAt === null && pi !== b.pi) { b.pi = pi; b.pauseAt = now; setBallUi(u => (u ? { ...u, paused: true, prompt: POSTURES[pi % POSTURES.length] } : u)); } // yeni duruş yönergesi: topu durdur, okunsun
       if (ballEl.current) ballEl.current.style.transform = `translate(${q.x}px,${q.y}px)`;
       if (el >= b.dur) { alive = false; finishBallRef.current(); return; }
       if (now - lastUi > 500) {
@@ -285,9 +299,9 @@ export default function StudyTable({ files, items, onOpenInApp, onBack, onClose,
         // ara eğitim: 30 sn'de bir (en az 60 sn veriden sonra) arka planda hesaplanır ve tahmini doğruluk gösterilir
         if (!b.busy && el > 60000 && now - b.lastTrain > 30000 && b.frames.length > 300) {
           b.busy = true; b.lastTrain = now;
-          setTimeout(() => { const bb = ballRef.current; if (!bb) return; const r = fitPursuit(bb.frames.slice(), ballPos(bb), bb.W, bb.H).res; bb.busy = false; if (r) setBallUi(u => (u ? { ...u, q: `Ara eğitim: yeni zaman bloklarında tahmini sapma ~${Math.round(r.cv)} px (${r.total} örnek)` } : u)); }, 20);
+          setTimeout(() => { const bb = ballRef.current; if (!bb) return; const r = fitPursuit(bb.frames.slice(), (tm) => ballPos(bb)(tm - bb.t0), bb.W, bb.H).res; bb.busy = false; if (r) setBallUi(u => (u ? { ...u, q: `Ara eğitim: yeni zaman bloklarında tahmini sapma ~${Math.round(r.cv)} px (${r.total} örnek)` } : u)); }, 20);
         }
-        setBallUi(u => (u ? { ...u, sec: el / 1000, n: b.frames.length, prompt: POSTURES[Math.floor(el / 1000 / POSTURE_SEC) % POSTURES.length], face: now - b.lastF < 800 } : u));
+        setBallUi(u => (u ? { ...u, sec: el / 1000, n: b.frames.length, prompt: POSTURES[b.pi % POSTURES.length], face: now - b.lastF < 800, paused: b.pauseAt !== null } : u));
       }
     };
     raf = requestAnimationFrame(loop);
@@ -326,7 +340,15 @@ export default function StudyTable({ files, items, onOpenInApp, onBack, onClose,
 
   // ---- işaretçi döngüsü: kaynağı (el/baş) bir hedefte bekleyince tetikler; okurken kenara bakınca kaydırır; modal dışına bakınca kapatır
   useEffect(() => {
-    let raf = 0, alive = true, aimed: HTMLElement | null = null, tiltArmed = true, tiltSince = 0, tiltCard = -1, leftArmed = true;
+    let raf = 0, alive = true, aimed: HTMLElement | null = null, tiltArmed = true, tiltSince = 0, tiltCard = -1, leftArmed = true, aimIdx = -1;
+    // Kart mıknatısı (baş/göz kipi): bakış tahmini ~100-120 px sapar, bu da komşu karta kaymaya yol açar. İşaretçi kartın tam üstünde olmasa da en yakın kart seçilir ve
+    // başka kart ancak belirgin biçimde (mesafesi %80'in altına inince) yakınsa seçimi değiştirir: seçim titremez, kartların arası ölü bölge olmaz.
+    const nearestCard = (x: number, y: number): number => {
+      let bi = -1, bd = Infinity, cur = Infinity, reach = 0;
+      cardEls.current.forEach((e, i) => { if (!e) return; const r = e.getBoundingClientRect(), d = Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2)); if (d < bd) { bd = d; bi = i; reach = Math.max(r.width, r.height) * 0.95; } if (i === aimIdx) cur = d; });
+      if (bi < 0 || bd > reach) return -1; // masanın dışında / çok uzak: kart yok
+      return aimIdx >= 0 && bi !== aimIdx && bd > cur * 0.8 && cur <= reach ? aimIdx : bi;
+    };
     const loop = () => {
       if (!alive) return; raf = requestAnimationFrame(loop);
       const p = ptr.current, cur = curRef.current, now = performance.now();
@@ -337,7 +359,12 @@ export default function StudyTable({ files, items, onOpenInApp, onBack, onClose,
         cur.style.display = 'block'; cur.style.transform = `translate(${p.x}px,${p.y}px)`;
         const rd = readerRef.current;
         const el = document.elementFromPoint(p.x, p.y);
-        const card = !rd ? (el?.closest('.st-card') as HTMLElement | null) : null, btn = el?.closest('button') as HTMLElement | null;
+        const btn = el?.closest('button') as HTMLElement | null;
+        let card: HTMLElement | null = null;
+        if (!rd) {
+          if (p.src === 'head' && !btn) { aimIdx = nearestCard(p.x, p.y); card = aimIdx >= 0 ? cardEls.current[aimIdx] : null; }
+          else { card = el?.closest('.st-card') as HTMLElement | null; aimIdx = card ? Number(card.dataset.idx) : -1; }
+        } else aimIdx = -1;
         if (rd) {
           const m = modalRef.current?.getBoundingClientRect(), b = bodyRef.current?.getBoundingClientRect();
           if (m) {
@@ -385,6 +412,7 @@ export default function StudyTable({ files, items, onOpenInApp, onBack, onClose,
     const key = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { e.stopPropagation(); if (calMode.current === 'rec') { if (readerRef.current) setReader(null); return; } if (calMode.current) cancelCal(); else if (readerRef.current) setReader(null); else cbRef.current.onBack(); return; }
       if (calMode.current === 'manual') { if (e.key === ' ') { e.preventDefault(); markRef.current(mousePos.current.x, mousePos.current.y); } return; }
+      if (calMode.current === 'ball' && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); resumeBallRef.current(); return; }
       if (calMode.current && calMode.current !== 'rec') return;
       if (readerRef.current) { if (e.key === 'ArrowRight') stepRef.current(1); else if (e.key === 'ArrowLeft') stepRef.current(-1); return; }
       const d = '1234567890'.indexOf(e.key); if (d >= 0) openAtRef.current(d);
@@ -424,7 +452,7 @@ export default function StudyTable({ files, items, onOpenInApp, onBack, onClose,
         lastFeatT.current = now;
       }
       const W = window.innerWidth, H = window.innerHeight, run = calRun.current;
-      if (calMode.current === 'ball') { const b = ballRef.current; if (b && f) { b.lastF = now; if (!frozen) b.frames.push({ t: now, f }); } return; } // top takibi: yalnız veri toplanır
+      if (calMode.current === 'ball') { const b = ballRef.current; if (b && f) { b.lastF = now; if (!frozen && b.pauseAt === null) b.frames.push({ t: now - b.paused, f }); } return; } // top takibi: yalnız veri toplanır
       if (calMode.current === 'rec') { if (f && !frozen && recRef.current) recRef.current.frames.push({ t: now, f }); return; } // kayıt: imleç sürülmez, yalnız veri toplanır
       if (calMode.current === 'manual') { // canlı halka: sistemin şu anki eşlemeyle sizi nerede sandığı
         const el = calDotRef.current;
@@ -515,6 +543,7 @@ export default function StudyTable({ files, items, onOpenInApp, onBack, onClose,
         <button type="button" className={`st-btn${mode === 'hand' ? ' on' : ''}`} onClick={() => chooseMode('hand')} aria-pressed={mode === 'hand'} aria-label="El ile kontrol"><Hand size={13} /> El</button>
         <button type="button" className={`st-btn${mode === 'head' ? ' on' : ''}`} onClick={() => chooseMode('head')} aria-pressed={mode === 'head'} aria-label="Baş ile kontrol"><ScanFace size={14} /> Baş</button>
         {mode === 'head' && <button type="button" className="st-btn" onClick={() => startManual()} aria-label="Kalibre et">{hasCal ? 'Kalibrasyonu ayarla' : 'Kalibre et'}</button>}
+        {mode === 'head' && !recUi && !ballUi && <button type="button" className="st-btn" onClick={() => startBall(1)} aria-label="Hızlı tazele, 1 dakika">Hızlı tazele (1 dk)</button>}
         {mode === 'head' && !recUi && !ballUi && <button type="button" className="st-btn" onClick={() => startBall(5)} aria-label="Top takibiyle kalibre et">Top takibiyle kalibre et (5 dk)</button>}
         {mode === 'head' && !recUi && !ballUi && <button type="button" className="st-btn" onClick={() => startRec()} aria-label="Çalışarak kalibre et">Çalışarak kalibre et (2 dk)</button>}
         <button type="button" className="st-btn" onClick={() => cbRef.current.onClose()} aria-label="Kapat"><X size={14} /></button>
@@ -627,15 +656,24 @@ export default function StudyTable({ files, items, onOpenInApp, onBack, onClose,
       {ballUi && (
         <div className="st-ballwrap" data-agent-ignore="1">
           <div ref={ballEl} className="st-ball" />
-          <div className="st-bhud">
-            <div className="p">{ballUi.prompt}</div>
-            <div className="s">Topu yalnızca gözlerinizle izleyin; başınız duruşa göre kendiliğinden dönebilir, sorun değil. Kalan {Math.floor(Math.max(0, ballUi.dur - ballUi.sec) / 60)}:{String(Math.floor(Math.max(0, ballUi.dur - ballUi.sec) % 60)).padStart(2, '0')} · {ballUi.n} kare{ballUi.face ? '' : ' · YÜZ GÖRÜNMÜYOR: kameraya bakın'}</div>
-            {ballUi.q && <div className="s" style={{ color: '#ffd9a0' }}>{ballUi.q}</div>}
-            <div style={{ display: 'flex', gap: 8 }}>
-              <button type="button" className="st-btn on" onClick={() => finishBall()}>Bitir ve hesapla</button>
-              <button type="button" className="st-btn" onClick={cancelCal}>İptal (Esc)</button>
+          {ballUi.paused && (
+            <div className="st-bpause">
+              <div style={{ fontSize: 12, letterSpacing: '.14em', textTransform: 'uppercase', color: '#7fdcff' }}>{ballUi.sec < 1 ? 'Başlamadan önce' : 'Sıradaki duruş'}</div>
+              <div style={{ fontSize: 30, fontWeight: 700, color: '#7fffd4', lineHeight: 1.25 }}>{ballUi.prompt}</div>
+              <div style={{ fontSize: 15, color: '#cfeeff', lineHeight: 1.55 }}>Topu ekranı her zamanki gibi kullanıyormuşsunuz gibi, doğal bakışınızla izleyin: yakın hareketleri gözle, uzak köşelerde başınızı da çevirin. Yönergeye göre duruşunuzu değiştirin. Hazır olunca devam edin; okuyana kadar top ve kayıt durur.</div>
+              {ballUi.q && <div style={{ fontSize: 13, color: '#ffd9a0' }}>{ballUi.q}</div>}
+              <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
+                <button type="button" className="st-btn on" style={{ fontSize: 16, padding: '10px 22px' }} onClick={() => resumeBall()}>Devam (Boşluk)</button>
+                <button type="button" className="st-btn" onClick={() => finishBall()}>Bitir ve hesapla</button>
+                <button type="button" className="st-btn" onClick={cancelCal}>İptal (Esc)</button>
+              </div>
             </div>
-          </div>
+          )}
+          {!ballUi.paused && (
+            <div className="st-bmini">
+              {Math.floor(Math.max(0, ballUi.dur - ballUi.sec) / 60)}:{String(Math.floor(Math.max(0, ballUi.dur - ballUi.sec) % 60)).padStart(2, '0')} kaldı · {ballUi.n} kare{ballUi.face ? '' : ' · YÜZ GÖRÜNMÜYOR'} · Esc: iptal
+            </div>
+          )}
         </div>
       )}
       {ballRes && (
@@ -643,11 +681,16 @@ export default function StudyTable({ files, items, onOpenInApp, onBack, onClose,
           <div>
             <b style={{ fontSize: 15, letterSpacing: '.08em', textTransform: 'uppercase', color: '#7fdcff' }}>Top takibi sonucu</b>
             <div>Tahmini sapma (hiç görmediği zaman bloklarında): <b style={{ color: ballRes.res.cv < 80 ? '#7fffd4' : ballRes.res.cv < 140 ? '#ffd37f' : '#ff9d8a' }}>~{Math.round(ballRes.res.cv)} px</b> · eğitim sapması ~{Math.round(ballRes.res.mean)} px</div>
-            <div>Göz sinyali: <b>{GAZE_NAME[ballRes.res.src]}</b> · model {ballRes.res.k} katsayı · hedef-bakış gecikmesi {ballRes.res.lag} ms · {ballRes.res.used}/{ballRes.res.total} örnek{ballRes.prior.length ? ` (önceki oturumlardan ${ballRes.prior.length} örnek dahil)` : ''}</div>
+            <div>Seçilen model: <b>{ballRes.res.model}</b> · hedef-bakış gecikmesi {ballRes.res.lag} ms · {ballRes.res.used}/{ballRes.res.total} örnek{ballRes.prior.length ? ` (önceki oturumlardan ${ballRes.prior.length} örnek dahil)` : ''}</div>
             <div style={{ fontSize: 12, color: '#9fd3e6' }}>Ekran bölgelerine göre sapma (px; küçük iyi). Zayıf bölgeler topun orada daha çok durmasıyla düzelir:</div>
+            {ballRes.diag && <div style={{ fontSize: 12, color: '#bfe6f4', lineHeight: 1.55 }}>
+              <div><b>Tanı</b> · topun konumunu açıklama oranı (R², 1 = kusursuz): yalnız baş <b>{ballRes.diag.r2.head.toFixed(2)}</b> · yalnız göz <b>{ballRes.diag.r2.eye.toFixed(2)}</b> · ikisi birlikte <b>{ballRes.diag.r2.both.toFixed(2)}</b></div>
+              <div>Sinyal–top korelasyonu (yatay/dikey, 1 = tam): {ballRes.diag.corr.map(c => `${c.name} ${c.rx.toFixed(2)}/${c.ry.toFixed(2)}`).join(' · ')}</div>
+            </div>}
             <div className="st-heat">{ballRes.res.region.map((v, i) => <span key={i} style={{ background: v === null ? '#33414d' : v < 60 ? '#46d68c' : v < 110 ? '#f5b942' : '#ef5a5a' }}>{v === null ? '–' : Math.round(v)}</span>)}</div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
               <button type="button" className="st-btn on" onClick={acceptBall}>Kullan ve kaydet</button>
+              <button type="button" className="st-btn" onClick={exportBall}>Kaydı dosyaya aktar (JSON)</button>
               <button type="button" className="st-btn" onClick={() => { setBallRes(null); ballRef.current = null; }}>At</button>
               {ballRes.prior.length > 0 && <button type="button" className="st-btn" onClick={() => calcBall(false)}>Önceki verisiz hesapla</button>}
               {trainCount() > 0 && <button type="button" className="st-btn" onClick={() => { clearTrain(); setStatus('Saklanan eğitim verisi silindi.'); setTimeout(() => setStatus(x => (x === 'Saklanan eğitim verisi silindi.' ? '' : x)), 4000); }}>Saklanan eğitim verisini sil</button>}

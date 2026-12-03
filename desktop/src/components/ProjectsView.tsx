@@ -1,4 +1,4 @@
-import type { ProjectNavRequest } from '../quickSlots';
+import { isProjectNote, type ProjectNavRequest } from '../quickSlots';
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import type { TimelineItem } from '../App';
 import KanbanBoard from './KanbanBoard';
@@ -317,8 +317,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
 
   // 1. Identify all projects (Notes containing #proje)
   const projectNotes = notes.filter(note => {
-    if (note.path.split('/').some(seg => seg.startsWith('.'))) return false;
-    return PROJECT_TAG_REGEX.test(scannedContents[note.path] || '');
+    return isProjectNote(note.path, scannedContents[note.path]); // Projeler altındaki alt klasör notları (araştırma, DB kaydı…) proje sayılmaz
   });
 
   // Durum filtresi: varsayılan "Açık" (aktif + beklemede) — tamamlanan/arşivlenen projeler gizlenir.
