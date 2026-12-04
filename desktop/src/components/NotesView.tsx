@@ -1,3 +1,5 @@
+import { NOTE_TEMPLATES, noteTemplateById } from '../noteTemplates';
+import ProjectPlanView from './ProjectPlanView';
 import DeskButton from './DeskButton';
 import { TASK_FLAGS, parseFlags, toggleFlagInLine, flagScoreBonus, flagChip, statusChip, inlineTagChip, type TaskFlag } from '../taskFlags';
 import React, { useState, useEffect, useRef, useCallback, useMemo, useLayoutEffect } from 'react';
@@ -10,7 +12,7 @@ import {
   RotateCcw, Volume2, Mic, Square, Check, Copy, Table, HelpCircle, Activity, Heart, Sparkles, 
   Pin, Music, X, Globe, PenTool, Database, Inbox,
   Briefcase, Coffee, Rocket, Smile, Columns, Heading1, Heading2, Heading3, Quote, Minus, Image, Tag, Infinity,
-  DollarSign, PiggyBank, TrendingUp, MicOff, Maximize2, Minimize2, Type, Network, Layout, Palette, ZoomIn, ZoomOut, Video, Link2, History, GitBranch, Search, ArrowUpDown
+  DollarSign, PiggyBank, TrendingUp, MicOff, Maximize2, Minimize2, Type, Network, ListChecks, Layout, Palette, ZoomIn, ZoomOut, Video, Link2, History, GitBranch, Search, ArrowUpDown
 } from 'lucide-react';
 import Hourglass from './Hourglass';
 import { platform, isElectron, isBrowser, isCapacitor } from '../services/platform';
@@ -3120,6 +3122,7 @@ export default function NotesView({
   }, [selectedFolder]);
   const [isCreating, setIsCreating] = useState(false);
   const [creatingType, setCreatingType] = useState<'note' | 'excalidraw' | 'rfc' | 'drawio'>('note');
+  const [noteTemplateId, setNoteTemplateId] = useState('bos'); // yerleşik şablon (noteTemplates.ts); 'bos' = boş not
 
   // İSTEK (kullanıcı: "burda sıralamayı tersine çevir, günümüzden geçmişe doğru gitsin, ufak
   // filter sorting search kısmı olsun, filtre veya sorting varsa üstlerinde ufak koyu turuncu
@@ -3146,6 +3149,7 @@ export default function NotesView({
   const [isZenMode, setIsZenMode] = useState(false);
   const [isTypewriterMode, setIsTypewriterMode] = useState(false);
   const [isMindmapMode, setIsMindmapMode] = useState(false);
+  const [isPlanMode, setIsPlanMode] = useState(false); // Plan görünümü: evre kartları ve dört durumlu görev işaretleri (ProjectPlanView)
 
   const isZenModeRef = useRef(isZenMode);
   const isTypewriterModeRef = useRef(isTypewriterMode);
@@ -5260,6 +5264,7 @@ export default function NotesView({
         setExpandedTaskIdx(null);
         setIsSourceMode(false);
         setIsMindmapMode(false);
+        setIsPlanMode(false);
         setCollapsedHeadings({});
         setDragSelectStartIdx(null);
         setDragSelectEndIdx(null);
@@ -5272,6 +5277,7 @@ export default function NotesView({
       setExpandedTaskIdx(null);
       setIsSourceMode(false);
       setIsMindmapMode(false);
+      setIsPlanMode(false);
       setCollapsedHeadings({});
       setDragSelectStartIdx(null);
       setDragSelectEndIdx(null);
@@ -9167,7 +9173,9 @@ export default function NotesView({
       initialContent = applyTemplateVariables(initialContent, newNoteName.trim());
     }
 
-    await onCreateNote(newNoteName.trim(), selectedFolder, creatingType === 'drawio' ? 'drawio' : creatingType === 'excalidraw', creatingType === 'rfc' ? initialContent : undefined);
+    if (creatingType === 'note' && noteTemplateId !== 'bos') { const tpl = noteTemplateById(noteTemplateId); if (tpl) initialContent = applyTemplateVariables(tpl.body, newNoteName.trim()); }
+    await onCreateNote(newNoteName.trim(), selectedFolder, creatingType === 'drawio' ? 'drawio' : creatingType === 'excalidraw', creatingType === 'rfc' || initialContent ? initialContent : undefined);
+    setNoteTemplateId('bos');
     setNewNoteName('');
     setIsCreating(false);
   };
@@ -9622,6 +9630,18 @@ export default function NotesView({
                 </button>
               </div>
 
+              {creatingType === 'note' && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', marginBottom: '6px' }}>
+                  <label style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Şablon:</label>
+                  <select value={noteTemplateId} onChange={(e) => setNoteTemplateId(e.target.value)} aria-label="Not şablonu"
+                    style={{ width: '100%', padding: '4px 6px', fontSize: '11px', background: '#1c1c24', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '4px', color: '#fff', outline: 'none', cursor: 'pointer' }}>
+                    <option value="bos">Boş not</option>
+                    {NOTE_TEMPLATES.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
+                  </select>
+                  {noteTemplateId !== 'bos' && <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>{noteTemplateById(noteTemplateId)?.hint}</span>}
+                </div>
+              )}
+
               {creatingType === 'rfc' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', marginBottom: '6px' }}>
                   <label style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Şablon Seçin:</label>
@@ -9947,6 +9967,7 @@ export default function NotesView({
                     onClick={() => {
                       setIsSourceMode(!isSourceMode);
                       setIsMindmapMode(false);
+                      setIsPlanMode(false);
                       setFocusedLineIdx(null);
                       setDragSelectStartIdx(null);
                       setDragSelectEndIdx(null);
@@ -9975,6 +9996,7 @@ export default function NotesView({
                     }}
                     onClick={() => {
                       setIsMindmapMode(!isMindmapMode);
+                      setIsPlanMode(false);
                       setIsSourceMode(false);
                       setFocusedLineIdx(null);
                       setDragSelectStartIdx(null);
@@ -9983,6 +10005,31 @@ export default function NotesView({
                     title={isMindmapMode ? "Editör Moduna Geç" : "Zihin Haritası Moduna Geç"}
                   >
                     <Network size={14} />
+                  </button>
+                )}
+
+                {activeNote.type !== 'excalidraw' && activeNote.type !== 'drawio' && (
+                  <button
+                    type="button"
+                    className={`toolbar-btn plan-toggle-btn ${isPlanMode ? 'active' : ''}`}
+                    style={{
+                      height: '28px', padding: '0 8px', borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', fontSize: '12px', fontWeight: 600,
+                      borderColor: isPlanMode ? 'var(--accent)' : 'rgba(255,255,255,0.08)',
+                      background: isPlanMode ? 'rgba(99, 102, 241, 0.15)' : 'rgba(255,255,255,0.02)',
+                      color: isPlanMode ? 'var(--accent)' : 'var(--text-muted)'
+                    }}
+                    onClick={() => {
+                      setIsPlanMode(!isPlanMode);
+                      setIsMindmapMode(false);
+                      setIsSourceMode(false);
+                      setFocusedLineIdx(null);
+                      setDragSelectStartIdx(null);
+                      setDragSelectEndIdx(null);
+                    }}
+                    aria-pressed={isPlanMode}
+                    title={isPlanMode ? 'Editör Moduna Geç' : 'Plan görünümü: başlıklar evre kartı, görevler dört durumlu işaret (yapılacak / sırada / bitti / beklemede)'}
+                  >
+                    <ListChecks size={14} /> Plan
                   </button>
                 )}
 
@@ -10119,6 +10166,10 @@ export default function NotesView({
                       }}
                       onRequestConfirm={onRequestConfirm}
                     />
+                  </div>
+                ) : isPlanMode ? (
+                  <div style={{ flex: 1, overflowY: 'auto', padding: '18px 24px' }}>
+                    <ProjectPlanView name={activeNote.name.replace(/\.md$/i, '')} content={editorContent} onSaveNote={(t) => setEditorContent(t)} />
                   </div>
                 ) : (
                   <div

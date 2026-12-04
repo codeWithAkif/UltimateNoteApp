@@ -1,3 +1,4 @@
+import StatusMark, { markFromKanban } from './StatusMark';
 import React, { useEffect, useRef, useState } from 'react';
 import type { TimelineItem } from '../App';
 import { Clock, Tag, Settings, Plus, Trash2, ArrowUp, ArrowDown, X, Eye, EyeOff, Lock, Check, Paperclip, Sparkles } from 'lucide-react';
@@ -170,8 +171,9 @@ export default function KanbanBoard({
           ↳ {parentTask.content}
         </div>
       )}
-      <div style={{ fontSize: '13px', lineHeight: '1.4', marginBottom: '8px', color: 'var(--text-primary)' }}>
-        {task.content}
+      <div style={{ fontSize: '13px', lineHeight: '1.4', marginBottom: '8px', color: 'var(--text-primary)', display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
+        <StatusMark s={markFromKanban(colKey)} size={16} style={{ marginTop: '2px' }} />
+        <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{task.content}</span>
       </div>
       {kids.length > 0 && (
         <div style={{ marginBottom: '8px', padding: '6px', borderRadius: '6px', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '4px' }}>
@@ -187,7 +189,7 @@ export default function KanbanBoard({
                 title="Alt görev — başka sütuna sürükleyerek durumunu değiştirebilirsiniz"
                 style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', padding: '3px 4px', borderRadius: '4px', cursor: 'grab', color: kDone ? 'var(--text-muted)' : 'var(--text-primary)', textDecoration: kDone ? 'line-through' : 'none' }}
               >
-                <span style={{ display: 'inline-flex', color: kDone ? '#4caf50' : 'var(--text-muted)' }}>{kDone ? <Check size={12} /> : <Clock size={12} />}</span>
+                <StatusMark s={markFromKanban(resolveStatus(k))} size={13} />
                 <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{k.content}</span>
               </div>
             );

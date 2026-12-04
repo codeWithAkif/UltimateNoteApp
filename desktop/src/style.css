@@ -3380,6 +3380,12 @@ input:focus, textarea:focus, select:focus {
   box-shadow: 0 0 8px rgba(16, 185, 129, 0.3);
 }
 
+/* [/] sırada: yarım dolu turuncu kutu (Plan, Kanban ve Görevler ekranlarıyla aynı dil) */
+.preview-checklist-item.doing .preview-custom-checkbox {
+  border-color: #e8a65d;
+  background: linear-gradient(90deg, #e8a65d 50%, transparent 50%);
+}
+
 .preview-custom-checkbox::after {
   content: '';
   width: 4px;

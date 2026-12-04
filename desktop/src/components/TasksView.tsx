@@ -45,6 +45,7 @@ export interface WorkspaceTask {
   id: string; // FilePath + LineIdx
   content: string;
   isChecked: boolean;
+  isDoing?: boolean; // [/] işareti: sırada (yapılıyor)
   lineIdx: number;
   filePath: string;
   noteName: string;
@@ -279,6 +280,7 @@ export default function TasksView({
               const leadingWhitespace = checklistMatch[1];
               const indent = leadingWhitespace.length;
               const isChecked = checklistMatch[3].toLowerCase() === 'x';
+              const isDoing = checklistMatch[3] === '/';
               const rawText = checklistMatch[4];
 
               // Pop from stack until top of stack has strictly less indent
@@ -409,6 +411,7 @@ export default function TasksView({
                 id: taskId,
                 content: displayContent,
                 isChecked,
+                isDoing,
                 lineIdx: idx,
                 filePath: note.path,
                 noteName: note.name,
@@ -1552,7 +1555,7 @@ export default function TasksView({
                 
                 return (
                   <div key={task.id} className="preview-checklist-wrapper-container workspace-task-item">
-                    <div className={`preview-checklist-item ${task.isChecked ? 'checked' : ''}`}>
+                    <div className={`preview-checklist-item ${task.isChecked ? 'checked' : task.isDoing ? 'doing' : ''}`}>
                       
                       {/* Checkbox */}
                       <div className="preview-checkbox-wrapper" onClick={() => handleToggleTask(task)}>

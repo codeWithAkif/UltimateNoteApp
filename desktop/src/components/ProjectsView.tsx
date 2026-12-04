@@ -1,4 +1,6 @@
+import { FAZ_PLAN_SKELETON } from '../noteTemplates';
 import { isProjectNote, type ProjectNavRequest } from '../quickSlots';
+import ProjectPlanView from './ProjectPlanView';
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import type { TimelineItem } from '../App';
 import KanbanBoard from './KanbanBoard';
@@ -178,6 +180,17 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
   const [assignedOpen, setAssignedOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<'dashboard' | 'kanban' | 'clients'>('dashboard');
   const [selectedProject, setSelectedProject] = useState<string | null>(null);
+  // Seçili projede "Plan" (yol haritası) görünümü: evre kartları ve dört durumlu işaretler; tercih hatırlanır
+  const [showPlan, setShowPlan] = useState<boolean>(() => { try { return localStorage.getItem('projects-plan-v1') === '1'; } catch { return false; } });
+  const choosePlan = (v: boolean) => { setShowPlan(v); try { localStorage.setItem('projects-plan-v1', v ? '1' : '0'); } catch { /* yoksay */ } };
+  const planToggle = (
+    <div role="group" aria-label="Proje görünümü" style={{ display: 'inline-flex', border: '1px solid var(--border-color)', borderRadius: '9px', overflow: 'hidden', margin: '6px 0 4px' }}>
+      {([[false, 'Genel Bakış'], [true, 'Plan']] as [boolean, string][]).map(([v, label]) => (
+        <button key={label} type="button" onClick={() => choosePlan(v)} aria-pressed={showPlan === v}
+          style={{ padding: '6px 14px', fontSize: '13px', fontWeight: 600, cursor: 'pointer', border: 'none', background: showPlan === v ? 'var(--accent-color)' : 'var(--bg-secondary)', color: showPlan === v ? '#fff' : 'var(--text-primary)' }}>{label}</button>
+      ))}
+    </div>
+  );
   useEffect(() => { onProjectContext?.(selectedProject); }, [selectedProject]);
 
   // ---- Görev ekleri (bkz. services/taskAttachments.ts) ----
@@ -531,12 +544,14 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
   >(null);
   const [createModalInput, setCreateModalInput] = useState('');
   // Yeni projeye "Proje Başlangıç Kontrol Listesi" eklensin mi? Son seçim hatırlanır (varsayılan: evet).
-  const [withChecklist, setWithChecklist] = useState<boolean>(() => {
-    try { return localStorage.getItem('project_kickoff_checklist_v1') !== '0'; } catch { return true; }
+  // Yeni proje şablonu: başlangıç kontrol listesi (eski davranış, varsayılan) · faz planı (Plan görünümüne hazır) · boş. Son seçim hatırlanır.
+  type ProjectTpl = 'checklist' | 'faz' | 'bos';
+  const [projectTpl, setProjectTpl] = useState<ProjectTpl>(() => {
+    try { const v = localStorage.getItem('project_template_v2'); if (v === 'checklist' || v === 'faz' || v === 'bos') return v; return localStorage.getItem('project_kickoff_checklist_v1') === '0' ? 'bos' : 'checklist'; } catch { return 'checklist'; }
   });
-  const changeWithChecklist = (v: boolean) => {
-    setWithChecklist(v);
-    try { localStorage.setItem('project_kickoff_checklist_v1', v ? '1' : '0'); } catch { /* yoksay */ }
+  const changeProjectTpl = (v: ProjectTpl) => {
+    setProjectTpl(v);
+    try { localStorage.setItem('project_template_v2', v); } catch { /* yoksay */ }
   };
 
   // ============ İŞ PLANLA (esnek, tekrar-hesaplanabilir Gantt planlayıcı) ============
@@ -1067,7 +1082,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
       alert(`"${cleanName}" adında bir proje zaten var.`);
       return;
     }
-    await onSaveNote(path, `# ${cleanName}\n\n#proje #${clientSlug}\n${withChecklist ? PROJECT_KICKOFF_CHECKLIST : ''}`);
+    await onSaveNote(path, `# ${cleanName}\n\n#proje #${clientSlug}\n${projectTpl === 'checklist' ? PROJECT_KICKOFF_CHECKLIST : projectTpl === 'faz' ? '\n' + FAZ_PLAN_SKELETON : ''}`);
   };
 
   return (
@@ -1248,9 +1263,19 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
 
         {/* Main View Area */}
         <div className="projects-main-view" style={{ flex: 1, overflow: 'hidden' }}>
-          {activeTab === 'dashboard' && (
+          {activeTab === 'dashboard' && selectedProject && showPlan && (() => {
+            const pn = projectNotes.find(n => n.name.replace('.md', '') === selectedProject);
+            return (
+              <div style={{ padding: '24px', overflowY: 'auto', height: '100%' }}>
+                {planToggle}
+                <ProjectPlanView name={selectedProject} content={pn ? scannedContents[pn.path] || '' : ''} onSaveNote={pn && onSaveNote ? (t) => onSaveNote(pn.path, t) : undefined} />
+              </div>
+            );
+          })()}
+          {activeTab === 'dashboard' && !(selectedProject && showPlan) && (
             <div style={{ padding: '24px', overflowY: 'auto', height: '100%' }}>
               <h2>{selectedProject ? selectedProject : 'Genel Bakış'}</h2>
+              {selectedProject && planToggle}
 
               {radarItems.length > 0 && (
                 <div style={{ marginTop: '16px', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '12px', padding: '14px 16px' }}>
@@ -2008,9 +2033,14 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
                 }}
               />
               {createModal.type === 'project' && (
-                <label style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', margin: '-4px 0 16px', fontSize: '12.5px', color: 'var(--text-secondary)', cursor: 'pointer' }}>
-                  <input type="checkbox" checked={withChecklist} onChange={(e) => changeWithChecklist(e.target.checked)} style={{ marginTop: '2px' }} />
-                  <span>Proje Başlangıç Kontrol Listesi eklensin (kapsam, mimari, güvenlik…)</span>
+                <label style={{ display: 'flex', flexDirection: 'column', gap: '4px', margin: '-4px 0 16px', fontSize: '12.5px', color: 'var(--text-secondary)' }}>
+                  <span>Şablon</span>
+                  <select value={projectTpl} onChange={(e) => changeProjectTpl(e.target.value as ProjectTpl)} aria-label="Proje şablonu"
+                    style={{ padding: '8px 10px', fontSize: '13px', background: 'var(--bg-tertiary)', border: '1px solid var(--border-color)', borderRadius: '8px', color: 'var(--text-primary)', outline: 'none', cursor: 'pointer' }}>
+                    <option value="checklist">Başlangıç kontrol listesi (kapsam, mimari, güvenlik…)</option>
+                    <option value="faz">Faz planı (Plan görünümüne hazır evreler)</option>
+                    <option value="bos">Boş proje</option>
+                  </select>
                 </label>
               )}
               <div style={{ display: 'flex', gap: '10px' }}>
