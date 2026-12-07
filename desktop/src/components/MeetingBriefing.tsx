@@ -48,7 +48,7 @@ export function BriefingLauncherModal({ events, onPick, onClose, errand }: {
         flex: 1, padding: '8px 10px', fontSize: '12.5px', fontWeight: 700, cursor: 'pointer', borderRadius: '8px',
         border: '1px solid var(--border-color)', whiteSpace: 'nowrap',
         background: tab === key ? 'var(--accent-color)' : 'var(--bg-tertiary)',
-        color: tab === key ? '#fff' : 'var(--text-secondary)'
+        color: tab === key ? 'var(--on-accent)' : 'var(--text-secondary)'
       }}
     >
       {text}
@@ -114,7 +114,7 @@ export function BriefingLauncherModal({ events, onPick, onClose, errand }: {
                 type="button"
                 disabled={!custom.trim()}
                 onClick={() => onPick(custom.trim(), '')}
-                style={{ ...smallBtn, background: 'var(--accent-color)', color: '#fff', border: 'none', opacity: custom.trim() ? 1 : 0.5 }}
+                style={{ ...smallBtn, background: 'var(--accent-color)', color: 'var(--on-accent)', border: 'none', opacity: custom.trim() ? 1 : 0.5 }}
               >
                 Hazırla
               </button>
@@ -217,7 +217,7 @@ export function MeetingBriefingModal({ title, when, notes, fileContents, tasks, 
         </div>
 
         {state === 'loading' && <AiWorking text="Brifing hazırlanıyor, notlarınız taranıyor…" />}
-        {state === 'error' && <div style={{ marginTop: '16px', fontSize: '12.5px', color: '#ef4444', overflowWrap: 'anywhere' }}>{error}</div>}
+        {state === 'error' && <div style={{ marginTop: '16px', fontSize: '12.5px', color: 'var(--danger-color)', overflowWrap: 'anywhere' }}>{error}</div>}
         {state === 'ready' && briefing && (
           <div>
             {briefing.ozet && <p style={{ margin: '14px 0 0 0', fontSize: '13.5px', lineHeight: 1.55 }}>{briefing.ozet}</p>}

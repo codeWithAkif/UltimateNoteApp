@@ -887,14 +887,14 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
   }, [wake, voice, ready]);
 
   // ---------------- görünüm ----------------
-  const stateNote = (c: CardT) => c.not && <div style={{ ...lab, marginTop: '4px', color: c.state === 'hata' ? '#ef4444' : c.state === 'yapildi' ? '#22c55e' : undefined }}>{c.not}</div>;
+  const stateNote = (c: CardT) => c.not && <div style={{ ...lab, marginTop: '4px', color: c.state === 'hata' ? 'var(--danger-color)' : c.state === 'yapildi' ? 'var(--green)' : undefined }}>{c.not}</div>;
   const renderCard = (m: Msg, c: CardT) => {
     const a = c.a;
     const done = c.state === 'yapildi' || c.state === 'iptal';
     const head = (icon: React.ReactNode, title: string) => <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 500 }}>{icon}{title}</div>;
     if (a.tur === 'git') return (
       <div key={c.id} style={card}>{head(<Navigation size={14} />, `${screenById(a.ekran || '')?.ad || a.ekran} ekranına git`)}
-        <div style={{ marginTop: '6px' }}>{c.state === 'yapildi' ? <span style={{ color: '#22c55e' }}>Açıldı ✓</span> : <button type="button" style={btnP} onClick={() => { onNavigate(a.ekran!); patchCard(m.id, c.id, { state: 'yapildi' }); }}>Aç</button>}</div></div>
+        <div style={{ marginTop: '6px' }}>{c.state === 'yapildi' ? <span style={{ color: 'var(--green)' }}>Açıldı ✓</span> : <button type="button" style={btnP} onClick={() => { onNavigate(a.ekran!); patchCard(m.id, c.id, { state: 'yapildi' }); }}>Aç</button>}</div></div>
     );
     if (a.tur === 'notu_tasarla') return (
       <div key={c.id} style={card}>{head(<FileText size={14} />, 'Notu yeniden tasarla')}
@@ -903,14 +903,14 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
         {c.design && (
           <>
             <div style={{ fontSize: '12.5px', marginTop: '6px' }}>{c.design.sonuc.ozet}</div>
-            {c.design.sonuc.uyarilar.map((u, i) => <div key={i} style={{ fontSize: '11.5px', color: '#f59e0b', marginTop: '3px' }}>{u}</div>)}
+            {c.design.sonuc.uyarilar.map((u, i) => <div key={i} style={{ fontSize: '11.5px', color: 'var(--warning-color)', marginTop: '3px' }}>{u}</div>)}
             <div style={{ marginTop: '6px', maxHeight: '220px', overflowY: 'auto', background: 'var(--bg-secondary)', borderRadius: '8px', padding: '6px 8px', fontFamily: 'Consolas, monospace', fontSize: '11px', lineHeight: 1.5 }}>
-              {c.design.diff.map((d, i) => d.t === 'ayni' ? null : <div key={i} style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', color: d.t === 'ekle' ? '#22c55e' : '#ef4444', background: d.t === 'ekle' ? 'rgba(34,197,94,0.08)' : 'rgba(239,68,68,0.08)' }}>{d.t === 'ekle' ? '+ ' : '− '}{d.s || ' '}</div>)}
+              {c.design.diff.map((d, i) => d.t === 'ayni' ? null : <div key={i} style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', color: d.t === 'ekle' ? 'var(--green)' : 'var(--danger-color)', background: d.t === 'ekle' ? 'rgba(var(--green-rgb), 0.08)' : 'rgba(var(--danger-rgb), 0.08)' }}>{d.t === 'ekle' ? '+ ' : '− '}{d.s || ' '}</div>)}
               {c.design.diff.every(d => d.t === 'ayni') && <div style={lab}>Değişiklik yok.</div>}
             </div>
             <div style={{ ...lab, marginTop: '4px' }}>Yeşil: eklenen · kırmızı: silinen/taşınan satırlar</div>
             {c.state === 'hazir' && <div style={{ display: 'flex', gap: '6px', marginTop: '6px' }}><button type="button" style={btnP} onClick={() => void applyDesign(m.id, c)}><Check size={13} /> Uygula</button><button type="button" style={btn} onClick={() => patchCard(m.id, c.id, { state: 'iptal', not: 'Vazgeçildi.' })}>Vazgeç</button></div>}
-            {c.state === 'yapildi' && <div style={{ marginTop: '6px', display: 'flex', alignItems: 'center', gap: '8px' }}><span style={{ color: '#22c55e' }}>Uygulandı ✓</span><button type="button" style={btn} onClick={() => void undoDesign(m.id, c)}><Undo2 size={13} /> Geri al</button></div>}
+            {c.state === 'yapildi' && <div style={{ marginTop: '6px', display: 'flex', alignItems: 'center', gap: '8px' }}><span style={{ color: 'var(--green)' }}>Uygulandı ✓</span><button type="button" style={btn} onClick={() => void undoDesign(m.id, c)}><Undo2 size={13} /> Geri al</button></div>}
           </>
         )}
         {c.state !== 'yapildi' && stateNote(c)}
@@ -926,7 +926,7 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
     if (a.tur === 'gorev') return (
       <div key={c.id} style={card}>{head(<Check size={14} />, `Görev: ${a.baslik}`)}
         <div style={lab}>{ymdLabel(a.tarih || '')}{a.saat ? ` · ${a.saat}-${a.bitis}` : ' · saat yok'}{a.proje ? ` · Proje: ${a.proje}` : ''}{a.tekrar ? ` · Tekrar: ${a.tekrar === 'daily' ? 'her gün' : a.tekrar === 'weekly' ? 'her hafta' : 'her ay'}` : ''}</div>
-        {a.projeIstek && <div style={{ fontSize: '11.5px', color: '#f59e0b', marginTop: '3px' }}>"{a.projeIstek}" adıyla tek bir proje eşleşmedi (yok ya da birden fazla benzer var); görev Gelen Kutusu'na (inbox.md) eklenecek.</div>}
+        {a.projeIstek && <div style={{ fontSize: '11.5px', color: 'var(--warning-color)', marginTop: '3px' }}>"{a.projeIstek}" adıyla tek bir proje eşleşmedi (yok ya da birden fazla benzer var); görev Gelen Kutusu'na (inbox.md) eklenecek.</div>}
         {!done && c.state !== 'hata' && <div style={{ display: 'flex', gap: '6px', marginTop: '6px' }}><button type="button" style={btnP} onClick={() => void doTask(m.id, c)}><Check size={13} /> Ekle</button><button type="button" style={btn} onClick={() => patchCard(m.id, c.id, { state: 'iptal', not: 'Vazgeçildi.' })}>Vazgeç</button></div>}
         {stateNote(c)}
       </div>
@@ -934,7 +934,7 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
     if (a.tur === 'proje_ac') return (
       <div key={c.id} style={card}>{head(<FileText size={14} />, `Proje aç: ${a.ad}`)}
         <div style={lab}>Müşteri: {a.musteri || a.musteriIstek}</div>
-        {a.musteriIstek && <div style={{ fontSize: '11.5px', color: '#f59e0b', marginTop: '3px' }}>"{a.musteriIstek}" adında müşteri yok. Aşağıdan yeni müşteri olarak açabilirsiniz; ya da başka bir müşteri adı söyleyin.</div>}
+        {a.musteriIstek && <div style={{ fontSize: '11.5px', color: 'var(--warning-color)', marginTop: '3px' }}>"{a.musteriIstek}" adında müşteri yok. Aşağıdan yeni müşteri olarak açabilirsiniz; ya da başka bir müşteri adı söyleyin.</div>}
         {!done && c.state !== 'hata' && <div style={{ display: 'flex', gap: '6px', marginTop: '6px', flexWrap: 'wrap' }}><button type="button" style={btnP} onClick={() => void (a.musteri ? doProjeAc(m.id, c) : doMusteriVeProje(m.id, c))}><Check size={13} /> {a.musteri ? 'Projeyi aç' : 'Müşteriyi de aç'}</button><button type="button" style={btn} onClick={() => patchCard(m.id, c.id, { state: 'iptal', not: 'Vazgeçildi.' })}>Vazgeç</button></div>}
         {stateNote(c)}
       </div>
@@ -943,7 +943,7 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
       <div key={c.id} style={card}>{head(<Check size={14} />, `${a.basliklar?.length} görev ekle`)}
         <div style={lab}>{a.proje ? `Proje: ${a.proje}` : 'Gelen Kutusu (inbox.md)'}{a.tarih ? ` · ${ymdLabel(a.tarih)}` : ''}</div>
         <ul style={{ margin: '4px 0 0', paddingLeft: '18px' }}>{a.basliklar?.map((b, i) => <li key={i}>{b}</li>)}</ul>
-        {a.projeIstek && <div style={{ fontSize: '11.5px', color: '#f59e0b', marginTop: '3px' }}>"{a.projeIstek}" adıyla tek bir proje eşleşmedi; görevler Gelen Kutusu'na eklenecek.</div>}
+        {a.projeIstek && <div style={{ fontSize: '11.5px', color: 'var(--warning-color)', marginTop: '3px' }}>"{a.projeIstek}" adıyla tek bir proje eşleşmedi; görevler Gelen Kutusu'na eklenecek.</div>}
         {!done && c.state !== 'hata' && <div style={{ display: 'flex', gap: '6px', marginTop: '6px' }}><button type="button" style={btnP} onClick={() => void doTasks(m.id, c)}><Check size={13} /> Ekle</button><button type="button" style={btn} onClick={() => patchCard(m.id, c.id, { state: 'iptal', not: 'Vazgeçildi.' })}>Vazgeç</button></div>}
         {stateNote(c)}
       </div>
@@ -954,8 +954,8 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
       const durAd = (k: string) => columnsFor(cs[0]?.proje || a.proje).find(x => x.key === k)?.title || k;
       return (
         <div key={c.id} style={card}>{head(<Check size={14} />, `Görevi taşı → ${hedefAd}`)}
-          {a.projeIstek && <div style={{ fontSize: '11.5px', color: '#f59e0b', marginTop: '3px' }}>"{a.projeIstek}" adıyla proje eşleşmedi; tüm projelerde arandı.</div>}
-          {!cs.length && <div style={{ fontSize: '11.5px', color: '#f59e0b', marginTop: '3px' }}>"{a.baslik}" ile eşleşen görev bulunamadı. Görev adını daha açık yazıp tekrar deneyin.</div>}
+          {a.projeIstek && <div style={{ fontSize: '11.5px', color: 'var(--warning-color)', marginTop: '3px' }}>"{a.projeIstek}" adıyla proje eşleşmedi; tüm projelerde arandı.</div>}
+          {!cs.length && <div style={{ fontSize: '11.5px', color: 'var(--warning-color)', marginTop: '3px' }}>"{a.baslik}" ile eşleşen görev bulunamadı. Görev adını daha açık yazıp tekrar deneyin.</div>}
           {cs.length > 0 && <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', marginTop: '4px' }}>
             {cs.length > 1 && <div style={lab}>Birden fazla eşleşme var, birini seçin:</div>}
             {cs.map((t, i) => (
@@ -984,7 +984,7 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
         <div key={c.id} style={card}>{head(<Check size={14} />, 'Alındı olarak işaretle')}
           {bg.map((g, gi) => (
             <div key={gi} style={{ marginTop: '4px' }}>
-              {g.cands.length === 0 && <div style={{ fontSize: '11.5px', color: '#f59e0b' }}>"{g.istek}" listede açık madde olarak yok; bir şey eklenmedi.</div>}
+              {g.cands.length === 0 && <div style={{ fontSize: '11.5px', color: 'var(--warning-color)' }}>"{g.istek}" listede açık madde olarak yok; bir şey eklenmedi.</div>}
               {g.cands.map((it, i) => (
                 <label key={`${it.line}`} style={{ display: 'flex', gap: '6px', alignItems: 'flex-start' }}>
                   {(g.cands.length > 1) && <input type="radio" disabled={done} checked={g.pick === i} onChange={() => patchCard(m.id, c.id, { buy: bg.map((x, xi) => (xi === gi ? { ...x, pick: i } : x)) })} />}
@@ -1019,7 +1019,7 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
     if (a.tur === 'finans') return (
       <div key={c.id} style={card}>{head(<Check size={14} />, `${a.finTur === 'gelir' ? 'Gelir' : 'Gider'}: ${fmtTL(a.tutar || 0)}`)}
         <div style={lab}>{a.kategori}{a.baslik ? ` · ${a.baslik}` : ''} · {ymdLabel(a.tarih || '')}</div>
-        {!financeCategoryNames.includes(a.kategori || '') && <div style={{ fontSize: '11.5px', color: '#f59e0b', marginTop: '3px' }}>"{a.kategori}" kategorisi listede yok; bu adla kaydedilecek.</div>}
+        {!financeCategoryNames.includes(a.kategori || '') && <div style={{ fontSize: '11.5px', color: 'var(--warning-color)', marginTop: '3px' }}>"{a.kategori}" kategorisi listede yok; bu adla kaydedilecek.</div>}
         {okBtns(() => void doFinans(m.id, c), 'Kaydet')}{stateNote(c)}
       </div>
     );
@@ -1039,8 +1039,8 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
       const cs = c.cands || [];
       return (
         <div key={c.id} style={card}>{head(<Check size={14} />, `Görevi taşı → ${ymdLabel(a.tarih || '')}`)}
-          {a.projeIstek && <div style={{ fontSize: '11.5px', color: '#f59e0b', marginTop: '3px' }}>"{a.projeIstek}" adıyla proje eşleşmedi; tüm projelerde arandı.</div>}
-          {!cs.length && <div style={{ fontSize: '11.5px', color: '#f59e0b', marginTop: '3px' }}>"{a.baslik}" ile eşleşen görev bulunamadı. Görev adını daha açık yazıp tekrar deneyin.</div>}
+          {a.projeIstek && <div style={{ fontSize: '11.5px', color: 'var(--warning-color)', marginTop: '3px' }}>"{a.projeIstek}" adıyla proje eşleşmedi; tüm projelerde arandı.</div>}
+          {!cs.length && <div style={{ fontSize: '11.5px', color: 'var(--warning-color)', marginTop: '3px' }}>"{a.baslik}" ile eşleşen görev bulunamadı. Görev adını daha açık yazıp tekrar deneyin.</div>}
           {cs.length > 0 && <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', marginTop: '4px' }}>
             {cs.length > 1 && <div style={lab}>Birden fazla eşleşme var, birini seçin:</div>}
             {cs.map((t, i) => (
@@ -1134,7 +1134,7 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
       {fired.length > 0 && (
         <div style={{ position: 'fixed', right: '16px', bottom: open ? '16px' : '72px', display: 'flex', flexDirection: 'column', gap: '8px', zIndex: 2147482000, width: 'min(340px, calc(100vw - 32px))', transform: open ? 'translateX(calc(-1 * min(430px, 100vw) - 8px))' : 'none' }}>
           {fired.map(f => (
-            <div key={f.id} style={{ ...card, background: 'var(--bg-secondary)', boxShadow: '0 6px 22px rgba(0,0,0,0.35)' }}>
+            <div key={f.id} style={{ ...card, background: 'var(--bg-secondary)', boxShadow: '0 6px 22px rgba(var(--sh-rgb), 0.35)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 500 }}><Bell size={14} /> {f.rule.eylem.tur === 'bildir' ? f.rule.eylem.baslik : f.rule.ad}</div>
               <div style={lab}>{f.rule.eylem.mesaj || (f.rule.eylem.tur === 'ac' ? `${screenById(f.rule.eylem.ekran)?.ad || f.rule.eylem.ekran} ekranını açın` : f.rule.ad)}</div>
               <div style={{ display: 'flex', gap: '6px', marginTop: '6px' }}>
@@ -1148,21 +1148,21 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
 
       {!open && (
         <button type="button" onClick={() => setOpenP(true)} aria-label="Asistanı aç (Ctrl+K)" title="Asistan (Ctrl+K)"
-          style={{ position: 'fixed', right: '12px', bottom: '12px', width: '56px', height: '56px', borderRadius: '50%', border: '1px solid rgba(34,211,238,0.45)', background: 'radial-gradient(circle,#06243a 0%,#030b14 100%)', color: '#fff', cursor: 'pointer', display: 'grid', placeItems: 'center', zIndex: 2147482000, boxShadow: '0 0 18px rgba(34,211,238,0.35), 0 6px 20px rgba(0,0,0,0.5)', padding: 0 }}>
+          style={{ position: 'fixed', right: '12px', bottom: '12px', width: '56px', height: '56px', borderRadius: '50%', border: '1px solid rgba(var(--cyan-soft-rgb), 0.45)', background: 'radial-gradient(circle,#06243a 0%,#030b14 100%)', color: 'var(--on-accent)', cursor: 'pointer', display: 'grid', placeItems: 'center', zIndex: 2147482000, boxShadow: '0 0 18px rgba(var(--cyan-soft-rgb), 0.35), 0 6px 20px rgba(var(--sh-rgb), 0.5)', padding: 0 }}>
           <JarvisCore state={coreState} size={56} level={coreLevel} />
         </button>
       )}
 
       {open && (
-        <div role="dialog" aria-label="Asistan" style={{ position: 'fixed', right: 0, bottom: 0, ...(wide ? { height: '66vh', borderTop: border, borderTopLeftRadius: '10px' } : { top: 0 }), width: 'min(430px, 100vw)', background: 'var(--bg-secondary)', borderLeft: border, display: 'flex', flexDirection: 'column', zIndex: 2147482000, boxShadow: '-8px 0 30px rgba(0,0,0,0.35)' }}>
+        <div role="dialog" aria-label="Asistan" style={{ position: 'fixed', right: 0, bottom: 0, ...(wide ? { height: '66vh', borderTop: border, borderTopLeftRadius: '10px' } : { top: 0 }), width: 'min(430px, 100vw)', background: 'var(--bg-secondary)', borderLeft: border, display: 'flex', flexDirection: 'column', zIndex: 2147482000, boxShadow: '-8px 0 30px rgba(var(--sh-rgb), 0.35)' }}>
           <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '6px 8px', padding: '10px 12px', borderBottom: border }}>
             <JarvisCore state={coreState} size={34} level={coreLevel} />
             <div style={{ fontWeight: 500, flex: '1 1 90px', minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Asistan <span style={lab}>· {screenById(tab)?.ad || tab}</span></div>
-            <button type="button" style={{ ...btn, padding: '4px 8px', fontSize: '11.5px', background: auto ? 'var(--accent-color)' : undefined, color: auto ? '#fff' : undefined }} onClick={toggleAuto} title={auto ? 'Otomatik: net işlemler sormadan yapılır. Kapatmak için dokunun.' : 'Sor: her işlem için onay istenir. Otomatik için dokunun.'}>{auto ? '⚡ Otomatik' : 'Sor'}</button>
+            <button type="button" style={{ ...btn, padding: '4px 8px', fontSize: '11.5px', background: auto ? 'var(--accent-color)' : undefined, color: auto ? 'var(--on-accent)' : undefined }} onClick={toggleAuto} title={auto ? 'Otomatik: net işlemler sormadan yapılır. Kapatmak için dokunun.' : 'Sor: her işlem için onay istenir. Otomatik için dokunun.'}>{auto ? '⚡ Otomatik' : 'Sor'}</button>
             {(SpeechCls || canRecord()) && <button type="button" style={{ ...btn, padding: '4px 8px', fontSize: '11.5px' }} onClick={() => void startVoice()} title="Sesli mod: konuşarak sürekli sohbet" aria-label="Sesli mod"><Mic size={13} /></button>}
             {wide && <button type="button" style={{ ...btn, padding: '4px 8px', fontSize: '11.5px' }} onClick={() => { setHoloBrief(false); setHolo(true); }} title="Jarvis masası: elinizi kamerayla izler, çimdikle ekranları açarsınız (Ctrl+Shift+J)" aria-label="Jarvis masasını aç"><Hand size={13} /></button>}
             <button type="button" style={{ ...btn, padding: '4px 8px', fontSize: '11.5px' }} onClick={() => setSpace(true)} title="Not uzayı: tüm notlarınız önünüzde yüzer; tıklayıp sağda açın, rafa toplayıp yan yana okuyun (Ctrl+Shift+U)" aria-label="Not uzayını aç"><Orbit size={13} /></button>
-            <button type="button" style={{ ...btn, padding: '4px 7px', background: voiceCfg ? 'var(--accent-color)' : undefined, color: voiceCfg ? '#fff' : undefined }} onClick={() => setVoiceCfg(v => !v)} title="Ses ayarları: Azure doğal Türkçe sesi" aria-label="Ses ayarları" aria-pressed={voiceCfg}><Settings2 size={14} /></button>
+            <button type="button" style={{ ...btn, padding: '4px 7px', background: voiceCfg ? 'var(--accent-color)' : undefined, color: voiceCfg ? 'var(--on-accent)' : undefined }} onClick={() => setVoiceCfg(v => !v)} title="Ses ayarları: Azure doğal Türkçe sesi" aria-label="Ses ayarları" aria-pressed={voiceCfg}><Settings2 size={14} /></button>
             <button type="button" style={{ ...btn, padding: '4px 7px', flexShrink: 0, order: 2 }} onClick={() => setOpenP(false)} aria-label="Asistanı kapat" title="Kapat (aşağıdaki simgeye iner; Ctrl+K ile geri açılır)"><X size={14} /></button>
           </div>
           {voiceCfg && <AzureVoiceSettings />}
@@ -1174,7 +1174,7 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
 
           {view === 'kurallar' ? (
             <div style={{ flex: 1, overflowY: 'auto', padding: '12px 14px' }}>
-              {formErr && <div style={{ fontSize: '12px', color: '#ef4444', marginBottom: '8px', overflowWrap: 'anywhere' }}>{formErr}</div>}
+              {formErr && <div style={{ fontSize: '12px', color: 'var(--danger-color)', marginBottom: '8px', overflowWrap: 'anywhere' }}>{formErr}</div>}
               <div style={{ fontWeight: 600, marginBottom: '4px' }}>Alarmlar</div>
               <div style={{ ...lab, marginBottom: '8px', lineHeight: 1.55 }}>Tek seferlik hatırlatmalar. Not: <code>Hatırlatmalar/&lt;tarih&gt;.md</code></div>
               <div style={{ ...card, marginBottom: '8px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -1249,7 +1249,7 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
                 )}
                 {msgs.map(m => (
                   <div key={m.id} style={{ alignSelf: m.role === 'user' ? 'flex-end' : 'stretch', maxWidth: m.role === 'user' ? '90%' : '100%' }}>
-                    <div style={{ background: m.role === 'user' ? 'var(--accent-color)' : 'var(--bg-tertiary)', color: m.role === 'user' ? '#fff' : 'var(--text-primary)', borderRadius: '10px', padding: '8px 11px', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', lineHeight: 1.55 }}>{m.text}</div>
+                    <div style={{ background: m.role === 'user' ? 'var(--accent-color)' : 'var(--bg-tertiary)', color: m.role === 'user' ? 'var(--on-accent)' : 'var(--text-primary)', borderRadius: '10px', padding: '8px 11px', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', lineHeight: 1.55 }}>{m.text}</div>
                     {m.cards && <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginTop: '6px' }}>{m.cards.map(c => (<React.Fragment key={c.id}>{renderCard(m, c)}{canUndo(c) && <div style={{ marginTop: '-2px' }}><button type="button" style={btn} onClick={() => void doUndo(m.id, c)}><Undo2 size={13} /> Geri al</button></div>}</React.Fragment>))}</div>}
                   </div>
                 ))}
@@ -1274,12 +1274,12 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
                 <div ref={endRef} />
               </div>
               <div style={{ padding: '10px 12px', borderTop: border }}>
-                {err && <div style={{ fontSize: '12px', color: '#ef4444', marginBottom: '6px', overflowWrap: 'anywhere' }}>{err}</div>}
+                {err && <div style={{ fontSize: '12px', color: 'var(--danger-color)', marginBottom: '6px', overflowWrap: 'anywhere' }}>{err}</div>}
                 <div style={{ display: 'flex', gap: '6px', alignItems: 'flex-end' }}>
                   <textarea value={input} onChange={(e) => setInput(e.target.value)} rows={2} aria-label="Asistana mesaj" placeholder={noteOpen ? 'Örn. başlığı mavi yap, altını 3 parçaya böl…' : 'Ne yapmak istersiniz?'}
                     onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void send(); } }}
                     style={{ flex: 1, resize: 'none', background: 'var(--bg-tertiary)', border, color: 'var(--text-primary)', borderRadius: '8px', padding: '7px 9px', fontSize: '13px', fontFamily: 'inherit', boxSizing: 'border-box' }} />
-                  {(SpeechCls || canRecord()) && <button type="button" style={{ ...btn, padding: '8px', background: listening ? '#ef4444' : undefined, color: listening ? '#fff' : undefined, opacity: transcribing ? 0.5 : 1 }} disabled={transcribing} onClick={() => void toggleMic()} aria-label={listening ? 'Dinlemeyi durdur' : 'Sesle yaz'} title={listening ? 'Bitirmek için tekrar basın' : transcribing ? 'Yazıya çevriliyor…' : 'Konuşmak için basın'}><Mic size={14} /></button>}
+                  {(SpeechCls || canRecord()) && <button type="button" style={{ ...btn, padding: '8px', background: listening ? 'var(--danger-color)' : undefined, color: listening ? 'var(--on-accent)' : undefined, opacity: transcribing ? 0.5 : 1 }} disabled={transcribing} onClick={() => void toggleMic()} aria-label={listening ? 'Dinlemeyi durdur' : 'Sesle yaz'} title={listening ? 'Bitirmek için tekrar basın' : transcribing ? 'Yazıya çevriliyor…' : 'Konuşmak için basın'}><Mic size={14} /></button>}
                   <button type="button" style={{ ...btnP, padding: '8px', opacity: input.trim() && !busy ? 1 : 0.6 }} disabled={!input.trim() || busy} onClick={() => void send()} aria-label="Gönder"><Send size={14} /></button>
                 </div>
                 <div style={{ ...lab, marginTop: '5px' }}>{SCREENS.length} ekran biliyorum · sayfa içeriğiniz yapay zekâya gönderilmez, yalnızca ekrandaki düğme adları gider.</div>

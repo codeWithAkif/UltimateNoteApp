@@ -383,7 +383,7 @@ export default function DevView({ fileContents, onSaveNote }: {
       <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginTop: '4px', fontSize: '11px' }}>
         <span style={{ color: STAGE_COLOR[r.stage], fontWeight: 700 }}>{runningHere(r.id) ? 'Çalışıyor…' : STAGE_LABEL[r.stage]}</span>
         {r.version && <span style={{ color: 'var(--text-muted)' }}>v{r.version}</span>}
-        {r.check && <span style={{ color: r.check.ok ? '#22c55e' : '#ef4444' }}>{r.check.ok ? '✓ kontrol' : '✗ kontrol'}</span>}
+        {r.check && <span style={{ color: r.check.ok ? 'var(--green)' : 'var(--danger-color)' }}>{r.check.ok ? '✓ kontrol' : '✗ kontrol'}</span>}
       </div>
     </div>
   );
@@ -391,16 +391,16 @@ export default function DevView({ fileContents, onSaveNote }: {
   return (
     <div style={{ height: '100%', overflowY: 'auto', boxSizing: 'border-box', padding: '18px 16px' }}>
       <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-        {(window as any).__devDemo && <div style={{ marginBottom: '8px', padding: '6px 10px', borderRadius: '6px', background: 'rgba(245,158,11,0.15)', border: '1px solid rgba(245,158,11,0.4)', color: '#f59e0b', fontSize: '12px' }}>DEMO: önizleme için örnek verilerle gösteriliyor; hiçbir gerçek işlem (git, Claude, yayın) yapılmaz.</div>}
+        {(window as any).__devDemo && <div style={{ marginBottom: '8px', padding: '6px 10px', borderRadius: '6px', background: 'rgba(var(--warning-rgb), 0.15)', border: '1px solid rgba(var(--warning-rgb), 0.4)', color: 'var(--warning-color)', fontSize: '12px' }}>DEMO: önizleme için örnek verilerle gösteriliyor; hiçbir gerçek işlem (git, Claude, yayın) yapılmaz.</div>}
         <h1 style={{ margin: 0, fontSize: '22px', display: 'flex', alignItems: 'center', gap: '10px' }}><Hammer size={22} /> Geliştir</h1>
         <div style={{ fontSize: '12.5px', color: 'var(--text-muted)', marginTop: '4px' }}>Uygulamayı Claude Code ile geliştirin: isteği yazın, plan ve uygulamayı izleyin, farkı onaylayın, birleştirin, yayınlayın. Claude hiçbir zaman gönderme/birleştirme/yayın yapmaz; bunları yalnızca bu ekrandaki düğmeler yapar.</div>
 
         <DevMachine stage={selected?.stage ?? null} busyKind={selected && busy?.id === selected.id ? busy.kind : null} elapsed={elapsed} readyCount={readyCount} ci={store.releases[0]?.ci} hasRequest={!!selected} onPick={pickStation} />
 
         {upd && (
-          <div style={{ ...panel, marginTop: '12px', borderColor: upd.phase === 'error' ? '#ef4444' : 'var(--accent-color)' }}>
+          <div style={{ ...panel, marginTop: '12px', borderColor: upd.phase === 'error' ? 'var(--danger-color)' : 'var(--accent-color)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-              <Download size={16} style={{ color: upd.phase === 'error' ? '#ef4444' : 'var(--accent-color)' }} />
+              <Download size={16} style={{ color: upd.phase === 'error' ? 'var(--danger-color)' : 'var(--accent-color)' }} />
               <div style={{ flex: '1 1 240px', fontSize: '12.5px', overflowWrap: 'anywhere' }}>
                 <b>v{upd.version}</b>{' '}
                 {upd.phase === 'waiting' && (upd.text || 'hazırlanıyor…')}
@@ -420,24 +420,24 @@ export default function DevView({ fileContents, onSaveNote }: {
         {/* Depo ve durum */}
         <div style={{ ...panel, marginTop: '12px', display: 'flex', flexWrap: 'wrap', gap: '10px 16px', alignItems: 'center' }}>
           <FolderOpen size={15} style={{ color: 'var(--text-muted)' }} />
-          <span style={{ fontSize: '12.5px', color: folderBad ? '#ef4444' : 'var(--text-secondary)', overflowWrap: 'anywhere', flex: '1 1 200px' }} title={dir || ''}>
+          <span style={{ fontSize: '12.5px', color: folderBad ? 'var(--danger-color)' : 'var(--text-secondary)', overflowWrap: 'anywhere', flex: '1 1 200px' }} title={dir || ''}>
             {dir ? (folderInfo?.ok ? `${folderInfo.name} · ${dir}` : dir) : 'Uygulamanın kod klasörü seçilmedi'}
           </span>
           {status?.ok && (
             <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
               dal <b>{status.branch}</b> · sürüm <b>v{status.version}</b>
-              {status.dirty > 0 && <span style={{ color: '#f59e0b' }}> · {status.dirty} kaydedilmemiş dosya</span>}
-              {status.ahead > 0 && <span style={{ color: '#f59e0b' }}> · {status.ahead} gönderilmemiş commit</span>}
-              {status.behind > 0 && <span style={{ color: '#f59e0b' }}> · uzakta {status.behind} yeni commit</span>}
-              {status.offline && <span style={{ color: '#f59e0b' }}> · uzak depoya ulaşılamadı</span>}
+              {status.dirty > 0 && <span style={{ color: 'var(--warning-color)' }}> · {status.dirty} kaydedilmemiş dosya</span>}
+              {status.ahead > 0 && <span style={{ color: 'var(--warning-color)' }}> · {status.ahead} gönderilmemiş commit</span>}
+              {status.behind > 0 && <span style={{ color: 'var(--warning-color)' }}> · uzakta {status.behind} yeni commit</span>}
+              {status.offline && <span style={{ color: 'var(--warning-color)' }}> · uzak depoya ulaşılamadı</span>}
             </span>
           )}
-          {status && !status.ok && <span style={{ fontSize: '12px', color: '#ef4444' }}>{status.error}</span>}
+          {status && !status.ok && <span style={{ fontSize: '12px', color: 'var(--danger-color)' }}>{status.error}</span>}
           <button type="button" style={btn} onClick={pickDir}><FolderOpen size={14} /> {dir ? 'Değiştir' : 'Klasör seç'}</button>
           {dir && <button type="button" style={{ ...btn, padding: '7px 9px' }} title="Durumu yenile" onClick={() => void refreshStatus()}><RefreshCw size={14} /></button>}
-          <span style={{ fontSize: '12px', color: ready === false ? '#ef4444' : 'var(--text-muted)' }}>{ready === null ? 'Claude Code kontrol ediliyor…' : ready ? 'Claude Code hazır' : 'Claude Code kurulu değil ya da giriş yapılmamış (Ayarlar > AI Mentor > Kontrol et)'}</span>
+          <span style={{ fontSize: '12px', color: ready === false ? 'var(--danger-color)' : 'var(--text-muted)' }}>{ready === null ? 'Claude Code kontrol ediliyor…' : ready ? 'Claude Code hazır' : 'Claude Code kurulu değil ya da giriş yapılmamış (Ayarlar > AI Mentor > Kontrol et)'}</span>
         </div>
-        {msg && <div style={{ marginTop: '8px', fontSize: '12.5px', color: '#ef4444', overflowWrap: 'anywhere' }}>{msg}</div>}
+        {msg && <div style={{ marginTop: '8px', fontSize: '12.5px', color: 'var(--danger-color)', overflowWrap: 'anywhere' }}>{msg}</div>}
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', marginTop: '14px', alignItems: 'flex-start' }}>
           {/* Sol: yeni istek + liste */}
@@ -470,7 +470,7 @@ export default function DevView({ fileContents, onSaveNote }: {
                   <div key={r.version} style={{ display: 'flex', gap: '8px', alignItems: 'center', fontSize: '12px', padding: '4px 0', color: 'var(--text-secondary)' }}>
                     <b>v{r.version}</b>
                     <span style={{ color: 'var(--text-muted)' }}>{new Date(r.at).toLocaleDateString('tr-TR')}</span>
-                    <span style={{ marginLeft: 'auto', color: r.ci === 'success' ? '#22c55e' : r.ci === 'failure' ? '#ef4444' : '#eab308', fontWeight: 600 }}>
+                    <span style={{ marginLeft: 'auto', color: r.ci === 'success' ? 'var(--green)' : r.ci === 'failure' ? 'var(--danger-color)' : 'var(--yellow)', fontWeight: 600 }}>
                       {r.ci === 'success' ? 'Derleme başarılı' : r.ci === 'failure' ? 'Derleme BAŞARISIZ' : r.ci === 'cancelled' ? 'Derleme iptal' : r.ci === 'running' ? 'Derleniyor…' : r.ci === 'queued' ? 'Sırada…' : 'Derleme bekleniyor…'}
                     </span>
                   </div>
@@ -512,7 +512,7 @@ export default function DevView({ fileContents, onSaveNote }: {
                 )}
 
                 {selected.error && !runningHere(selected.id) && (
-                  <div className={glow('error').className} style={{ marginTop: '10px', fontSize: '12.5px', color: '#ef4444', display: 'flex', gap: '6px', borderRadius: '8px', padding: '6px 8px', ...glow('error').style }}><AlertTriangle size={14} style={{ flexShrink: 0, marginTop: '2px' }} /><span style={{ overflowWrap: 'anywhere' }}>{selected.error}</span></div>
+                  <div className={glow('error').className} style={{ marginTop: '10px', fontSize: '12.5px', color: 'var(--danger-color)', display: 'flex', gap: '6px', borderRadius: '8px', padding: '6px 8px', ...glow('error').style }}><AlertTriangle size={14} style={{ flexShrink: 0, marginTop: '2px' }} /><span style={{ overflowWrap: 'anywhere' }}>{selected.error}</span></div>
                 )}
 
                 {selected.plan && (<div className={glow('plan').className} style={{ ...secWrap, ...glow('plan').style }}><div style={label}>Plan</div><div style={{ maxHeight: '260px', overflowY: 'auto', background: 'var(--bg-tertiary)', borderRadius: '8px', padding: '10px 12px' }}><pre style={pre}>{selected.plan}</pre></div></div>)}
@@ -527,7 +527,7 @@ export default function DevView({ fileContents, onSaveNote }: {
                       style={{ ...field, resize: 'vertical' }}
                     />
                     {planHasQuestions(selected.plan) && !(selected.answers || '').trim() && (
-                      <div style={{ fontSize: '11.5px', color: '#f59e0b', marginTop: '4px' }}>Planda Claude'un size sorduğu noktalar var; cevaplamazsanız Claude kendi varsayımıyla ilerler.</div>
+                      <div style={{ fontSize: '11.5px', color: 'var(--warning-color)', marginTop: '4px' }}>Planda Claude'un size sorduğu noktalar var; cevaplamazsanız Claude kendi varsayımıyla ilerler.</div>
                     )}
                     <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '4px' }}>Cevaplarınız uygulamaya "planın varsayımlarından öncelikli" diye iletilir. Çok şey değiştiyse "Planı yeniden çıkar" ile Claude planı cevaplarınıza göre günceller.</div>
                   </>
@@ -556,7 +556,7 @@ export default function DevView({ fileContents, onSaveNote }: {
                         {selected.check && !selected.check.ok && <button type="button" style={btnPrimary} disabled={!ready} onClick={() => doApply(selected, 'fix')}>Claude düzeltsin</button>}
                         {confirm === 'merge' ? (
                           <>
-                            <button type="button" style={{ ...btnPrimary, background: '#16a34a', border: '1px solid #16a34a' }} onClick={() => doMerge(selected)}><GitMerge size={14} /> Evet, ana dala birleştir</button>
+                            <button type="button" style={{ ...btnPrimary, background: 'var(--green-deep)', border: '1px solid var(--green-deep)' }} onClick={() => doMerge(selected)}><GitMerge size={14} /> Evet, ana dala birleştir</button>
                             <button type="button" style={btn} onClick={() => setConfirm('')}>Vazgeç</button>
                           </>
                         ) : (
@@ -564,7 +564,7 @@ export default function DevView({ fileContents, onSaveNote }: {
                         )}
                         {confirm === 'discard' ? (
                           <>
-                            <button type="button" style={{ ...btn, color: '#ef4444' }} onClick={() => doDiscard(selected)}><Trash2 size={14} /> Evet, sil</button>
+                            <button type="button" style={{ ...btn, color: 'var(--danger-color)' }} onClick={() => doDiscard(selected)}><Trash2 size={14} /> Evet, sil</button>
                             <button type="button" style={btn} onClick={() => setConfirm('')}>Vazgeç</button>
                           </>
                         ) : (
@@ -579,15 +579,15 @@ export default function DevView({ fileContents, onSaveNote }: {
                   </div>
                 )}
                 {confirm === 'merge' && <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '6px' }}>Değişiklik, güncel ana dalın üstüne alınıp ana dala eklenir (yerel; henüz yayınlanmaz). Ana klasörde kaydedilmemiş değişiklik varsa durur.</div>}
-                {conflict?.id === selected.id && conflict.files.length > 0 && <div style={{ fontSize: '12px', color: '#f59e0b', marginTop: '6px', overflowWrap: 'anywhere' }}>Çakışan dosyalar: {conflict.files.join(', ')}</div>}
+                {conflict?.id === selected.id && conflict.files.length > 0 && <div style={{ fontSize: '12px', color: 'var(--warning-color)', marginTop: '6px', overflowWrap: 'anywhere' }}>Çakışan dosyalar: {conflict.files.join(', ')}</div>}
 
                 {/* kontrol sonucu */}
                 {selected.check && (
                   <div className={glow('check').className} style={{ ...secWrap, ...glow('check').style }}>
                     <div style={label}>Kontrol (tür denetimi)</div>
                     {selected.check.ok
-                      ? <div style={{ fontSize: '12.5px', color: '#22c55e', display: 'flex', alignItems: 'center', gap: '6px' }}><CheckCircle2 size={14} /> Geçti</div>
-                      : <div style={{ maxHeight: '200px', overflowY: 'auto', background: 'var(--bg-tertiary)', borderRadius: '8px', padding: '10px 12px' }}><pre style={{ ...pre, color: '#ef4444' }}>{selected.check.output}</pre></div>}
+                      ? <div style={{ fontSize: '12.5px', color: 'var(--green)', display: 'flex', alignItems: 'center', gap: '6px' }}><CheckCircle2 size={14} /> Geçti</div>
+                      : <div style={{ maxHeight: '200px', overflowY: 'auto', background: 'var(--bg-tertiary)', borderRadius: '8px', padding: '10px 12px' }}><pre style={{ ...pre, color: 'var(--danger-color)' }}>{selected.check.output}</pre></div>}
                   </div>
                 )}
 
@@ -597,7 +597,7 @@ export default function DevView({ fileContents, onSaveNote }: {
                     <div style={{ fontSize: '12px' }}>
                       {selected.files.map(f => (
                         <div key={f.path} onClick={() => showDiff(selected, f.path)} style={{ display: 'flex', gap: '8px', padding: '2px 0', cursor: 'pointer', color: diffView?.file === f.path ? 'var(--accent-color)' : 'var(--text-secondary)' }}>
-                          <span style={{ width: '14px', fontWeight: 700, color: f.status === 'A' ? '#22c55e' : f.status === 'D' ? '#ef4444' : '#eab308' }}>{f.status}</span><span style={{ overflowWrap: 'anywhere' }}>{f.path}</span>
+                          <span style={{ width: '14px', fontWeight: 700, color: f.status === 'A' ? 'var(--green)' : f.status === 'D' ? 'var(--danger-color)' : 'var(--yellow)' }}>{f.status}</span><span style={{ overflowWrap: 'anywhere' }}>{f.path}</span>
                         </div>
                       ))}
                     </div>
@@ -623,7 +623,7 @@ export default function DevView({ fileContents, onSaveNote }: {
                         {shots.map((s, i) => (
                           <div key={s.path} style={{ position: 'relative' }}>
                             <img src={s.thumb} alt={`Ekran görüntüsü ${i + 1}`} style={{ width: '120px', borderRadius: '6px', border: '1px solid var(--border-color)', display: 'block' }} />
-                            <button type="button" title="Kaldır" onClick={() => setShots(x => x.filter(y => y.path !== s.path))} style={{ position: 'absolute', top: '3px', right: '3px', background: 'rgba(0,0,0,0.7)', border: 'none', color: '#fff', borderRadius: '50%', width: '18px', height: '18px', cursor: 'pointer', fontSize: '11px', lineHeight: 1 }}>×</button>
+                            <button type="button" title="Kaldır" onClick={() => setShots(x => x.filter(y => y.path !== s.path))} style={{ position: 'absolute', top: '3px', right: '3px', background: 'rgba(var(--sh-rgb), 0.7)', border: 'none', color: 'var(--text-strong)', borderRadius: '50%', width: '18px', height: '18px', cursor: 'pointer', fontSize: '11px', lineHeight: 1 }}>×</button>
                           </div>
                         ))}
                       </div>
@@ -640,7 +640,7 @@ export default function DevView({ fileContents, onSaveNote }: {
                     <div style={label}>Fark {diffView.file ? `· ${diffView.file}` : '(tümü)'}</div>
                     <div style={{ maxHeight: '420px', overflow: 'auto', background: '#0b0f14', borderRadius: '8px', padding: '10px 12px', fontFamily: 'Consolas, monospace', fontSize: '11.5px', lineHeight: 1.5 }}>
                       {diffView.text.split('\n').map((l, i) => (
-                        <div key={i} style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', color: l.startsWith('+') && !l.startsWith('+++') ? '#4ade80' : l.startsWith('-') && !l.startsWith('---') ? '#f87171' : l.startsWith('@@') ? '#60a5fa' : '#9ca3af' }}>{l || ' '}</div>
+                        <div key={i} style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', color: l.startsWith('+') && !l.startsWith('+++') ? 'var(--green-soft)' : l.startsWith('-') && !l.startsWith('---') ? 'var(--danger-soft)' : l.startsWith('@@') ? 'var(--blue-soft)' : '#9ca3af' }}>{l || ' '}</div>
                       ))}
                     </div>
                   </>
@@ -664,7 +664,7 @@ export default function DevView({ fileContents, onSaveNote }: {
 
       {/* Yayın penceresi */}
       {rel && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 2300, background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(6px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '12px' }}>
+        <div style={{ position: 'fixed', inset: 0, zIndex: 2300, background: 'rgba(var(--sh-rgb), 0.6)', backdropFilter: 'blur(6px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '12px' }}>
           <div style={{ width: 'min(640px, 100%)', maxHeight: '90vh', overflowY: 'auto', boxSizing: 'border-box', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '12px', padding: '18px 20px', color: 'var(--text-primary)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <h3 style={{ margin: 0, fontSize: '16px', flex: 1, display: 'flex', alignItems: 'center', gap: '8px' }}><Rocket size={16} /> Yayına hazırla</h3>
@@ -672,7 +672,7 @@ export default function DevView({ fileContents, onSaveNote }: {
             </div>
             {rel.loading && <div style={{ marginTop: '12px', fontSize: '12.5px', color: 'var(--text-muted)' }}>Depo ve uzak etiketler denetleniyor…</div>}
             {rel.plan && !rel.plan.ok && (
-              <div style={{ marginTop: '12px', fontSize: '12.5px', color: '#ef4444', overflowWrap: 'anywhere' }}>{rel.plan.error}{rel.plan.dirty && rel.plan.dirty.length > 0 && <div style={{ marginTop: '4px', color: 'var(--text-muted)' }}>{rel.plan.dirty.join(' · ')}</div>}</div>
+              <div style={{ marginTop: '12px', fontSize: '12.5px', color: 'var(--danger-color)', overflowWrap: 'anywhere' }}>{rel.plan.error}{rel.plan.dirty && rel.plan.dirty.length > 0 && <div style={{ marginTop: '4px', color: 'var(--text-muted)' }}>{rel.plan.dirty.join(' · ')}</div>}</div>
             )}
             {rel.plan?.ok && rel.plan.next && (
               <>
@@ -693,7 +693,7 @@ export default function DevView({ fileContents, onSaveNote }: {
                   {(rel.plan.commits || []).map((c, i) => <div key={i} style={{ overflowWrap: 'anywhere' }}>• {c}</div>)}
                 </div>
                 {rel.plan.findings && rel.plan.findings.length > 0 && (
-                  <div style={{ marginTop: '10px', fontSize: '12.5px', color: '#ef4444' }}>
+                  <div style={{ marginTop: '10px', fontSize: '12.5px', color: 'var(--danger-color)' }}>
                     <b>Gizli bilgi olabilecek içerik bulundu, yayın engellendi:</b>
                     {rel.plan.findings.map((f, i) => <div key={i} style={{ overflowWrap: 'anywhere' }}>• {f.kind}: {f.file} {f.sample}</div>)}
                   </div>
@@ -703,12 +703,12 @@ export default function DevView({ fileContents, onSaveNote }: {
                 </div>
               </>
             )}
-            {rel.error && <div style={{ marginTop: '10px', fontSize: '12.5px', color: '#ef4444', overflowWrap: 'anywhere' }}>{rel.error}{rel.findings?.map((f, i) => <div key={i}>• {f.kind}: {f.file} {f.sample}</div>)}{rel.output && <pre style={{ ...pre, marginTop: '6px', color: '#ef4444', maxHeight: '160px', overflowY: 'auto' }}>{rel.output}</pre>}</div>}
+            {rel.error && <div style={{ marginTop: '10px', fontSize: '12.5px', color: 'var(--danger-color)', overflowWrap: 'anywhere' }}>{rel.error}{rel.findings?.map((f, i) => <div key={i}>• {f.kind}: {f.file} {f.sample}</div>)}{rel.output && <pre style={{ ...pre, marginTop: '6px', color: 'var(--danger-color)', maxHeight: '160px', overflowY: 'auto' }}>{rel.output}</pre>}</div>}
             {rel.running && <div style={{ marginTop: '10px', fontSize: '12.5px', display: 'flex', alignItems: 'center', gap: '8px' }}><RefreshCw size={14} className="animate-spin" /> {rel.progress}</div>}
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '16px' }}>
               {!rel.running && <button type="button" style={btn} onClick={() => setRel(null)}>Kapat</button>}
               {rel.plan?.ok && rel.plan.next && !(rel.plan.findings && rel.plan.findings.length) && (
-                <button type="button" style={{ ...btnPrimary, background: '#16a34a', border: '1px solid #16a34a', opacity: rel.running ? 0.6 : 1 }} disabled={rel.running} onClick={doRelease}>
+                <button type="button" style={{ ...btnPrimary, background: 'var(--green-deep)', border: '1px solid var(--green-deep)', opacity: rel.running ? 0.6 : 1 }} disabled={rel.running} onClick={doRelease}>
                   <Rocket size={14} /> v{rel.plan.next[rel.bump]} olarak yayınla
                 </button>
               )}

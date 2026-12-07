@@ -1,4 +1,5 @@
-﻿import QuickSlotsSettings from './components/QuickSlotsSettings';
+﻿import ThemeGallery from './components/ThemeGallery';
+import QuickSlotsSettings from './components/QuickSlotsSettings';
 import SessionSummaryModal, { type SessionBlockResult, type SessionAiBridge } from './components/SessionSummaryModal';
 import GapsModal, { type GapBlock } from './components/GapsModal';
 import ReportModal from './components/ReportModal';
@@ -300,9 +301,9 @@ const ContextMenuItem = ({ onClick, children, danger = false }: { onClick: () =>
       onMouseLeave={() => setHover(false)}
       onClick={onClick}
       style={{
-        background: hover ? (danger ? 'rgba(239, 68, 68, 0.15)' : 'rgba(255, 255, 255, 0.08)') : 'transparent',
+        background: hover ? (danger ? 'rgba(var(--danger-rgb), 0.15)' : 'rgba(var(--ov-rgb), 0.08)') : 'transparent',
         border: 'none',
-        color: danger ? '#ef4444' : 'var(--text-primary)',
+        color: danger ? 'var(--danger-color)' : 'var(--text-primary)',
         padding: '8px 12px',
         borderRadius: '6px',
         cursor: 'pointer',
@@ -7068,7 +7069,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
             Notlarınız diğer cihazlardan güncelleniyor.<br/>Lütfen bekleyin.
           </p>
           {syncError && (
-            <p style={{ color: '#ef4444', fontSize: '0.8rem', marginTop: '12px' }}>{syncError}</p>
+            <p style={{ color: 'var(--danger-color)', fontSize: '0.8rem', marginTop: '12px' }}>{syncError}</p>
           )}
         </div>
       </div>
@@ -7312,7 +7313,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
           >
             <History size={16} />
             {pendingSessions.length > 0 && (
-              <span style={{ position: 'absolute', top: '-2px', right: '-2px', minWidth: '14px', height: '14px', padding: '0 3px', borderRadius: '7px', background: 'var(--accent-color)', color: '#fff', fontSize: '9px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box' }}>{pendingSessions.length}</span>
+              <span style={{ position: 'absolute', top: '-2px', right: '-2px', minWidth: '14px', height: '14px', padding: '0 3px', borderRadius: '7px', background: 'var(--accent-color)', color: 'var(--on-accent)', fontSize: '9px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box' }}>{pendingSessions.length}</span>
             )}
           </button>
         </div>
@@ -7343,7 +7344,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
             display: 'flex',
             alignItems: 'center',
             gap: '10px',
-            boxShadow: '0 8px 24px rgba(0,0,0,0.35)',
+            boxShadow: '0 8px 24px rgba(var(--sh-rgb), 0.35)',
             animation: 'fadeIn 0.3s ease'
           }}
         >
@@ -7372,7 +7373,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
             display: 'flex',
             alignItems: 'center',
             gap: '10px',
-            boxShadow: '0 8px 24px rgba(0,0,0,0.35)',
+            boxShadow: '0 8px 24px rgba(var(--sh-rgb), 0.35)',
             animation: 'fadeIn 0.3s ease'
           }}
         >
@@ -7399,8 +7400,8 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
             padding: '10px 16px',
             borderRadius: '10px',
             background: 'var(--bg-tertiary)',
-            border: '1px solid rgba(74, 222, 128, 0.5)',
-            boxShadow: '0 8px 24px rgba(0,0,0,0.35)',
+            border: '1px solid rgba(var(--green-soft-rgb), 0.5)',
+            boxShadow: '0 8px 24px rgba(var(--sh-rgb), 0.35)',
             display: 'flex',
             alignItems: 'center',
             gap: '10px',
@@ -7416,7 +7417,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
             type="button"
             disabled={isCascading}
             onClick={handleCascadeShift}
-            style={{ padding: '5px 12px', borderRadius: '6px', border: 'none', background: '#22c55e', color: '#0b1a0f', fontSize: '11px', fontWeight: 700, cursor: isCascading ? 'default' : 'pointer', opacity: isCascading ? 0.7 : 1 }}
+            style={{ padding: '5px 12px', borderRadius: '6px', border: 'none', background: 'var(--green)', color: '#0b1a0f', fontSize: '11px', fontWeight: 700, cursor: isCascading ? 'default' : 'pointer', opacity: isCascading ? 0.7 : 1 }}
           >
             {isCascading ? 'Kaydırılıyor…' : 'Evet, kaydır'}
           </button>
@@ -7441,15 +7442,15 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
             onClick={(e) => e.stopPropagation()}
             style={{
               width: '100%',
-              background: 'rgba(15, 23, 42, 0.97)',
+              background: 'rgba(var(--ink-rgb), 0.97)',
               backdropFilter: 'blur(16px)',
-              borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+              borderTop: '1px solid rgba(var(--ov-rgb), 0.1)',
               borderTopLeftRadius: '16px',
               borderTopRightRadius: '16px',
               padding: '10px 16px 24px 16px'
             }}
           >
-            <div style={{ width: '36px', height: '4px', borderRadius: '999px', background: 'rgba(255,255,255,0.2)', margin: '0 auto 16px auto' }} />
+            <div style={{ width: '36px', height: '4px', borderRadius: '999px', background: 'rgba(var(--ov-rgb), 0.2)', margin: '0 auto 16px auto' }} />
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px' }}>
               {[
                 { label: 'Arama', icon: Search, onClick: () => { setIsGlobalSearchOpen(true); setGlobalSearchQuery(''); setSearchSelectedIndex(0); setActiveTab('notes'); } },
@@ -7464,8 +7465,8 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                   onClick={() => { item.onClick(); setIsSwipeQuickMenuOpen(false); }}
                   style={{
                     display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px',
-                    padding: '14px 6px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)',
-                    borderRadius: '12px', color: '#fff', cursor: 'pointer', fontSize: '11.5px'
+                    padding: '14px 6px', background: 'rgba(var(--ov-rgb), 0.04)', border: '1px solid rgba(var(--ov-rgb), 0.08)',
+                    borderRadius: '12px', color: 'var(--text-strong)', cursor: 'pointer', fontSize: '11.5px'
                   }}
                 >
                   <item.icon size={20} />
@@ -7482,9 +7483,9 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
           <div
             className="modal-container"
             onClick={(e) => e.stopPropagation()}
-            style={{ width: '420px', maxWidth: '95%', maxHeight: '85vh', overflowY: 'auto', padding: '20px', background: 'rgba(15, 23, 42, 0.97)', backdropFilter: 'blur(16px)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '12px', color: '#fff' }}
+            style={{ width: '420px', maxWidth: '95%', maxHeight: '85vh', overflowY: 'auto', padding: '20px', background: 'rgba(var(--ink-rgb), 0.97)', backdropFilter: 'blur(16px)', border: '1px solid rgba(var(--ov-rgb), 0.08)', borderRadius: '12px', color: 'var(--text-strong)' }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '10px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: '1px solid rgba(var(--ov-rgb), 0.08)', paddingBottom: '10px' }}>
               <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Receipt size={15} /> Fiş Tara (AI)
               </h3>
@@ -7492,7 +7493,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
             </div>
 
             {receiptScanError && (
-              <div style={{ padding: '10px', marginBottom: '12px', background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.2)', borderRadius: '6px', color: '#ef4444', fontSize: '12px' }}>
+              <div style={{ padding: '10px', marginBottom: '12px', background: 'rgba(var(--danger-rgb), 0.1)', border: '1px solid rgba(var(--danger-rgb), 0.2)', borderRadius: '6px', color: 'var(--danger-color)', fontSize: '12px' }}>
                 {receiptScanError}
               </div>
             )}
@@ -7505,14 +7506,14 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                 <button
                   type="button"
                   onClick={() => handleCaptureReceipt('camera')}
-                  style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '12px', background: 'var(--accent-color, #6366f1)', border: 'none', borderRadius: '6px', color: '#fff', fontWeight: 600, fontSize: '13px', cursor: 'pointer' }}
+                  style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '12px', background: 'var(--accent-color, var(--accent-color))', border: 'none', borderRadius: '6px', color: 'var(--on-accent)', fontWeight: 600, fontSize: '13px', cursor: 'pointer' }}
                 >
                   <CameraIcon size={16} /> Fotoğraf Çek
                 </button>
                 <button
                   type="button"
                   onClick={() => handleCaptureReceipt('gallery')}
-                  style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '12px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#fff', fontWeight: 600, fontSize: '13px', cursor: 'pointer' }}
+                  style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '12px', background: 'rgba(var(--ov-rgb), 0.05)', border: '1px solid rgba(var(--ov-rgb), 0.1)', borderRadius: '6px', color: 'var(--text-strong)', fontWeight: 600, fontSize: '13px', cursor: 'pointer' }}
                 >
                   🖼️ Galeriden Seç
                 </button>
@@ -7532,7 +7533,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                   <select
                     value={receiptScanCategory}
                     onChange={(e) => setReceiptScanCategory(e.target.value)}
-                    style={{ width: '100%', padding: '6px 10px', fontSize: '12px', background: '#1c1c24', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '4px', color: '#fff' }}
+                    style={{ width: '100%', padding: '6px 10px', fontSize: '12px', background: 'var(--surface-input)', border: '1px solid rgba(var(--ov-rgb), 0.1)', borderRadius: '4px', color: 'var(--text-strong)' }}
                   >
                     {financeCategories.map(c => (
                       <option key={c.name} value={c.name}>{c.name}</option>
@@ -7547,7 +7548,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                       type="text"
                       value={receiptScanResult.store}
                       onChange={(e) => setReceiptScanResult(prev => prev ? { ...prev, store: e.target.value } : prev)}
-                      style={{ width: '100%', padding: '6px 10px', fontSize: '12px', background: '#1c1c24', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '4px', color: '#fff' }}
+                      style={{ width: '100%', padding: '6px 10px', fontSize: '12px', background: 'var(--surface-input)', border: '1px solid rgba(var(--ov-rgb), 0.1)', borderRadius: '4px', color: 'var(--text-strong)' }}
                     />
                   </div>
                   <div style={{ flex: 1 }}>
@@ -7557,7 +7558,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                       value={receiptScanResult.date}
                       onChange={(e) => setReceiptScanResult(prev => prev ? { ...prev, date: e.target.value } : prev)}
                       placeholder={new Date().toISOString().split('T')[0]}
-                      style={{ width: '100%', padding: '6px 10px', fontSize: '12px', background: '#1c1c24', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '4px', color: '#fff' }}
+                      style={{ width: '100%', padding: '6px 10px', fontSize: '12px', background: 'var(--surface-input)', border: '1px solid rgba(var(--ov-rgb), 0.1)', borderRadius: '4px', color: 'var(--text-strong)' }}
                     />
                   </div>
                 </div>
@@ -7577,7 +7578,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                             return { ...prev, items };
                           })}
                           placeholder="Ürün adı"
-                          style={{ flex: 1, padding: '5px 8px', fontSize: '11.5px', background: '#1c1c24', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '4px', color: '#fff', minWidth: 0 }}
+                          style={{ flex: 1, padding: '5px 8px', fontSize: '11.5px', background: 'var(--surface-input)', border: '1px solid rgba(var(--ov-rgb), 0.08)', borderRadius: '4px', color: 'var(--text-strong)', minWidth: 0 }}
                         />
                         <input
                           type="number"
@@ -7588,12 +7589,12 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                             items[idx] = { ...items[idx], price: parseFloat(e.target.value) || 0 };
                             return { ...prev, items };
                           })}
-                          style={{ width: '70px', padding: '5px 8px', fontSize: '11.5px', background: '#1c1c24', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '4px', color: '#fff' }}
+                          style={{ width: '70px', padding: '5px 8px', fontSize: '11.5px', background: 'var(--surface-input)', border: '1px solid rgba(var(--ov-rgb), 0.08)', borderRadius: '4px', color: 'var(--text-strong)' }}
                         />
                         <button
                           type="button"
                           onClick={() => setReceiptScanResult(prev => prev ? { ...prev, items: prev.items.filter((_, i) => i !== idx) } : prev)}
-                          style={{ background: 'transparent', border: 'none', color: '#ef4444', cursor: 'pointer', fontSize: '14px', padding: '2px' }}
+                          style={{ background: 'transparent', border: 'none', color: 'var(--danger-color)', cursor: 'pointer', fontSize: '14px', padding: '2px' }}
                           title="Bu ürünü kaldır"
                         >
                           ✕
@@ -7604,7 +7605,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                   <button
                     type="button"
                     onClick={() => setReceiptScanResult(prev => prev ? { ...prev, items: [...prev.items, { name: '', price: 0 }] } : prev)}
-                    style={{ marginTop: '6px', padding: '5px 10px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '4px', color: 'var(--text-secondary)', fontSize: '11px', cursor: 'pointer' }}
+                    style={{ marginTop: '6px', padding: '5px 10px', background: 'rgba(var(--ov-rgb), 0.04)', border: '1px solid rgba(var(--ov-rgb), 0.08)', borderRadius: '4px', color: 'var(--text-secondary)', fontSize: '11px', cursor: 'pointer' }}
                   >
                     + Ürün Ekle
                   </button>
@@ -7616,7 +7617,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                     type="number"
                     value={receiptScanResult.total}
                     onChange={(e) => setReceiptScanResult(prev => prev ? { ...prev, total: parseFloat(e.target.value) || 0 } : prev)}
-                    style={{ width: '100%', padding: '6px 10px', fontSize: '12px', background: '#1c1c24', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '4px', color: '#fff' }}
+                    style={{ width: '100%', padding: '6px 10px', fontSize: '12px', background: 'var(--surface-input)', border: '1px solid rgba(var(--ov-rgb), 0.1)', borderRadius: '4px', color: 'var(--text-strong)' }}
                   />
                 </div>
 
@@ -7624,7 +7625,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                   type="button"
                   onClick={handleSaveScannedReceipt}
                   disabled={!receiptScanCategory}
-                  style={{ marginTop: '4px', width: '100%', padding: '10px', background: !receiptScanCategory ? 'rgba(16,185,129,0.3)' : '#10b981', border: 'none', borderRadius: '6px', color: '#fff', fontWeight: 'bold', fontSize: '13px', cursor: !receiptScanCategory ? 'not-allowed' : 'pointer' }}
+                  style={{ marginTop: '4px', width: '100%', padding: '10px', background: !receiptScanCategory ? 'rgba(var(--success-rgb), 0.3)' : 'var(--success-color)', border: 'none', borderRadius: '6px', color: 'var(--on-accent)', fontWeight: 'bold', fontSize: '13px', cursor: !receiptScanCategory ? 'not-allowed' : 'pointer' }}
                 >
                   Kaydet
                 </button>
@@ -7910,10 +7911,10 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                                 minWidth: '240px',
                                 maxWidth: '300px',
                                 zIndex: 9999,
-                                background: '#18181b',
-                                border: '1px solid rgba(255, 255, 255, 0.12)',
+                                background: 'var(--bg-secondary)',
+                                border: '1px solid rgba(var(--ov-rgb), 0.12)',
                                 borderRadius: '10px',
-                                boxShadow: '0 12px 32px rgba(0, 0, 0, 0.7)'
+                                boxShadow: '0 12px 32px rgba(var(--sh-rgb), 0.7)'
                               }}
                             >
                               {closedTabsStack.length > 0 && (
@@ -7927,7 +7928,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                                     <RotateCcw size={14} />
                                     <span>Son Kapatılan Sekmeyi Aç <span style={{ opacity: 0.5, fontSize: '10px' }}>(Ctrl+Shift+T)</span></span>
                                   </ContextMenuItem>
-                                  <div style={{ height: '1px', background: 'rgba(255,255,255,0.06)', margin: '4px 0' }} />
+                                  <div style={{ height: '1px', background: 'rgba(var(--ov-rgb), 0.06)', margin: '4px 0' }} />
                                 </>
                               )}
                               {(() => {
@@ -8736,7 +8737,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
             </div>
             <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '14px', overflowY: devPathWizardPreview ? 'auto' : undefined }}>
               {devPathWizardError && (
-                <div style={{ padding: '10px', background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.2)', borderRadius: '6px', color: '#ef4444', fontSize: '12px' }}>
+                <div style={{ padding: '10px', background: 'rgba(var(--danger-rgb), 0.1)', border: '1px solid rgba(var(--danger-rgb), 0.2)', borderRadius: '6px', color: 'var(--danger-color)', fontSize: '12px' }}>
                   {devPathWizardError}
                 </div>
               )}
@@ -8745,7 +8746,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                 // yazmadan ÖNCE burada gösteriyoruz — kullanıcı alakasız konuları tek tek
                 // kaldırabilir VEYA "bu yanlış" deyip düzeltme yazıp yeniden ürettirebilir.
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                  <div style={{ padding: '8px 10px', borderRadius: '8px', background: 'rgba(99,102,241,0.08)', border: '1px solid var(--accent-color)' }}>
+                  <div style={{ padding: '8px 10px', borderRadius: '8px', background: 'rgba(var(--accent-rgb), 0.08)', border: '1px solid var(--accent-color)' }}>
                     <span style={{ fontSize: '10.5px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Belirlenen Seviye</span>
                     <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--accent-color)' }}>{devPathWizardPreview.levelTitle}</div>
                   </div>
@@ -8782,12 +8783,12 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                       type="button"
                       onClick={() => setDevPathWizardShowCorrection(true)}
                       disabled={devPathWizardBusy}
-                      style={{ alignSelf: 'flex-start', fontSize: '11px', padding: '6px 10px', borderRadius: '6px', border: '1px solid rgba(234,179,8,0.4)', background: 'transparent', color: '#eab308', cursor: devPathWizardBusy ? 'default' : 'pointer' }}
+                      style={{ alignSelf: 'flex-start', fontSize: '11px', padding: '6px 10px', borderRadius: '6px', border: '1px solid rgba(var(--yellow-rgb), 0.4)', background: 'transparent', color: 'var(--yellow)', cursor: devPathWizardBusy ? 'default' : 'pointer' }}
                     >
                       Bu yanlış anlaşılmış, düzelt
                     </button>
                   ) : (
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', padding: '10px', borderRadius: '8px', background: 'rgba(234,179,8,0.06)', border: '1px solid rgba(234,179,8,0.25)' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', padding: '10px', borderRadius: '8px', background: 'rgba(var(--yellow-rgb), 0.06)', border: '1px solid rgba(var(--yellow-rgb), 0.25)' }}>
                       <label style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>Ne kastettiğini/neyin yanlış olduğunu yaz, aynı bağlamla yeniden üretilsin:</label>
                       <textarea
                         value={devPathWizardCorrectionText}
@@ -8803,7 +8804,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                         type="button"
                         onClick={handleDevPathWizardRegenerateWithCorrection}
                         disabled={!devPathWizardCorrectionText.trim() || devPathWizardBusy}
-                        style={{ alignSelf: 'flex-start', fontSize: '11px', padding: '6px 12px', borderRadius: '6px', border: 'none', background: '#eab308', color: '#1c1400', fontWeight: 600, cursor: (!devPathWizardCorrectionText.trim() || devPathWizardBusy) ? 'default' : 'pointer' }}
+                        style={{ alignSelf: 'flex-start', fontSize: '11px', padding: '6px 12px', borderRadius: '6px', border: 'none', background: 'var(--yellow)', color: '#1c1400', fontWeight: 600, cursor: (!devPathWizardCorrectionText.trim() || devPathWizardBusy) ? 'default' : 'pointer' }}
                       >
                         Yeniden Oluştur
                       </button>
@@ -8859,7 +8860,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                           style={{
                             textAlign: 'left', padding: '8px 10px', borderRadius: '8px',
                             border: `1px solid ${devPathWizardNoteMode === opt.value ? 'var(--accent-color)' : 'var(--border-color)'}`,
-                            background: devPathWizardNoteMode === opt.value ? 'rgba(99,102,241,0.08)' : 'var(--bg-tertiary)',
+                            background: devPathWizardNoteMode === opt.value ? 'rgba(var(--accent-rgb), 0.08)' : 'var(--bg-tertiary)',
                             cursor: devPathWizardBusy ? 'default' : 'pointer'
                           }}
                         >
@@ -8936,17 +8937,17 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
               </div>
               <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 {devPathSummaryError && (
-                  <div style={{ padding: '10px', background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.2)', borderRadius: '6px', color: '#ef4444', fontSize: '12px' }}>
+                  <div style={{ padding: '10px', background: 'rgba(var(--danger-rgb), 0.1)', border: '1px solid rgba(var(--danger-rgb), 0.2)', borderRadius: '6px', color: 'var(--danger-color)', fontSize: '12px' }}>
                     {devPathSummaryError}
                   </div>
                 )}
                 {devPathSummaryResult ? (
                   <div style={{
                     padding: '12px', borderRadius: '8px',
-                    background: devPathSummaryResult.approved ? 'rgba(34,197,94,0.1)' : 'rgba(234,179,8,0.1)',
+                    background: devPathSummaryResult.approved ? 'rgba(var(--green-rgb), 0.1)' : 'rgba(var(--yellow-rgb), 0.1)',
                     border: `1px solid ${devPathSummaryResult.approved ? 'rgba(34,197,94,0.3)' : 'rgba(234,179,8,0.3)'}`
                   }}>
-                    <strong style={{ display: 'block', marginBottom: '6px', color: devPathSummaryResult.approved ? '#22c55e' : '#eab308' }}>
+                    <strong style={{ display: 'block', marginBottom: '6px', color: devPathSummaryResult.approved ? 'var(--green)' : 'var(--yellow)' }}>
                       {devPathSummaryResult.approved ? '✅ Onaylandı!' : '📝 Henüz Değil'}
                     </strong>
                     <span style={{ fontSize: '12.5px', color: 'var(--text-secondary)' }}>{devPathSummaryResult.feedback}</span>
@@ -9010,7 +9011,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
             </div>
             <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '14px', maxHeight: '50vh', overflowY: 'auto' }}>
               {devPathQuizError && (
-                <div style={{ padding: '10px', background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.2)', borderRadius: '6px', color: '#ef4444', fontSize: '12px' }}>
+                <div style={{ padding: '10px', background: 'rgba(var(--danger-rgb), 0.1)', border: '1px solid rgba(var(--danger-rgb), 0.2)', borderRadius: '6px', color: 'var(--danger-color)', fontSize: '12px' }}>
                   {devPathQuizError}
                 </div>
               )}
@@ -9020,10 +9021,10 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
               {devPathQuizResult ? (
                 <div style={{
                   padding: '12px', borderRadius: '8px',
-                  background: devPathQuizResult.passed ? 'rgba(34,197,94,0.1)' : 'rgba(234,179,8,0.1)',
+                  background: devPathQuizResult.passed ? 'rgba(var(--green-rgb), 0.1)' : 'rgba(var(--yellow-rgb), 0.1)',
                   border: `1px solid ${devPathQuizResult.passed ? 'rgba(34,197,94,0.3)' : 'rgba(234,179,8,0.3)'}`
                 }}>
-                  <strong style={{ display: 'block', marginBottom: '6px', color: devPathQuizResult.passed ? '#22c55e' : '#eab308' }}>
+                  <strong style={{ display: 'block', marginBottom: '6px', color: devPathQuizResult.passed ? 'var(--green)' : 'var(--yellow)' }}>
                     {devPathQuizResult.passed ? '✅ Geçtin!' : '📝 Henüz Değil'}
                   </strong>
                   <span style={{ fontSize: '12.5px', color: 'var(--text-secondary)' }}>{devPathQuizResult.feedback}</span>
@@ -9119,7 +9120,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                           </div>
                           <span style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>{topic.description}</span>
                           {topic.status !== 'passed' && (
-                            <span style={{ fontSize: '10px', color: isStale ? '#f59e0b' : 'var(--text-muted)' }}>
+                            <span style={{ fontSize: '10px', color: isStale ? 'var(--warning-color)' : 'var(--text-muted)' }}>
                               {activityLabel}
                             </span>
                           )}
@@ -9128,7 +9129,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                               <button
                                 type="button"
                                 onClick={() => handleOpenSummaryModal(devPathDetailTarget, levelIdx, topicIdx)}
-                                style={{ fontSize: '11px', padding: '6px 10px', borderRadius: '6px', border: '1px solid #22c55e', background: '#22c55e', color: '#fff', cursor: 'pointer' }}
+                                style={{ fontSize: '11px', padding: '6px 10px', borderRadius: '6px', border: '1px solid var(--green)', background: 'var(--green)', color: 'var(--on-accent)', cursor: 'pointer' }}
                                 title="Konuyu kendi cümlelerinle özetle — AI onaylarsa Test Et açılır"
                               >
                                 📝 Özet Gönder
@@ -9139,7 +9140,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                                 type="button"
                                 disabled={!hasNotes || !topic.summaryApproved}
                                 onClick={() => handleOpenDevPathQuiz(devPathDetailTarget, levelIdx, topicIdx)}
-                                style={{ fontSize: '11px', padding: '6px 10px', borderRadius: '6px', border: '1px solid var(--accent-color)', background: (hasNotes && topic.summaryApproved) ? 'var(--accent-color)' : 'transparent', color: (hasNotes && topic.summaryApproved) ? '#fff' : 'var(--text-muted)', cursor: (hasNotes && topic.summaryApproved) ? 'pointer' : 'not-allowed' }}
+                                style={{ fontSize: '11px', padding: '6px 10px', borderRadius: '6px', border: '1px solid var(--accent-color)', background: (hasNotes && topic.summaryApproved) ? 'var(--accent-color)' : 'transparent', color: (hasNotes && topic.summaryApproved) ? 'var(--on-accent)' : 'var(--text-muted)', cursor: (hasNotes && topic.summaryApproved) ? 'pointer' : 'not-allowed' }}
                                 title={!hasNotes ? 'Önce bu konuda not almalısın' : !topic.summaryApproved ? 'Önce özetini gönderip onaylatmalısın' : ''}
                               >
                                 Test Et
@@ -9150,7 +9151,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                                 type="button"
                                 disabled={!hasNotes || isBusyHere}
                                 onClick={() => handleGenerateFlashcardsForTopic(devPathDetailTarget, levelIdx, topicIdx)}
-                                style={{ fontSize: '11px', padding: '6px 10px', borderRadius: '6px', border: '1px solid rgba(139,92,246,0.4)', background: 'transparent', color: hasNotes ? '#a78bfa' : 'var(--text-muted)', cursor: hasNotes && !isBusyHere ? 'pointer' : 'not-allowed' }}
+                                style={{ fontSize: '11px', padding: '6px 10px', borderRadius: '6px', border: '1px solid rgba(var(--violet-rgb), 0.4)', background: 'transparent', color: hasNotes ? 'var(--violet-soft)' : 'var(--text-muted)', cursor: hasNotes && !isBusyHere ? 'pointer' : 'not-allowed' }}
                                 title={hasNotes ? 'Bu konudaki notlardan ezber kartı üret' : 'Önce bu konuda not almalısın'}
                               >
                                 🃏 {isBusyHere ? 'Üretiliyor...' : 'Kart Oluştur'}
@@ -9161,7 +9162,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                                 type="button"
                                 disabled={isBusyHere}
                                 onClick={() => handleAddCalendarReminderForTopic(devPathDetailTarget, levelIdx, topicIdx)}
-                                style={{ fontSize: '11px', padding: '6px 10px', borderRadius: '6px', border: '1px solid rgba(59,130,246,0.4)', background: 'transparent', color: '#60a5fa', cursor: isBusyHere ? 'not-allowed' : 'pointer' }}
+                                style={{ fontSize: '11px', padding: '6px 10px', borderRadius: '6px', border: '1px solid rgba(var(--blue-rgb), 0.4)', background: 'transparent', color: 'var(--blue-soft)', cursor: isBusyHere ? 'not-allowed' : 'pointer' }}
                                 title="Yarının takvimine bu konuya çalışma hatırlatması ekle"
                               >
                                 📅 Yarına Ekle
@@ -9171,7 +9172,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                               <button
                                 type="button"
                                 onClick={() => handleFlagTopicUnknown(devPathDetailTarget, levelIdx, topicIdx)}
-                                style={{ fontSize: '11px', padding: '6px 10px', borderRadius: '6px', border: '1px solid rgba(234,179,8,0.4)', background: 'transparent', color: '#eab308', cursor: 'pointer' }}
+                                style={{ fontSize: '11px', padding: '6px 10px', borderRadius: '6px', border: '1px solid rgba(var(--yellow-rgb), 0.4)', background: 'transparent', color: 'var(--yellow)', cursor: 'pointer' }}
                               >
                                 Bunu Bilmiyorum
                               </button>
@@ -9183,7 +9184,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                               <button
                                 type="button"
                                 onClick={() => handleRemoveCurrentTopic(devPathDetailTarget, levelIdx, topicIdx)}
-                                style={{ fontSize: '11px', padding: '6px 10px', borderRadius: '6px', border: '1px solid rgba(239,68,68,0.4)', background: 'transparent', color: '#ef4444', cursor: 'pointer' }}
+                                style={{ fontSize: '11px', padding: '6px 10px', borderRadius: '6px', border: '1px solid rgba(var(--danger-rgb), 0.4)', background: 'transparent', color: 'var(--danger-color)', cursor: 'pointer' }}
                               >
                                 Kaldır
                               </button>
@@ -9199,9 +9200,9 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                         fark edilen bir konuyu mevcut seviyeye sonradan da ekleyebilmek için. */}
                     {isCurrent && (
                       devPathAddTopicTarget?.path === devPathDetailTarget && devPathAddTopicTarget?.levelIdx === levelIdx ? (
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', padding: '10px', borderRadius: '8px', background: 'rgba(99,102,241,0.06)', border: '1px solid rgba(99,102,241,0.25)' }}>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', padding: '10px', borderRadius: '8px', background: 'rgba(var(--accent-rgb), 0.06)', border: '1px solid rgba(var(--accent-rgb), 0.25)' }}>
                           {devPathAddTopicError && (
-                            <span style={{ fontSize: '10.5px', color: '#ef4444' }}>{devPathAddTopicError}</span>
+                            <span style={{ fontSize: '10.5px', color: 'var(--danger-color)' }}>{devPathAddTopicError}</span>
                           )}
                           <label style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>Eksik olduğunu düşündüğün konuyu tarif et (boş bırakırsan AI kendisi karar verir):</label>
                           <textarea
@@ -9219,7 +9220,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                               type="button"
                               onClick={handleConfirmAddTopic}
                               disabled={devPathAddTopicBusy}
-                              style={{ fontSize: '11px', padding: '6px 12px', borderRadius: '6px', border: 'none', background: 'var(--accent-color)', color: '#fff', fontWeight: 600, cursor: devPathAddTopicBusy ? 'default' : 'pointer' }}
+                              style={{ fontSize: '11px', padding: '6px 12px', borderRadius: '6px', border: 'none', background: 'var(--accent-color)', color: 'var(--on-accent)', fontWeight: 600, cursor: devPathAddTopicBusy ? 'default' : 'pointer' }}
                             >
                               {devPathAddTopicBusy ? 'Ekleniyor...' : 'Konu Öner ve Ekle'}
                             </button>
@@ -9289,7 +9290,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                       className={`color-option-btn ${selectedColor === colorObj.value ? 'selected' : ''}`}
                       onClick={() => setSelectedColor(colorObj.value)}
                       style={{
-                        backgroundColor: colorObj.value || '#71717a',
+                        backgroundColor: colorObj.value || 'var(--text-muted)',
                         position: 'relative'
                       }}
                       title={colorObj.name}
@@ -9301,7 +9302,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                             height: '8px',
                             borderRadius: '50%',
                             backgroundColor: '#fff',
-                            boxShadow: '0 0 4px rgba(0,0,0,0.5)'
+                            boxShadow: '0 0 4px rgba(var(--sh-rgb), 0.5)'
                           }}
                         />
                       )}
@@ -9354,7 +9355,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                 onClick={() => {
                   handleClearFolderCustomization(customizingFolder);
                 }}
-                style={{ marginRight: 'auto', border: '1px solid rgba(239, 68, 68, 0.2)', color: '#ef4444' }}
+                style={{ marginRight: 'auto', border: '1px solid rgba(var(--danger-rgb), 0.2)', color: 'var(--danger-color)' }}
               >
                 Özelleştirmeyi Kaldır
               </button>
@@ -9371,7 +9372,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
               <button 
                 type="button" 
                 className="btn-modal-confirm" 
-                style={{ background: selectedColor || 'var(--accent-color)', color: '#fff' }}
+                style={{ background: selectedColor || 'var(--accent-color)', color: 'var(--on-accent)' }}
                 onClick={() => {
                   handleSaveFolderCustomization(customizingFolder, selectedColor, selectedIcon);
                 }}
@@ -9397,9 +9398,9 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
             // öğe görünüyordu) için o sekmede modalı belirgin şekilde daha uzun yapıyoruz;
             // diğer sekmelerin yerleşimini bozmamak için yalnızca 'trash' seçiliyken.
             height: 'min(780px, 88vh)',
-            background: 'rgba(15, 23, 42, 0.95)',
+            background: 'rgba(var(--ink-rgb), 0.95)',
             backdropFilter: 'blur(16px)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            border: '1px solid rgba(var(--ov-rgb), 0.08)',
             position: 'relative'
           }}>
             {/* Top-Right Close Button (X) */}
@@ -9413,8 +9414,8 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                 width: '28px',
                 height: '28px',
                 borderRadius: '50%',
-                background: 'rgba(255, 255, 255, 0.06)',
-                border: '1px solid rgba(255, 255, 255, 0.12)',
+                background: 'rgba(var(--ov-rgb), 0.06)',
+                border: '1px solid rgba(var(--ov-rgb), 0.12)',
                 color: 'var(--text-secondary)',
                 cursor: 'pointer',
                 display: 'flex',
@@ -9432,14 +9433,14 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                 Çok sayfalı ayarlar paneli için sol taraftaki kategori/sekme barı. */}
             <div className="settings-sidebar" style={{
               width: '210px',
-              background: 'rgba(255, 255, 255, 0.015)', 
-              borderRight: '1px solid rgba(255, 255, 255, 0.05)', 
+              background: 'rgba(var(--ov-rgb), 0.015)', 
+              borderRight: '1px solid rgba(var(--ov-rgb), 0.05)', 
               display: 'flex', 
               flexDirection: 'column', 
               padding: '24px 10px', 
               gap: '6px' 
             }}>
-              <div style={{ padding: '0 12px 14px 12px', fontSize: '11px', fontWeight: 'bold', color: 'var(--text-muted)', borderBottom: '1px solid rgba(255,255,255,0.05)', marginBottom: '8px' }}>
+              <div style={{ padding: '0 12px 14px 12px', fontSize: '11px', fontWeight: 'bold', color: 'var(--text-muted)', borderBottom: '1px solid rgba(var(--ov-rgb), 0.05)', marginBottom: '8px' }}>
                 ⚙️ AYARLAR
               </div>
               
@@ -9447,9 +9448,9 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                 type="button"
                 onClick={() => setSettingsTab('sync')}
                 style={{ 
-                  background: settingsTab === 'sync' ? 'rgba(99, 102, 241, 0.15)' : 'transparent',
+                  background: settingsTab === 'sync' ? 'rgba(var(--accent-rgb), 0.15)' : 'transparent',
                   border: 'none',
-                  color: settingsTab === 'sync' ? '#fff' : 'var(--text-muted)',
+                  color: settingsTab === 'sync' ? 'var(--text-strong)' : 'var(--text-muted)',
                   borderLeft: settingsTab === 'sync' ? '3px solid var(--accent-color)' : '3px solid transparent',
                   padding: '10px 12px',
                   borderRadius: '6px',
@@ -9470,9 +9471,9 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                 type="button"
                 onClick={() => setSettingsTab('ai')}
                 style={{
-                  background: settingsTab === 'ai' ? 'rgba(99, 102, 241, 0.15)' : 'transparent',
+                  background: settingsTab === 'ai' ? 'rgba(var(--accent-rgb), 0.15)' : 'transparent',
                   border: 'none',
-                  color: settingsTab === 'ai' ? '#fff' : 'var(--text-muted)',
+                  color: settingsTab === 'ai' ? 'var(--text-strong)' : 'var(--text-muted)',
                   borderLeft: settingsTab === 'ai' ? '3px solid var(--accent-color)' : '3px solid transparent',
                   padding: '10px 12px',
                   borderRadius: '6px',
@@ -9493,9 +9494,9 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                 type="button"
                 onClick={() => setSettingsTab('appearance')}
                 style={{ 
-                  background: settingsTab === 'appearance' ? 'rgba(99, 102, 241, 0.15)' : 'transparent',
+                  background: settingsTab === 'appearance' ? 'rgba(var(--accent-rgb), 0.15)' : 'transparent',
                   border: 'none',
-                  color: settingsTab === 'appearance' ? '#fff' : 'var(--text-muted)',
+                  color: settingsTab === 'appearance' ? 'var(--text-strong)' : 'var(--text-muted)',
                   borderLeft: settingsTab === 'appearance' ? '3px solid var(--accent-color)' : '3px solid transparent',
                   padding: '10px 12px',
                   borderRadius: '6px',
@@ -9516,9 +9517,9 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                 type="button"
                 onClick={() => setSettingsTab('files')}
                 style={{
-                  background: settingsTab === 'files' ? 'rgba(99, 102, 241, 0.15)' : 'transparent',
+                  background: settingsTab === 'files' ? 'rgba(var(--accent-rgb), 0.15)' : 'transparent',
                   border: 'none',
-                  color: settingsTab === 'files' ? '#fff' : 'var(--text-muted)',
+                  color: settingsTab === 'files' ? 'var(--text-strong)' : 'var(--text-muted)',
                   borderLeft: settingsTab === 'files' ? '3px solid var(--accent-color)' : '3px solid transparent',
                   padding: '10px 12px',
                   borderRadius: '6px',
@@ -9539,9 +9540,9 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                 type="button"
                 onClick={() => setSettingsTab('shortcuts')}
                 style={{
-                  background: settingsTab === 'shortcuts' ? 'rgba(99, 102, 241, 0.15)' : 'transparent',
+                  background: settingsTab === 'shortcuts' ? 'rgba(var(--accent-rgb), 0.15)' : 'transparent',
                   border: 'none',
-                  color: settingsTab === 'shortcuts' ? '#fff' : 'var(--text-muted)',
+                  color: settingsTab === 'shortcuts' ? 'var(--text-strong)' : 'var(--text-muted)',
                   borderLeft: settingsTab === 'shortcuts' ? '3px solid var(--accent-color)' : '3px solid transparent',
                   padding: '10px 12px',
                   borderRadius: '6px',
@@ -9562,9 +9563,9 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                 type="button"
                 onClick={() => { setSettingsTab('trash'); loadTrashData(); }}
                 style={{
-                  background: settingsTab === 'trash' ? 'rgba(99, 102, 241, 0.15)' : 'transparent',
+                  background: settingsTab === 'trash' ? 'rgba(var(--accent-rgb), 0.15)' : 'transparent',
                   border: 'none',
-                  color: settingsTab === 'trash' ? '#fff' : 'var(--text-muted)',
+                  color: settingsTab === 'trash' ? 'var(--text-strong)' : 'var(--text-muted)',
                   borderLeft: settingsTab === 'trash' ? '3px solid var(--accent-color)' : '3px solid transparent',
                   padding: '10px 12px',
                   borderRadius: '6px',
@@ -9585,9 +9586,9 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                 type="button"
                 onClick={() => setSettingsTab('about')}
                 style={{ 
-                  background: settingsTab === 'about' ? 'rgba(99, 102, 241, 0.15)' : 'transparent',
+                  background: settingsTab === 'about' ? 'rgba(var(--accent-rgb), 0.15)' : 'transparent',
                   border: 'none',
-                  color: settingsTab === 'about' ? '#fff' : 'var(--text-muted)',
+                  color: settingsTab === 'about' ? 'var(--text-strong)' : 'var(--text-muted)',
                   borderLeft: settingsTab === 'about' ? '3px solid var(--accent-color)' : '3px solid transparent',
                   padding: '10px 12px',
                   borderRadius: '6px',
@@ -9641,7 +9642,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                   }}
                   style={{ display: 'flex', flexDirection: 'column', gap: '14px', height: '100%' }}
                 >
-                  <h3 style={{ margin: '0 0 4px 0', fontSize: '16px', color: '#fff' }}>Supabase Senkronizasyon Ayarları</h3>
+                  <h3 style={{ margin: '0 0 4px 0', fontSize: '16px', color: 'var(--text-strong)' }}>Supabase Senkronizasyon Ayarları</h3>
                   <p style={{ fontSize: '11px', color: 'var(--text-secondary)', lineHeight: 1.4, margin: 0 }}>
                     Notlarınızı tüm cihazlarınız arasında anlık eşitlemek için Supabase projenizi bağlayın.
                   </p>
@@ -9649,8 +9650,8 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                   {syncError && (
                     <div style={{
                       padding: '10px',
-                      background: 'rgba(239, 68, 68, 0.1)',
-                      border: '1px solid rgba(239, 68, 68, 0.2)',
+                      background: 'rgba(var(--danger-rgb), 0.1)',
+                      border: '1px solid rgba(var(--danger-rgb), 0.2)',
                       borderRadius: '6px',
                       fontSize: '11px',
                       color: '#ff4a5a',
@@ -9671,7 +9672,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                       value={supabaseUrl}
                       onChange={(e) => setSupabaseUrl(e.target.value)}
                       className="modal-input"
-                      style={{ background: 'rgba(0,0,0,0.2)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '6px', padding: '8px 12px', color: '#fff', fontSize: '12.5px' }}
+                      style={{ background: 'rgba(var(--sh-rgb), 0.2)', border: '1px solid rgba(var(--ov-rgb), 0.08)', borderRadius: '6px', padding: '8px 12px', color: 'var(--text-strong)', fontSize: '12.5px' }}
                     />
                   </div>
 
@@ -9684,7 +9685,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                       value={supabaseAnonKey}
                       onChange={(e) => setSupabaseAnonKey(e.target.value)}
                       className="modal-input"
-                      style={{ background: 'rgba(0,0,0,0.2)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '6px', padding: '8px 12px', color: '#fff', fontSize: '12.5px' }}
+                      style={{ background: 'rgba(var(--sh-rgb), 0.2)', border: '1px solid rgba(var(--ov-rgb), 0.08)', borderRadius: '6px', padding: '8px 12px', color: 'var(--text-strong)', fontSize: '12.5px' }}
                     />
                   </div>
 
@@ -9696,7 +9697,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                       value={supabaseVault}
                       onChange={(e) => setSupabaseVault(e.target.value)}
                       className="modal-input"
-                      style={{ background: 'rgba(0,0,0,0.2)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '6px', padding: '8px 12px', color: '#fff', fontSize: '12.5px' }}
+                      style={{ background: 'rgba(var(--sh-rgb), 0.2)', border: '1px solid rgba(var(--ov-rgb), 0.08)', borderRadius: '6px', padding: '8px 12px', color: 'var(--text-strong)', fontSize: '12.5px' }}
                     />
                     <span style={{ fontSize: '9px', color: 'var(--text-muted)', marginTop: '2px' }}>
                       Farklı cihazları aynı hesaba bağlarken aynı Kasa Adını kullanın.
@@ -9704,7 +9705,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                   </div>
 
                   {supabaseUrl && supabaseAnonKey && (
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', padding: '10px 12px', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '8px' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', padding: '10px 12px', background: 'rgba(var(--ov-rgb), 0.02)', border: '1px solid rgba(var(--ov-rgb), 0.06)', borderRadius: '8px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                         <span style={{ fontSize: '10px', fontWeight: '700', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Veritabanı Kullanımı</span>
                         <button
@@ -9718,19 +9719,19 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                       {dbSizeBytes !== null ? (
                         <>
                           <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
-                            <span style={{ fontSize: '15px', fontWeight: '700', color: '#fff' }}>
+                            <span style={{ fontSize: '15px', fontWeight: '700', color: 'var(--text-strong)' }}>
                               {formatBytes(dbSizeBytes)} <span style={{ fontSize: '11px', fontWeight: '400', color: 'var(--text-muted)' }}>/ {dbCapacityMb >= 1024 ? `${(dbCapacityMb / 1024).toFixed(1)} GB` : `${dbCapacityMb} MB`}</span>
                             </span>
-                            <span style={{ fontSize: '11px', fontWeight: '700', color: (dbSizeBytes / (dbCapacityMb * 1024 * 1024)) > 0.9 ? '#ef4444' : (dbSizeBytes / (dbCapacityMb * 1024 * 1024)) > 0.7 ? '#f59e0b' : '#10b981' }}>
+                            <span style={{ fontSize: '11px', fontWeight: '700', color: (dbSizeBytes / (dbCapacityMb * 1024 * 1024)) > 0.9 ? 'var(--danger-color)' : (dbSizeBytes / (dbCapacityMb * 1024 * 1024)) > 0.7 ? 'var(--warning-color)' : 'var(--success-color)' }}>
                               %{Math.min(100, (dbSizeBytes / (dbCapacityMb * 1024 * 1024)) * 100).toFixed(1)}
                             </span>
                           </div>
-                          <div style={{ width: '100%', height: '6px', borderRadius: '3px', background: 'rgba(255,255,255,0.06)', overflow: 'hidden' }}>
+                          <div style={{ width: '100%', height: '6px', borderRadius: '3px', background: 'rgba(var(--ov-rgb), 0.06)', overflow: 'hidden' }}>
                             <div style={{
                               width: `${Math.min(100, (dbSizeBytes / (dbCapacityMb * 1024 * 1024)) * 100)}%`,
                               height: '100%',
                               borderRadius: '3px',
-                              background: (dbSizeBytes / (dbCapacityMb * 1024 * 1024)) > 0.9 ? '#ef4444' : (dbSizeBytes / (dbCapacityMb * 1024 * 1024)) > 0.7 ? '#f59e0b' : '#10b981',
+                              background: (dbSizeBytes / (dbCapacityMb * 1024 * 1024)) > 0.9 ? 'var(--danger-color)' : (dbSizeBytes / (dbCapacityMb * 1024 * 1024)) > 0.7 ? 'var(--warning-color)' : 'var(--success-color)',
                               transition: 'width 0.3s ease'
                             }} />
                           </div>
@@ -9744,7 +9745,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                                 setDbCapacityMb(next);
                                 localStorage.setItem('supabase_db_capacity_mb', String(next));
                               }}
-                              style={{ background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '4px', color: '#fff', fontSize: '10px', padding: '2px 4px' }}
+                              style={{ background: 'rgba(var(--sh-rgb), 0.3)', border: '1px solid rgba(var(--ov-rgb), 0.08)', borderRadius: '4px', color: 'var(--text-strong)', fontSize: '10px', padding: '2px 4px' }}
                             >
                               <option value="500">Free (500 MB)</option>
                               <option value="8192">Pro (8 GB)</option>
@@ -9759,7 +9760,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                                 setDbCapacityMb(next);
                                 localStorage.setItem('supabase_db_capacity_mb', String(next));
                               }}
-                              style={{ width: '70px', background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '4px', color: '#fff', fontSize: '10px', padding: '2px 4px' }}
+                              style={{ width: '70px', background: 'rgba(var(--sh-rgb), 0.3)', border: '1px solid rgba(var(--ov-rgb), 0.08)', borderRadius: '4px', color: 'var(--text-strong)', fontSize: '10px', padding: '2px 4px' }}
                             />
                             <span style={{ fontSize: '9px', color: 'var(--text-muted)' }}>MB toplam kota</span>
                           </div>
@@ -9767,7 +9768,7 @@ Sol menüdeki **Diğer Araçlar → Yardım** bölümünden tam kılavuza ulaşa
                       ) : dbSizeError ? (
                         <div style={{ fontSize: '10.5px', color: 'var(--text-muted)', lineHeight: 1.5 }}>
                           <div style={{ marginBottom: '6px' }}>{dbSizeError}</div>
-                          <pre style={{ margin: 0, padding: '8px', background: 'rgba(0,0,0,0.3)', borderRadius: '6px', fontSize: '9.5px', whiteSpace: 'pre-wrap', wordBreak: 'break-all', color: '#a5b4fc' }}>
+                          <pre style={{ margin: 0, padding: '8px', background: 'rgba(var(--sh-rgb), 0.3)', borderRadius: '6px', fontSize: '9.5px', whiteSpace: 'pre-wrap', wordBreak: 'break-all', color: 'var(--accent-softer)' }}>
 {`create or replace function get_db_size()
 returns bigint
 language sql
@@ -9788,16 +9789,16 @@ grant execute on function get_db_size() to anon;`}
                     </div>
                   )}
 
-                  <div style={{ display: 'flex', gap: '10px', marginTop: 'auto', paddingTop: '10px', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
-                    <button type="button" style={{ padding: '8px 16px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', color: '#fff', borderRadius: '6px', cursor: 'pointer', fontSize: '12px' }} onClick={() => setIsSettingsModalOpen(false)}>Kapat</button>
-                    <button type="submit" style={{ flex: 1, padding: '8px 16px', background: 'var(--accent-color)', border: 'none', color: '#fff', borderRadius: '6px', cursor: 'pointer', fontWeight: '600', fontSize: '12px' }}>Bağlan ve Senkronize Et</button>
+                  <div style={{ display: 'flex', gap: '10px', marginTop: 'auto', paddingTop: '10px', borderTop: '1px solid rgba(var(--ov-rgb), 0.05)' }}>
+                    <button type="button" style={{ padding: '8px 16px', background: 'rgba(var(--ov-rgb), 0.04)', border: '1px solid rgba(var(--ov-rgb), 0.08)', color: 'var(--text-strong)', borderRadius: '6px', cursor: 'pointer', fontSize: '12px' }} onClick={() => setIsSettingsModalOpen(false)}>Kapat</button>
+                    <button type="submit" style={{ flex: 1, padding: '8px 16px', background: 'var(--accent-color)', border: 'none', color: 'var(--on-accent)', borderRadius: '6px', cursor: 'pointer', fontWeight: '600', fontSize: '12px' }}>Bağlan ve Senkronize Et</button>
                   </div>
                 </form>
               )}
 
               {settingsTab === 'ai' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', height: '100%' }}>
-                  <h3 style={{ margin: '0 0 4px 0', fontSize: '16px', color: '#fff' }}>AI Mentor (Gemini + Claude yedeği)</h3>
+                  <h3 style={{ margin: '0 0 4px 0', fontSize: '16px', color: 'var(--text-strong)' }}>AI Mentor (Gemini + Claude yedeği)</h3>
                   <p style={{ fontSize: '11px', color: 'var(--text-secondary)', lineHeight: 1.4, margin: 0 }}>
                     Gelişim yollarınızda seviye/müfredat belirleme ve testler için Google Gemini'yi kullanır. Kendi ücretsiz API anahtarınızı{' '}
                     <a href="https://aistudio.google.com" target="_blank" rel="noreferrer" style={{ color: 'var(--accent-color)' }}>Google AI Studio</a>
@@ -9845,11 +9846,11 @@ grant execute on function get_db_size() to anon;`}
                     </span>
                   </div>
                   {isClaudeCliSupported() && (
-                    <div style={{ paddingTop: '10px', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+                    <div style={{ paddingTop: '10px', borderTop: '1px solid rgba(var(--ov-rgb), 0.05)' }}>
                       <label style={{ fontSize: '11px', fontWeight: '700', color: 'var(--text-muted)', display: 'block', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                         Claude Code (yerel) — Claude aboneliğiyle
                       </label>
-                      <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', userSelect: 'none', fontSize: '12px', color: '#fff' }}>
+                      <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', userSelect: 'none', fontSize: '12px', color: 'var(--text-strong)' }}>
                         <input
                           type="checkbox"
                           checked={cliEnabled}
@@ -9868,7 +9869,7 @@ grant execute on function get_db_size() to anon;`}
                           >
                             {CLAUDE_CLI_MODELS.map(m => <option key={m} value={m}>{m}</option>)}
                           </select>
-                          <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', userSelect: 'none', fontSize: '12px', color: '#fff', marginTop: '8px' }}>
+                          <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', userSelect: 'none', fontSize: '12px', color: 'var(--text-strong)', marginTop: '8px' }}>
                             <input
                               type="checkbox"
                               checked={cliFirst}
@@ -9882,7 +9883,7 @@ grant execute on function get_db_size() to anon;`}
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '8px' }}>
                         <button
                           type="button"
-                          style={{ padding: '6px 12px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', color: '#fff', borderRadius: '6px', cursor: 'pointer', fontSize: '11px' }}
+                          style={{ padding: '6px 12px', background: 'rgba(var(--ov-rgb), 0.04)', border: '1px solid rgba(var(--ov-rgb), 0.08)', color: 'var(--text-strong)', borderRadius: '6px', cursor: 'pointer', fontSize: '11px' }}
                           onClick={async () => {
                             setCliStatusText('Kontrol ediliyor…');
                             try {
@@ -9898,7 +9899,7 @@ grant execute on function get_db_size() to anon;`}
                       </span>
                     </div>
                   )}
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', userSelect: 'none', padding: '8px', borderRadius: '6px', background: 'rgba(255,255,255,0.015)' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', userSelect: 'none', padding: '8px', borderRadius: '6px', background: 'rgba(var(--ov-rgb), 0.015)' }}>
                     <input
                       type="checkbox"
                       checked={isAiMentorEnabled}
@@ -9910,17 +9911,17 @@ grant execute on function get_db_size() to anon;`}
                       style={{ cursor: 'pointer', width: '16px', height: '16px', accentColor: 'var(--accent-color)' }}
                     />
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                      <span style={{ fontSize: '12px', color: '#fff', fontWeight: '600' }}>AI Mentor Aktif</span>
+                      <span style={{ fontSize: '12px', color: 'var(--text-strong)', fontWeight: '600' }}>AI Mentor Aktif</span>
                       <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>
                         Kapalıyken veya anahtar girilmemişken gelişim yolu işaretleme basit rütbe/XP moduna döner.
                       </span>
                     </div>
                   </label>
-                  <div style={{ display: 'flex', gap: '10px', marginTop: 'auto', paddingTop: '10px', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
-                    <button type="button" style={{ padding: '8px 16px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', color: '#fff', borderRadius: '6px', cursor: 'pointer', fontSize: '12px' }} onClick={() => setIsSettingsModalOpen(false)}>Kapat</button>
+                  <div style={{ display: 'flex', gap: '10px', marginTop: 'auto', paddingTop: '10px', borderTop: '1px solid rgba(var(--ov-rgb), 0.05)' }}>
+                    <button type="button" style={{ padding: '8px 16px', background: 'rgba(var(--ov-rgb), 0.04)', border: '1px solid rgba(var(--ov-rgb), 0.08)', color: 'var(--text-strong)', borderRadius: '6px', cursor: 'pointer', fontSize: '12px' }} onClick={() => setIsSettingsModalOpen(false)}>Kapat</button>
                     <button
                       type="button"
-                      style={{ flex: 1, padding: '8px 16px', background: 'var(--accent-color)', border: 'none', color: '#fff', borderRadius: '6px', cursor: 'pointer', fontWeight: '600', fontSize: '12px' }}
+                      style={{ flex: 1, padding: '8px 16px', background: 'var(--accent-color)', border: 'none', color: 'var(--on-accent)', borderRadius: '6px', cursor: 'pointer', fontWeight: '600', fontSize: '12px' }}
                       onClick={() => {
                         setGeminiApiKey(geminiApiKeyInput);
                         setGeminiModel(geminiModelInput);
@@ -9935,13 +9936,15 @@ grant execute on function get_db_size() to anon;`}
 
               {settingsTab === 'appearance' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', height: '100%' }}>
-                  <h3 style={{ margin: '0 0 4px 0', fontSize: '16px', color: '#fff' }}>Modül ve Görünüm Ayarları</h3>
+                  <h3 style={{ margin: '0 0 4px 0', fontSize: '16px', color: 'var(--text-strong)' }}>Modül ve Görünüm Ayarları</h3>
                   <p style={{ fontSize: '11px', color: 'var(--text-secondary)', lineHeight: 1.4, margin: 0 }}>
                     Kişisel çalışma ortamınızı özelleştirin, premium özellikleri açın veya kapatın.
                   </p>
 
+                  <ThemeGallery />
+
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '10px' }}>
-                    <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', userSelect: 'none', padding: '8px', borderRadius: '6px', background: 'rgba(255,255,255,0.015)' }}>
+                    <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', userSelect: 'none', padding: '8px', borderRadius: '6px', background: 'rgba(var(--ov-rgb), 0.015)' }}>
                       <input 
                         type="checkbox" 
                         checked={isFlowEffectsEnabled}
@@ -9953,12 +9956,12 @@ grant execute on function get_db_size() to anon;`}
                         style={{ cursor: 'pointer', width: '16px', height: '16px', accentColor: 'var(--accent-color)' }}
                       />
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                        <span style={{ fontSize: '12px', color: '#fff', fontWeight: '600' }}>Klavye Yazma Hızı Efektleri (Power Mode)</span>
+                        <span style={{ fontSize: '12px', color: 'var(--text-strong)', fontWeight: '600' }}>Klavye Yazma Hızı Efektleri (Power Mode)</span>
                         <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Hızlandıkça klavyeden kıvılcımlar saçılır ve arayüz ışıldar.</span>
                       </div>
                     </label>
 
-                    <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', userSelect: 'none', padding: '8px', borderRadius: '6px', background: 'rgba(255,255,255,0.015)' }}>
+                    <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', userSelect: 'none', padding: '8px', borderRadius: '6px', background: 'rgba(var(--ov-rgb), 0.015)' }}>
                       <input 
                         type="checkbox" 
                         checked={isNoteCityEnabled}
@@ -9970,12 +9973,12 @@ grant execute on function get_db_size() to anon;`}
                         style={{ cursor: 'pointer', width: '16px', height: '16px', accentColor: 'var(--accent-color)' }}
                       />
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                        <span style={{ fontSize: '12px', color: '#fff', fontWeight: '600' }}>Not Şehri (Note-City) Görünümü</span>
+                        <span style={{ fontSize: '12px', color: 'var(--text-strong)', fontWeight: '600' }}>Not Şehri (Note-City) Görünümü</span>
                         <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Notlarınızı 3D izometrik bir piksel şehre dönüştüren modülü sol menüye ekler.</span>
                       </div>
                     </label>
 
-                    <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', userSelect: 'none', padding: '8px', borderRadius: '6px', background: 'rgba(255,255,255,0.015)' }}>
+                    <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', userSelect: 'none', padding: '8px', borderRadius: '6px', background: 'rgba(var(--ov-rgb), 0.015)' }}>
                       <input
                         type="checkbox"
                         checked={isDevPathsEnabled}
@@ -9987,12 +9990,12 @@ grant execute on function get_db_size() to anon;`}
                         style={{ cursor: 'pointer', width: '16px', height: '16px', accentColor: 'var(--accent-color)' }}
                       />
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                        <span style={{ fontSize: '12px', color: '#fff', fontWeight: '600' }}>Gelişim Yolları (Rütbe)</span>
+                        <span style={{ fontSize: '12px', color: 'var(--text-strong)', fontWeight: '600' }}>Gelişim Yolları (Rütbe)</span>
                         <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Bir klasörü işaretleyip o alandaki gelişimini rütbe olarak takip et (Er → General).</span>
                       </div>
                     </label>
 
-                    <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', userSelect: 'none', padding: '8px', borderRadius: '6px', background: 'rgba(255,255,255,0.015)' }}>
+                    <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', userSelect: 'none', padding: '8px', borderRadius: '6px', background: 'rgba(var(--ov-rgb), 0.015)' }}>
                       <input
                         type="checkbox"
                         checked={isQuestRpgEnabled}
@@ -10004,15 +10007,15 @@ grant execute on function get_db_size() to anon;`}
                         style={{ cursor: 'pointer', width: '16px', height: '16px', accentColor: 'var(--accent-color)' }}
                       />
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                        <span style={{ fontSize: '12px', color: '#fff', fontWeight: '600' }}>Dakiklik Pusulası</span>
+                        <span style={{ fontSize: '12px', color: 'var(--text-strong)', fontWeight: '600' }}>Dakiklik Pusulası</span>
                         <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Bir göreve başlayıp bitirdiğinde ne kadar dakik olduğunu takip eder — erken bitirirsen ibre sağa, geç kalırsan sola kayar.</span>
                       </div>
                     </label>
 
                     {/* Satır Yüksekliği (line-height) Ayarı */}
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', padding: '8px', borderRadius: '6px', background: 'rgba(255,255,255,0.015)', marginTop: '4px' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', padding: '8px', borderRadius: '6px', background: 'rgba(var(--ov-rgb), 0.015)', marginTop: '4px' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <span style={{ fontSize: '12px', color: '#fff', fontWeight: '600' }}>Satır Yüksekliği (Line Height)</span>
+                        <span style={{ fontSize: '12px', color: 'var(--text-strong)', fontWeight: '600' }}>Satır Yüksekliği (Line Height)</span>
                         <span style={{ fontSize: '11px', color: 'var(--accent-color)', fontWeight: 'bold' }}>{lineHeight}</span>
                       </div>
                       <span style={{ fontSize: '9px', color: 'var(--text-muted)', marginBottom: '4px' }}>Editördeki satırların dikey yüksekliğini ayarlar.</span>
@@ -10032,9 +10035,9 @@ grant execute on function get_db_size() to anon;`}
                     </div>
 
                     {/* Satır Alt Boşluğu (margin-bottom) Ayarı */}
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', padding: '8px', borderRadius: '6px', background: 'rgba(255,255,255,0.015)', marginTop: '4px' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', padding: '8px', borderRadius: '6px', background: 'rgba(var(--ov-rgb), 0.015)', marginTop: '4px' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <span style={{ fontSize: '12px', color: '#fff', fontWeight: '600' }}>Satır Alt Boşluğu (Margin Bottom)</span>
+                        <span style={{ fontSize: '12px', color: 'var(--text-strong)', fontWeight: '600' }}>Satır Alt Boşluğu (Margin Bottom)</span>
                         <span style={{ fontSize: '11px', color: 'var(--accent-color)', fontWeight: 'bold' }}>{lineMargin}px</span>
                       </div>
                       <span style={{ fontSize: '9px', color: 'var(--text-muted)', marginBottom: '4px' }}>Satırların arasındaki dikey boşluğu ayarlar.</span>
@@ -10055,8 +10058,8 @@ grant execute on function get_db_size() to anon;`}
 
                   </div>
 
-                  <div style={{ display: 'flex', gap: '10px', marginTop: 'auto', paddingTop: '10px', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
-                    <button type="button" style={{ flex: 1, padding: '8px 16px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)', color: '#fff', borderRadius: '6px', cursor: 'pointer', fontSize: '12px', fontWeight: '600' }} onClick={() => setIsSettingsModalOpen(false)}>Kapat ve Kaydet</button>
+                  <div style={{ display: 'flex', gap: '10px', marginTop: 'auto', paddingTop: '10px', borderTop: '1px solid rgba(var(--ov-rgb), 0.05)' }}>
+                    <button type="button" style={{ flex: 1, padding: '8px 16px', background: 'rgba(var(--ov-rgb), 0.05)', border: '1px solid rgba(var(--ov-rgb), 0.08)', color: 'var(--text-strong)', borderRadius: '6px', cursor: 'pointer', fontSize: '12px', fontWeight: '600' }} onClick={() => setIsSettingsModalOpen(false)}>Kapat ve Kaydet</button>
                   </div>
                 </div>
               )}
@@ -10064,14 +10067,14 @@ grant execute on function get_db_size() to anon;`}
               {settingsTab === 'files' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', height: '100%' }}>
                   <div>
-                    <h3 style={{ margin: '0 0 4px 0', fontSize: '16px', color: '#fff' }}>Dosyalar</h3>
+                    <h3 style={{ margin: '0 0 4px 0', fontSize: '16px', color: 'var(--text-strong)' }}>Dosyalar</h3>
                     <p style={{ margin: 0, fontSize: '12px', color: 'var(--text-muted)' }}>
                       Müşteri ve proje iskeletinin, ayrıca not şablonlarının kasada hangi klasörde duracağını belirler.
                     </p>
                   </div>
 
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', padding: '10px 12px', borderRadius: '8px', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)' }}>
-                    <label style={{ fontSize: '13px', color: '#fff', fontWeight: '600' }}>Müşteriler klasörü adı</label>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', padding: '10px 12px', borderRadius: '8px', background: 'rgba(var(--ov-rgb), 0.02)', border: '1px solid rgba(var(--ov-rgb), 0.05)' }}>
+                    <label style={{ fontSize: '13px', color: 'var(--text-strong)', fontWeight: '600' }}>Müşteriler klasörü adı</label>
                     <input
                       type="text"
                       value={clientsFolder}
@@ -10081,7 +10084,7 @@ grant execute on function get_db_size() to anon;`}
                         localStorage.setItem('setting_clients_folder', val || 'Müşteriler');
                       }}
                       placeholder="Müşteriler"
-                      style={{ width: '100%', padding: '6px 10px', fontSize: '12px', background: '#1c1c24', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '4px', color: '#fff', marginTop: '4px', outline: 'none' }}
+                      style={{ width: '100%', padding: '6px 10px', fontSize: '12px', background: 'var(--surface-input)', border: '1px solid rgba(var(--ov-rgb), 0.1)', borderRadius: '4px', color: 'var(--text-strong)', marginTop: '4px', outline: 'none' }}
                     />
                     <span style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '4px', lineHeight: 1.5 }}>
                       Proje Yönetimi'nde "Yeni Müşteri" oluşturduğunuzda kurulacak iskelet: <code>{clientsFolder || 'Müşteriler'}/MüşteriAdı/MüşteriAdı.md</code> (#müşteri etiketli).
@@ -10089,8 +10092,8 @@ grant execute on function get_db_size() to anon;`}
                     </span>
                   </div>
 
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', padding: '10px 12px', borderRadius: '8px', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)' }}>
-                    <label style={{ fontSize: '13px', color: '#fff', fontWeight: '600' }}>Şablon klasörü adı</label>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', padding: '10px 12px', borderRadius: '8px', background: 'rgba(var(--ov-rgb), 0.02)', border: '1px solid rgba(var(--ov-rgb), 0.05)' }}>
+                    <label style={{ fontSize: '13px', color: 'var(--text-strong)', fontWeight: '600' }}>Şablon klasörü adı</label>
                     <input
                       type="text"
                       value={templatesFolder}
@@ -10100,22 +10103,22 @@ grant execute on function get_db_size() to anon;`}
                         localStorage.setItem('setting_templates_folder', val || '.templates');
                       }}
                       placeholder=".templates"
-                      style={{ width: '100%', padding: '6px 10px', fontSize: '12px', background: '#1c1c24', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '4px', color: '#fff', marginTop: '4px', outline: 'none' }}
+                      style={{ width: '100%', padding: '6px 10px', fontSize: '12px', background: 'var(--surface-input)', border: '1px solid rgba(var(--ov-rgb), 0.1)', borderRadius: '4px', color: 'var(--text-strong)', marginTop: '4px', outline: 'none' }}
                     />
                     <span style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '4px', lineHeight: 1.5 }}>
                       Şablon dosyalarının aranacağı ve oluşturulacağı klasörün adı (örn. <code>.templates</code> ya da <code>Şablonlar</code>).
                     </span>
                   </div>
 
-                  <div style={{ display: 'flex', gap: '10px', marginTop: 'auto', paddingTop: '10px', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
-                    <button type="button" style={{ flex: 1, padding: '8px 16px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)', color: '#fff', borderRadius: '6px', cursor: 'pointer', fontSize: '12px', fontWeight: '600' }} onClick={() => setIsSettingsModalOpen(false)}>Kapat ve Kaydet</button>
+                  <div style={{ display: 'flex', gap: '10px', marginTop: 'auto', paddingTop: '10px', borderTop: '1px solid rgba(var(--ov-rgb), 0.05)' }}>
+                    <button type="button" style={{ flex: 1, padding: '8px 16px', background: 'rgba(var(--ov-rgb), 0.05)', border: '1px solid rgba(var(--ov-rgb), 0.08)', color: 'var(--text-strong)', borderRadius: '6px', cursor: 'pointer', fontSize: '12px', fontWeight: '600' }} onClick={() => setIsSettingsModalOpen(false)}>Kapat ve Kaydet</button>
                   </div>
                 </div>
               )}
 
               {settingsTab === 'shortcuts' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                  <h3 style={{ margin: 0, fontSize: '16px', color: '#fff' }}>Klavye Kısayolları</h3>
+                  <h3 style={{ margin: 0, fontSize: '16px', color: 'var(--text-strong)' }}>Klavye Kısayolları</h3>
                   <p style={{ margin: 0, fontSize: '12px', color: 'var(--text-muted)' }}>
                     Desktop uygulamasında hızlı gezinme ve işlem gerçekleştirmek için kısayol tuşlarını buradan özelleştirebilirsiniz. Değiştirmek istediğiniz kısayolun yanındaki "Değiştir" butonuna tıklayıp ardından yeni tuş kombinasyonuna basın.
                   </p>
@@ -10136,27 +10139,27 @@ grant execute on function get_db_size() to anon;`}
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'space-between',
-                            background: 'rgba(255, 255, 255, 0.02)',
+                            background: 'rgba(var(--ov-rgb), 0.02)',
                             padding: '10px 14px',
                             borderRadius: '8px',
-                            border: '1px solid rgba(255, 255, 255, 0.05)'
+                            border: '1px solid rgba(var(--ov-rgb), 0.05)'
                           }}
                         >
                           <div>
-                            <div style={{ fontWeight: '600', color: '#fff' }}>{item.label}</div>
+                            <div style={{ fontWeight: '600', color: 'var(--text-strong)' }}>{item.label}</div>
                             <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Aksiyon: {key}</div>
                           </div>
 
                           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                             <div
                               style={{
-                                background: isRecording ? 'rgba(245, 158, 11, 0.15)' : 'rgba(255, 255, 255, 0.05)',
-                                border: isRecording ? '1px solid #f59e0b' : '1px solid rgba(255, 255, 255, 0.1)',
+                                background: isRecording ? 'rgba(var(--warning-rgb), 0.15)' : 'rgba(var(--ov-rgb), 0.05)',
+                                border: isRecording ? '1px solid var(--warning-color)' : '1px solid rgba(var(--ov-rgb), 0.1)',
                                 padding: '6px 12px',
                                 borderRadius: '6px',
                                 fontFamily: 'monospace',
                                 fontWeight: 'bold',
-                                color: isRecording ? '#f59e0b' : 'var(--accent-color)',
+                                color: isRecording ? 'var(--warning-color)' : 'var(--accent-color)',
                                 fontSize: '12px'
                               }}
                             >
@@ -10168,11 +10171,11 @@ grant execute on function get_db_size() to anon;`}
                               onClick={() => setRecordingShortcutKey(key)}
                               disabled={isRecording}
                               style={{
-                                background: 'rgba(255, 255, 255, 0.05)',
-                                border: '1px solid rgba(255, 255, 255, 0.1)',
+                                background: 'rgba(var(--ov-rgb), 0.05)',
+                                border: '1px solid rgba(var(--ov-rgb), 0.1)',
                                 borderRadius: '6px',
                                 padding: '6px 12px',
-                                color: '#fff',
+                                color: 'var(--text-strong)',
                                 cursor: 'pointer',
                                 fontSize: '12px',
                                 transition: 'all 0.2s'
@@ -10196,11 +10199,11 @@ grant execute on function get_db_size() to anon;`}
                     }}
                     style={{
                       alignSelf: 'flex-start',
-                      background: 'rgba(239, 68, 68, 0.1)',
-                      border: '1px solid rgba(239, 68, 68, 0.2)',
+                      background: 'rgba(var(--danger-rgb), 0.1)',
+                      border: '1px solid rgba(var(--danger-rgb), 0.2)',
                       borderRadius: '6px',
                       padding: '8px 16px',
-                      color: '#ef4444',
+                      color: 'var(--danger-color)',
                       cursor: 'pointer',
                       fontSize: '12px',
                       marginTop: '10px'
@@ -10227,7 +10230,7 @@ grant execute on function get_db_size() to anon;`}
 
                 return (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', minHeight: 0, height: '100%' }}>
-                  <h3 style={{ margin: 0, fontSize: '16px', color: '#fff' }}>Çöp Kutusu</h3>
+                  <h3 style={{ margin: 0, fontSize: '16px', color: 'var(--text-strong)' }}>Çöp Kutusu</h3>
                   <p style={{ margin: 0, fontSize: '12px', color: 'var(--text-muted)' }}>
                     Sildiğin notların son hâli burada tutulur. "Uzak" olarak işaretlenenler yalnızca Supabase'de duruyor
                     (yerelde kopyası yok) — muhtemelen başka bir cihazda veya bu özellik eklenmeden önce silinmiş.
@@ -10279,14 +10282,14 @@ grant execute on function get_db_size() to anon;`}
                             <button
                               type="button"
                               onClick={handleBulkRestoreTrash}
-                              style={{ background: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.3)', borderRadius: '6px', padding: '5px 10px', color: '#10b981', cursor: 'pointer', fontSize: '11.5px', fontWeight: '600' }}
+                              style={{ background: 'rgba(var(--success-rgb), 0.1)', border: '1px solid rgba(var(--success-rgb), 0.3)', borderRadius: '6px', padding: '5px 10px', color: 'var(--success-color)', cursor: 'pointer', fontSize: '11.5px', fontWeight: '600' }}
                             >
                               Seçilenleri Geri Getir
                             </button>
                             <button
                               type="button"
                               onClick={handleBulkDeleteTrash}
-                              style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.2)', borderRadius: '6px', padding: '5px 10px', color: '#ef4444', cursor: 'pointer', fontSize: '11.5px', fontWeight: '600' }}
+                              style={{ background: 'rgba(var(--danger-rgb), 0.1)', border: '1px solid rgba(var(--danger-rgb), 0.2)', borderRadius: '6px', padding: '5px 10px', color: 'var(--danger-color)', cursor: 'pointer', fontSize: '11.5px', fontWeight: '600' }}
                             >
                               Seçilenleri Kalıcı Sil
                             </button>
@@ -10305,7 +10308,7 @@ grant execute on function get_db_size() to anon;`}
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'space-between',
-                                background: 'rgba(255, 255, 255, 0.02)',
+                                background: 'rgba(var(--ov-rgb), 0.02)',
                                 padding: '10px 14px',
                                 borderRadius: '8px',
                                 border: `1px solid ${isSelected ? 'var(--accent-color)' : 'rgba(255, 255, 255, 0.05)'}`
@@ -10319,7 +10322,7 @@ grant execute on function get_db_size() to anon;`}
                                   style={{ flexShrink: 0, cursor: 'pointer' }}
                                 />
                                 <div style={{ minWidth: 0 }}>
-                                  <div style={{ fontWeight: '600', color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{entry.name}</div>
+                                  <div style={{ fontWeight: '600', color: 'var(--text-strong)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{entry.name}</div>
                                   <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                                     {entry.originalPath} · {new Date(entry.deletedAt).toLocaleString('tr-TR')}
                                   </div>
@@ -10329,7 +10332,7 @@ grant execute on function get_db_size() to anon;`}
                                 <button
                                   type="button"
                                   onClick={() => handleRestoreLocalTrash(entry)}
-                                  style={{ background: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.3)', borderRadius: '6px', padding: '6px 12px', color: '#10b981', cursor: 'pointer', fontSize: '12px', fontWeight: '600' }}
+                                  style={{ background: 'rgba(var(--success-rgb), 0.1)', border: '1px solid rgba(var(--success-rgb), 0.3)', borderRadius: '6px', padding: '6px 12px', color: 'var(--success-color)', cursor: 'pointer', fontSize: '12px', fontWeight: '600' }}
                                 >
                                   Geri Getir
                                 </button>
@@ -10340,7 +10343,7 @@ grant execute on function get_db_size() to anon;`}
                                       handlePermanentlyDeleteLocalTrash(entry.id);
                                     });
                                   }}
-                                  style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.2)', borderRadius: '6px', padding: '6px 12px', color: '#ef4444', cursor: 'pointer', fontSize: '12px', fontWeight: '600' }}
+                                  style={{ background: 'rgba(var(--danger-rgb), 0.1)', border: '1px solid rgba(var(--danger-rgb), 0.2)', borderRadius: '6px', padding: '6px 12px', color: 'var(--danger-color)', cursor: 'pointer', fontSize: '12px', fontWeight: '600' }}
                                 >
                                   Kalıcı Sil
                                 </button>
@@ -10359,7 +10362,7 @@ grant execute on function get_db_size() to anon;`}
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'space-between',
-                                background: 'rgba(255, 255, 255, 0.02)',
+                                background: 'rgba(var(--ov-rgb), 0.02)',
                                 padding: '10px 14px',
                                 borderRadius: '8px',
                                 border: `1px solid ${isSelected ? 'var(--accent-color)' : 'rgba(255, 255, 255, 0.05)'}`
@@ -10373,9 +10376,9 @@ grant execute on function get_db_size() to anon;`}
                                   style={{ flexShrink: 0, cursor: 'pointer' }}
                                 />
                                 <div style={{ minWidth: 0 }}>
-                                  <div style={{ fontWeight: '600', color: '#fff', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                  <div style={{ fontWeight: '600', color: 'var(--text-strong)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                                     <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{entry.name}</span>
-                                    <span style={{ fontSize: '9px', fontWeight: '700', color: 'var(--accent-color)', background: 'rgba(99, 102, 241, 0.12)', padding: '2px 6px', borderRadius: '4px' }}>UZAK</span>
+                                    <span style={{ fontSize: '9px', fontWeight: '700', color: 'var(--accent-color)', background: 'rgba(var(--accent-rgb), 0.12)', padding: '2px 6px', borderRadius: '4px' }}>UZAK</span>
                                   </div>
                                   <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                                     {entry.path} · {new Date(entry.updated_at).toLocaleString('tr-TR')}
@@ -10386,7 +10389,7 @@ grant execute on function get_db_size() to anon;`}
                                 <button
                                   type="button"
                                   onClick={() => handleRestoreRemoteTrash(entry)}
-                                  style={{ background: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.3)', borderRadius: '6px', padding: '6px 12px', color: '#10b981', cursor: 'pointer', fontSize: '12px', fontWeight: '600' }}
+                                  style={{ background: 'rgba(var(--success-rgb), 0.1)', border: '1px solid rgba(var(--success-rgb), 0.3)', borderRadius: '6px', padding: '6px 12px', color: 'var(--success-color)', cursor: 'pointer', fontSize: '12px', fontWeight: '600' }}
                                 >
                                   Geri Getir
                                 </button>
@@ -10397,7 +10400,7 @@ grant execute on function get_db_size() to anon;`}
                                       handlePermanentlyDeleteRemoteTrash(entry.path);
                                     });
                                   }}
-                                  style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.2)', borderRadius: '6px', padding: '6px 12px', color: '#ef4444', cursor: 'pointer', fontSize: '12px', fontWeight: '600' }}
+                                  style={{ background: 'rgba(var(--danger-rgb), 0.1)', border: '1px solid rgba(var(--danger-rgb), 0.2)', borderRadius: '6px', padding: '6px 12px', color: 'var(--danger-color)', cursor: 'pointer', fontSize: '12px', fontWeight: '600' }}
                                 >
                                   Kalıcı Sil
                                 </button>
@@ -10414,10 +10417,10 @@ grant execute on function get_db_size() to anon;`}
 
               {settingsTab === 'about' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', height: '100%' }}>
-                  <h3 style={{ margin: '0 0 4px 0', fontSize: '16px', color: '#fff' }}>Uygulama Hakkında</h3>
+                  <h3 style={{ margin: '0 0 4px 0', fontSize: '16px', color: 'var(--text-strong)' }}>Uygulama Hakkında</h3>
 
-                  <div style={{ padding: '10px 12px', background: 'rgba(255,255,255,0.02)', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <strong style={{ fontSize: '12.5px', color: '#fff' }}>⏱ Performans kaydı</strong>
+                  <div style={{ padding: '10px 12px', background: 'rgba(var(--ov-rgb), 0.02)', borderRadius: '8px', border: '1px solid rgba(var(--ov-rgb), 0.05)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <strong style={{ fontSize: '12.5px', color: 'var(--text-strong)' }}>⏱ Performans kaydı</strong>
                     <span style={{ fontSize: '11px', color: 'var(--text-muted)', lineHeight: 1.5 }}>
                       Takılma yaşıyorsanız: Başlat'a basın, uygulamayı 1-2 dakika normal kullanın (yazın, yapıştırın, kaydırın), sonra Durdur'a basın.
                       Kayıt "Sistem/performans-kaydi.md" notuna yazılır.
@@ -10448,9 +10451,9 @@ grant execute on function get_db_size() to anon;`}
                       }}
                       style={{
                         padding: '6px 14px',
-                        background: isPerfRecording ? 'rgba(239, 68, 68, 0.2)' : 'rgba(99, 102, 241, 0.2)',
-                        border: isPerfRecording ? '1px solid rgba(239, 68, 68, 0.5)' : '1px solid rgba(99, 102, 241, 0.4)',
-                        color: isPerfRecording ? '#fca5a5' : '#a5b4fc',
+                        background: isPerfRecording ? 'rgba(var(--danger-rgb), 0.2)' : 'rgba(var(--accent-rgb), 0.2)',
+                        border: isPerfRecording ? '1px solid rgba(var(--danger-rgb), 0.5)' : '1px solid rgba(var(--accent-rgb), 0.4)',
+                        color: isPerfRecording ? 'var(--danger-softer)' : 'var(--accent-softer)',
                         borderRadius: '6px',
                         fontSize: '11.5px',
                         fontWeight: 600,
@@ -10460,7 +10463,7 @@ grant execute on function get_db_size() to anon;`}
                     >
                       {isPerfRecording ? '⏹ Durdur ve kaydet' : '▶ Kaydı başlat'}
                     </button>
-                    {perfRecordNote && <span style={{ fontSize: '11px', color: isPerfRecording ? '#fca5a5' : '#86efac' }}>{perfRecordNote}</span>}
+                    {perfRecordNote && <span style={{ fontSize: '11px', color: isPerfRecording ? 'var(--danger-softer)' : 'var(--green-softer)' }}>{perfRecordNote}</span>}
                   </div>
                   
                   <div style={{ 
@@ -10469,14 +10472,14 @@ grant execute on function get_db_size() to anon;`}
                     alignItems: 'center', 
                     justifyContent: 'center', 
                     padding: '20px 10px', 
-                    background: 'rgba(255,255,255,0.01)', 
+                    background: 'rgba(var(--ov-rgb), 0.01)', 
                     borderRadius: '8px', 
-                    border: '1px solid rgba(255,255,255,0.04)',
+                    border: '1px solid rgba(var(--ov-rgb), 0.04)',
                     textAlign: 'center',
                     gap: '8px'
                   }}>
                     <div style={{ fontSize: '32px', filter: 'drop-shadow(0 0 10px var(--accent-color))' }}>▲</div>
-                    <strong style={{ fontSize: '16px', color: '#fff' }}>Ultimate NoteFactory</strong>
+                    <strong style={{ fontSize: '16px', color: 'var(--text-strong)' }}>Ultimate NoteFactory</strong>
                     <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                       Version {appVersion ? `v${appVersion}` : '1.4.0-Premium (Desktop & Mobile)'}
                     </span>
@@ -10496,9 +10499,9 @@ grant execute on function get_db_size() to anon;`}
                       style={{
                         marginTop: '6px',
                         padding: '6px 14px',
-                        background: 'rgba(99, 102, 241, 0.2)',
-                        border: '1px solid rgba(99, 102, 241, 0.4)',
-                        color: '#a5b4fc',
+                        background: 'rgba(var(--accent-rgb), 0.2)',
+                        border: '1px solid rgba(var(--accent-rgb), 0.4)',
+                        color: 'var(--accent-softer)',
                         borderRadius: '6px',
                         fontSize: '11.5px',
                         fontWeight: 'bold',
@@ -10522,15 +10525,15 @@ grant execute on function get_db_size() to anon;`}
                     <span>Notlarınıza, görevlerinize ve fikirlerinize anında ulaşmanız için tasarlanan bu dijital çalışma alanında tüm verileriniz doğrudan kendi cihazınızda saklanır; ihtiyaç duyduğunuzda Supabase entegrasyonu sayesinde cihazlarınız arasında güvenli (SSL/TLS) WebSocket hatlarıyla senkronize edilir.</span>
                   </div>
 
-                  <div style={{ display: 'flex', gap: '10px', marginTop: 'auto', paddingTop: '10px', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+                  <div style={{ display: 'flex', gap: '10px', marginTop: 'auto', paddingTop: '10px', borderTop: '1px solid rgba(var(--ov-rgb), 0.05)' }}>
                     <button 
                       type="button" 
                       onClick={() => { setIsSettingsModalOpen(false); setIsHelpModalOpen(true); }}
-                      style={{ padding: '8px 16px', background: 'rgba(99,102,241,0.15)', border: '1px solid var(--accent-color)', color: '#fff', borderRadius: '6px', cursor: 'pointer', fontSize: '12px', fontWeight: '600' }}
+                      style={{ padding: '8px 16px', background: 'rgba(var(--accent-rgb), 0.15)', border: '1px solid var(--accent-color)', color: 'var(--on-accent)', borderRadius: '6px', cursor: 'pointer', fontSize: '12px', fontWeight: '600' }}
                     >
                       📖 Yardım Rehberini Aç
                     </button>
-                    <button type="button" style={{ flex: 1, padding: '8px 16px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)', color: '#fff', borderRadius: '6px', cursor: 'pointer', fontSize: '12px', fontWeight: '600' }} onClick={() => setIsSettingsModalOpen(false)}>Kapat</button>
+                    <button type="button" style={{ flex: 1, padding: '8px 16px', background: 'rgba(var(--ov-rgb), 0.05)', border: '1px solid rgba(var(--ov-rgb), 0.08)', color: 'var(--text-strong)', borderRadius: '6px', cursor: 'pointer', fontSize: '12px', fontWeight: '600' }} onClick={() => setIsSettingsModalOpen(false)}>Kapat</button>
                   </div>
                 </div>
               )}
@@ -10559,7 +10562,7 @@ grant execute on function get_db_size() to anon;`}
               <button
                 type="button"
                 className="btn-modal-confirm"
-                style={{ background: '#ef4444', borderColor: '#ef4444' }}
+                style={{ background: 'var(--danger-color)', borderColor: 'var(--danger-color)' }}
                 onClick={() => {
                   const cb = confirmDialogState.onConfirm;
                   setConfirmDialogState(null);
@@ -10583,11 +10586,11 @@ grant execute on function get_db_size() to anon;`}
             zIndex: 9999,
             background: 'rgba(20, 20, 24, 0.95)',
             backdropFilter: 'blur(16px) saturate(140%)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            border: '1px solid rgba(var(--ov-rgb), 0.08)',
             borderRadius: '12px',
             padding: '6px',
             minWidth: '170px',
-            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05)',
+            boxShadow: '0 10px 30px rgba(var(--sh-rgb), 0.5), inset 0 1px 0 rgba(var(--ov-rgb), 0.05)',
             display: 'flex',
             flexDirection: 'column',
             gap: '2px',
@@ -10616,7 +10619,7 @@ grant execute on function get_db_size() to anon;`}
                 <Folder size={14} />
                 <span>Yeni Alt Klasör</span>
               </ContextMenuItem>
-              <div style={{ height: '1px', background: 'rgba(255, 255, 255, 0.06)', margin: '4px 0' }} />
+              <div style={{ height: '1px', background: 'rgba(var(--ov-rgb), 0.06)', margin: '4px 0' }} />
               <ContextMenuItem
                 onClick={() => {
                   setRenameOldPath(contextMenu.target);
@@ -10663,7 +10666,7 @@ grant execute on function get_db_size() to anon;`}
                 <Award size={14} />
                 <span>{developmentPaths[contextMenu.target] ? 'Gelişim Yolunu Kaldır' : 'Gelişim Yolu Olarak İşaretle'}</span>
               </ContextMenuItem>
-              <div style={{ height: '1px', background: 'rgba(255, 255, 255, 0.06)', margin: '4px 0' }} />
+              <div style={{ height: '1px', background: 'rgba(var(--ov-rgb), 0.06)', margin: '4px 0' }} />
               <ContextMenuItem
                 danger
                 onClick={() => {
@@ -10718,7 +10721,7 @@ grant execute on function get_db_size() to anon;`}
                 <Info size={14} />
                 <span>Özellikleri Göster</span>
               </ContextMenuItem>
-              <div style={{ height: '1px', background: 'rgba(255, 255, 255, 0.06)', margin: '4px 0' }} />
+              <div style={{ height: '1px', background: 'rgba(var(--ov-rgb), 0.06)', margin: '4px 0' }} />
               <ContextMenuItem
                 onClick={() => {
                   setRenameOldPath(contextMenu.target);
@@ -10743,7 +10746,7 @@ grant execute on function get_db_size() to anon;`}
                 <Folder size={14} />
                 <span>Klasöre Taşı</span>
               </ContextMenuItem>
-              <div style={{ height: '1px', background: 'rgba(255, 255, 255, 0.06)', margin: '4px 0' }} />
+              <div style={{ height: '1px', background: 'rgba(var(--ov-rgb), 0.06)', margin: '4px 0' }} />
               <ContextMenuItem
                 danger
                 onClick={() => {
@@ -10846,19 +10849,19 @@ grant execute on function get_db_size() to anon;`}
                 <div style={{ height: '1px', background: 'var(--border-color)', margin: '8px 0' }} />
                 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-                  <div style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '8px', borderRadius: '6px', textAlign: 'center', border: '1px solid rgba(255, 255, 255, 0.04)' }}>
+                  <div style={{ background: 'rgba(var(--ov-rgb), 0.02)', padding: '8px', borderRadius: '6px', textAlign: 'center', border: '1px solid rgba(var(--ov-rgb), 0.04)' }}>
                     <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Satır</div>
                     <div style={{ fontSize: '16px', fontWeight: 'bold', marginTop: '4px' }}>{stats.lineCount}</div>
                   </div>
-                  <div style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '8px', borderRadius: '6px', textAlign: 'center', border: '1px solid rgba(255, 255, 255, 0.04)' }}>
+                  <div style={{ background: 'rgba(var(--ov-rgb), 0.02)', padding: '8px', borderRadius: '6px', textAlign: 'center', border: '1px solid rgba(var(--ov-rgb), 0.04)' }}>
                     <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Kelime</div>
                     <div style={{ fontSize: '16px', fontWeight: 'bold', marginTop: '4px' }}>{stats.wordCount}</div>
                   </div>
-                  <div style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '8px', borderRadius: '6px', textAlign: 'center', border: '1px solid rgba(255, 255, 255, 0.04)' }}>
+                  <div style={{ background: 'rgba(var(--ov-rgb), 0.02)', padding: '8px', borderRadius: '6px', textAlign: 'center', border: '1px solid rgba(var(--ov-rgb), 0.04)' }}>
                     <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Karakter</div>
                     <div style={{ fontSize: '16px', fontWeight: 'bold', marginTop: '4px' }}>{stats.charCount}</div>
                   </div>
-                  <div style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '8px', borderRadius: '6px', textAlign: 'center', border: '1px solid rgba(255, 255, 255, 0.04)' }}>
+                  <div style={{ background: 'rgba(var(--ov-rgb), 0.02)', padding: '8px', borderRadius: '6px', textAlign: 'center', border: '1px solid rgba(var(--ov-rgb), 0.04)' }}>
                     <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Okuma Süresi</div>
                     <div style={{ fontSize: '16px', fontWeight: 'bold', marginTop: '4px' }}>{stats.readTime} dk</div>
                   </div>
@@ -10868,7 +10871,7 @@ grant execute on function get_db_size() to anon;`}
                   <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>🏷️ Etiketler:</span>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
                     {stats.tags.map(tag => (
-                      <span key={tag} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11px', padding: '2px 8px', borderRadius: '4px', background: 'rgba(99, 102, 241, 0.12)', border: '1px solid rgba(99, 102, 241, 0.2)', color: 'var(--accent-color)' }}>
+                      <span key={tag} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11px', padding: '2px 8px', borderRadius: '4px', background: 'rgba(var(--accent-rgb), 0.12)', border: '1px solid rgba(var(--accent-rgb), 0.2)', color: 'var(--accent-color)' }}>
                         #{tag}
                         <button
                           onClick={() => handleDeleteTagInProperties(showPropertiesPath, tag)}
@@ -10902,10 +10905,10 @@ grant execute on function get_db_size() to anon;`}
                             setTimeout(() => setIsPropertiesAddingTag(false), 200);
                           }}
                           style={{
-                            background: 'rgba(0,0,0,0.3)',
+                            background: 'rgba(var(--sh-rgb), 0.3)',
                             border: '1px solid var(--accent-color)',
                             borderRadius: '4px',
-                            color: '#fff',
+                            color: 'var(--text-strong)',
                             fontSize: '11px',
                             padding: '2px 6px',
                             width: '80px',
@@ -10921,8 +10924,8 @@ grant execute on function get_db_size() to anon;`}
                           alignItems: 'center',
                           padding: '2px 8px',
                           borderRadius: '4px',
-                          background: 'rgba(255,255,255,0.03)',
-                          border: '1px dashed rgba(255,255,255,0.2)',
+                          background: 'rgba(var(--ov-rgb), 0.03)',
+                          border: '1px dashed rgba(var(--ov-rgb), 0.2)',
                           color: 'var(--text-muted)',
                           fontSize: '11px',
                           cursor: 'pointer'
@@ -11014,15 +11017,15 @@ grant execute on function get_db_size() to anon;`}
               maxHeight: '75vh', 
               display: 'flex', 
               flexDirection: 'column', 
-              background: 'rgba(15, 23, 42, 0.95)', 
+              background: 'rgba(var(--ink-rgb), 0.95)', 
               backdropFilter: 'blur(16px)', 
-              border: '1px solid rgba(255, 255, 255, 0.1)', 
+              border: '1px solid rgba(var(--ov-rgb), 0.1)', 
               borderRadius: '12px', 
               overflow: 'hidden' 
             }}
           >
             {/* Search Input Bar */}
-            <div style={{ padding: '16px 20px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', gap: '12px', alignItems: 'center' }}>
+            <div style={{ padding: '16px 20px', borderBottom: '1px solid rgba(var(--ov-rgb), 0.08)', display: 'flex', gap: '12px', alignItems: 'center' }}>
               <span style={{ fontSize: '18px', color: 'var(--accent-color)' }}>🔍</span>
               <input
                 type="text"
@@ -11037,7 +11040,7 @@ grant execute on function get_db_size() to anon;`}
                   flex: 1,
                   background: 'transparent',
                   border: 'none',
-                  color: '#fff',
+                  color: 'var(--text-strong)',
                   fontSize: '15px',
                   outline: 'none',
                   width: '100%'
@@ -11099,7 +11102,7 @@ grant execute on function get_db_size() to anon;`}
                       onMouseEnter={() => setSearchSelectedIndex(idx)}
                       style={{
                         padding: '10px 20px',
-                        background: isSelected ? 'rgba(99, 102, 241, 0.08)' : 'transparent',
+                        background: isSelected ? 'rgba(var(--accent-rgb), 0.08)' : 'transparent',
                         borderLeft: isSelected ? '3px solid var(--accent-color)' : '3px solid transparent',
                         cursor: 'pointer',
                         display: 'flex',
@@ -11109,7 +11112,7 @@ grant execute on function get_db_size() to anon;`}
                       }}
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <span style={{ fontSize: '13.5px', fontWeight: 'bold', color: isSelected ? '#fff' : 'var(--text-primary)' }}>
+                        <span style={{ fontSize: '13.5px', fontWeight: 'bold', color: isSelected ? 'var(--text-strong)' : 'var(--text-primary)' }}>
                           📄 {note.name}
                         </span>
                         <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
@@ -11143,16 +11146,16 @@ grant execute on function get_db_size() to anon;`}
               maxHeight: '82vh',
               display: 'flex',
               flexDirection: 'column',
-              background: 'rgba(15, 23, 42, 0.97)',
+              background: 'rgba(var(--ink-rgb), 0.97)',
               backdropFilter: 'blur(16px)',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
+              border: '1px solid rgba(var(--ov-rgb), 0.08)',
               borderRadius: '12px',
               overflow: 'hidden'
             }}
           >
-            <div style={{ padding: '16px 20px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ padding: '16px 20px', borderBottom: '1px solid rgba(var(--ov-rgb), 0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
-                <h2 style={{ margin: 0, fontSize: '16px', fontWeight: 'bold', color: '#fff' }}>Değişiklik Geçmişi</h2>
+                <h2 style={{ margin: 0, fontSize: '16px', fontWeight: 'bold', color: 'var(--text-strong)' }}>Değişiklik Geçmişi</h2>
                 <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{getTimelineItemPath(historyModalItem)}</span>
               </div>
               <button
@@ -11175,8 +11178,8 @@ grant execute on function get_db_size() to anon;`}
                 historyEntries.map((entry, idx) => {
                   const diff = diffLines(entry.before, entry.after);
                   return (
-                    <div key={idx} style={{ border: '1px solid rgba(255,255,255,0.06)', borderRadius: '8px', overflow: 'hidden' }}>
-                      <div style={{ padding: '8px 12px', background: 'rgba(255,255,255,0.03)', fontSize: '11px', color: 'var(--text-muted)', fontWeight: 600 }}>
+                    <div key={idx} style={{ border: '1px solid rgba(var(--ov-rgb), 0.06)', borderRadius: '8px', overflow: 'hidden' }}>
+                      <div style={{ padding: '8px 12px', background: 'rgba(var(--ov-rgb), 0.03)', fontSize: '11px', color: 'var(--text-muted)', fontWeight: 600 }}>
                         {new Date(entry.timestamp).toLocaleString('tr-TR')}
                       </div>
                       <div style={{ fontFamily: 'monospace', fontSize: '12px', lineHeight: 1.6 }}>
@@ -11194,8 +11197,8 @@ grant execute on function get_db_size() to anon;`}
                                 wordBreak: 'break-word',
                                 fontStyle: isBlank ? 'italic' : 'normal',
                                 opacity: isBlank ? 0.7 : 1,
-                                background: d.type === 'add' ? 'rgba(16, 185, 129, 0.12)' : d.type === 'remove' ? 'rgba(239, 68, 68, 0.12)' : 'transparent',
-                                color: d.type === 'add' ? '#34d399' : d.type === 'remove' ? '#f87171' : 'var(--text-muted)',
+                                background: d.type === 'add' ? 'rgba(var(--success-rgb), 0.12)' : d.type === 'remove' ? 'rgba(var(--danger-rgb), 0.12)' : 'transparent',
+                                color: d.type === 'add' ? 'var(--success-soft)' : d.type === 'remove' ? 'var(--danger-soft)' : 'var(--text-muted)',
                                 textDecoration: d.type === 'remove' && !isBlank ? 'line-through' : 'none'
                               }}
                             >
@@ -11216,13 +11219,13 @@ grant execute on function get_db_size() to anon;`}
       {/* Premium Glassmorphic Help and Guide Modal */}
       {isHelpModalOpen && (
         <div className="modal-overlay active" onClick={() => setIsHelpModalOpen(false)}>
-          <div className="modal-container" onClick={(e) => e.stopPropagation()} style={{ width: '800px', maxWidth: '95%', maxHeight: '85vh', display: 'flex', flexDirection: 'column', background: 'rgba(15, 23, 42, 0.95)', backdropFilter: 'blur(16px)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '12px', overflow: 'hidden' }}>
+          <div className="modal-container" onClick={(e) => e.stopPropagation()} style={{ width: '800px', maxWidth: '95%', maxHeight: '85vh', display: 'flex', flexDirection: 'column', background: 'rgba(var(--ink-rgb), 0.95)', backdropFilter: 'blur(16px)', border: '1px solid rgba(var(--ov-rgb), 0.08)', borderRadius: '12px', overflow: 'hidden' }}>
             
             {/* Header */}
-            <div className="modal-header" style={{ padding: '16px 20px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div className="modal-header" style={{ padding: '16px 20px', borderBottom: '1px solid rgba(var(--ov-rgb), 0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <HelpCircle className="text-accent" size={20} />
-                <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 'bold', color: '#fff' }}>Yardım Rehberi & Kılavuz</h2>
+                <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 'bold', color: 'var(--text-strong)' }}>Yardım Rehberi & Kılavuz</h2>
               </div>
               <button 
                 type="button" 
@@ -11238,150 +11241,150 @@ grant execute on function get_db_size() to anon;`}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
                   
                   {/* Card 1: NoteFactory / Hızlı Giriş Gücü */}
-                  <div style={{ background: 'rgba(255, 255, 255, 0.03)', borderRadius: '8px', padding: '20px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
-                    <h3 style={{ color: '#fff', fontSize: '15px', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '8px' }}>
-                      <span style={{ color: '#f59e0b' }}>⚡</span> Hızlı Giriş (NoteFactory) & Akıllı Kısayollar
+                  <div style={{ background: 'rgba(var(--ov-rgb), 0.03)', borderRadius: '8px', padding: '20px', border: '1px solid rgba(var(--ov-rgb), 0.05)' }}>
+                    <h3 style={{ color: 'var(--text-strong)', fontSize: '15px', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(var(--ov-rgb), 0.08)', paddingBottom: '8px' }}>
+                      <span style={{ color: 'var(--warning-color)' }}>⚡</span> Hızlı Giriş (NoteFactory) & Akıllı Kısayollar
                     </h3>
                     <p style={{ margin: '0 0 12px 0' }}>Ana ekrandaki giriş satırına yazacağınız akıllı tetikleyicilerle saniyeler içinde notları ve görevleri yönetebilirsiniz:</p>
                     
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', background: 'rgba(0,0,0,0.2)', padding: '12px', borderRadius: '8px', fontFamily: 'monospace', fontSize: '12px' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', background: 'rgba(var(--sh-rgb), 0.2)', padding: '12px', borderRadius: '8px', fontFamily: 'monospace', fontSize: '12px' }}>
                       <div>
                         <strong style={{ color: 'var(--accent-color)', display: 'inline-block', width: '120px' }}>💵 Döviz Çevirici:</strong> 
-                        Giriş satırına <code style={{color:'#10b981'}}>500 dolar</code>, <code style={{color:'#10b981'}}>120 euro</code> veya <code style={{color:'#10b981'}}>80 sterlin</code> yazıp Enter'a bastığınızda, anlık merkez bankası kurları çekilerek TL karşılığı ekranda gösterilir.
+                        Giriş satırına <code style={{color:'var(--success-color)'}}>500 dolar</code>, <code style={{color:'var(--success-color)'}}>120 euro</code> veya <code style={{color:'var(--success-color)'}}>80 sterlin</code> yazıp Enter'a bastığınızda, anlık merkez bankası kurları çekilerek TL karşılığı ekranda gösterilir.
                       </div>
-                      <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
+                      <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.04)', paddingTop: '6px' }}>
                         <strong style={{ color: 'var(--accent-color)', display: 'inline-block', width: '120px' }}>🎙️ Ses Kaydı Başlat:</strong> 
-                        Giriş satırına sadece <code style={{color:'#3b82f6'}}>record</code>, <code style={{color:'#3b82f6'}}>ses kaydı</code> veya <code style={{color:'#3b82f6'}}>kayıt</code> yazıp Enter'a basınca mikrofon arayüzü doğrudan tetiklenerek ses kaydını başlatır.
+                        Giriş satırına sadece <code style={{color:'var(--blue)'}}>record</code>, <code style={{color:'var(--blue)'}}>ses kaydı</code> veya <code style={{color:'var(--blue)'}}>kayıt</code> yazıp Enter'a basınca mikrofon arayüzü doğrudan tetiklenerek ses kaydını başlatır.
                       </div>
-                      <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
+                      <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.04)', paddingTop: '6px' }}>
                         <strong style={{ color: 'var(--accent-color)', display: 'inline-block', width: '120px' }}>📁 Not/Klasör Seçimi:</strong> 
-                        Metnin sonuna <code style={{color:'#f43f5e'}}>@notadi</code> veya <code style={{color:'#f43f5e'}}>@Klasör/Notadi</code> ekleyerek girdinizi doğrudan o notun en sonuna satır olarak ekleyebilirsiniz.
+                        Metnin sonuna <code style={{color:'var(--rose)'}}>@notadi</code> veya <code style={{color:'var(--rose)'}}>@Klasör/Notadi</code> ekleyerek girdinizi doğrudan o notun en sonuna satır olarak ekleyebilirsiniz.
                       </div>
-                      <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
+                      <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.04)', paddingTop: '6px' }}>
                         <strong style={{ color: 'var(--accent-color)', display: 'inline-block', width: '120px' }}>🏷️ Akıllı Etiketler:</strong> 
-                        Metnin içerisine <code style={{color:'#f59e0b'}}>#iş</code>, <code style={{color:'#f59e0b'}}>#kişisel</code> gibi etiketler yazarak görevlerin otomatik etiketlenmesini sağlayabilirsiniz.
+                        Metnin içerisine <code style={{color:'var(--warning-color)'}}>#iş</code>, <code style={{color:'var(--warning-color)'}}>#kişisel</code> gibi etiketler yazarak görevlerin otomatik etiketlenmesini sağlayabilirsiniz.
                       </div>
-                      <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
+                      <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.04)', paddingTop: '6px' }}>
                         <strong style={{ color: 'var(--accent-color)', display: 'inline-block', width: '120px' }}>🔔 Sistem Alarmları:</strong> 
-                        Metne <code style={{color:'#a855f7'}}>alarm 18:45</code> ekleyerek telefonunuzda ve bilgisayarınızda o saatte çalacak bir sistem alarm bildirimi programlayabilirsiniz.
+                        Metne <code style={{color:'var(--purple)'}}>alarm 18:45</code> ekleyerek telefonunuzda ve bilgisayarınızda o saatte çalacak bir sistem alarm bildirimi programlayabilirsiniz.
                       </div>
                     </div>
                   </div>
 
                   {/* Card 2: Markdown & Tasarım Özelleştirme */}
-                  <div style={{ background: 'rgba(255, 255, 255, 0.03)', borderRadius: '8px', padding: '20px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
-                    <h3 style={{ color: '#fff', fontSize: '15px', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '8px' }}>
-                      <span style={{ color: '#10b981' }}>🎨</span> Markdown Biçimlendirme & Görsel Özelleştirmeler
+                  <div style={{ background: 'rgba(var(--ov-rgb), 0.03)', borderRadius: '8px', padding: '20px', border: '1px solid rgba(var(--ov-rgb), 0.05)' }}>
+                    <h3 style={{ color: 'var(--text-strong)', fontSize: '15px', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(var(--ov-rgb), 0.08)', paddingBottom: '8px' }}>
+                      <span style={{ color: 'var(--success-color)' }}>🎨</span> Markdown Biçimlendirme & Görsel Özelleştirmeler
                     </h3>
                     <p style={{ margin: '0 0 12px 0' }}>Not dosyalarınızın başlık satırına ekleyeceğiniz özel kodlarla görünümünü tamamen değiştirebilir, multimedya öğeleri entegre edebilirsiniz:</p>
                     
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', background: 'rgba(0,0,0,0.2)', padding: '12px', borderRadius: '8px', fontFamily: 'monospace', fontSize: '12px' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', background: 'rgba(var(--sh-rgb), 0.2)', padding: '12px', borderRadius: '8px', fontFamily: 'monospace', fontSize: '12px' }}>
                       <div>
-                        <strong style={{ color: '#10b981', display: 'inline-block', width: '120px' }}>🎨 Başlık Rengi:</strong> 
-                        Notun ilk satırına veya başlığına <code style={{color:'#a855f7'}}># Not Başlığı [color:blue]</code> eklediğinizde, başlık rengi özelleşir (blue, red, green, purple, yellow, orange desteklenir).
+                        <strong style={{ color: 'var(--success-color)', display: 'inline-block', width: '120px' }}>🎨 Başlık Rengi:</strong> 
+                        Notun ilk satırına veya başlığına <code style={{color:'var(--purple)'}}># Not Başlığı [color:blue]</code> eklediğinizde, başlık rengi özelleşir (blue, red, green, purple, yellow, orange desteklenir).
                       </div>
-                      <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
-                        <strong style={{ color: '#10b981', display: 'inline-block', width: '120px' }}>🌅 Gradyan Tema:</strong> 
-                        Başlığa <code style={{color:'#a855f7'}}>[gradient:sunset]</code> ekleyerek notunuza arka planda muhteşem bir gradyan tema verebilirsiniz (sunset, ocean, forest, neon, lava temaları bulunur).
+                      <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.04)', paddingTop: '6px' }}>
+                        <strong style={{ color: 'var(--success-color)', display: 'inline-block', width: '120px' }}>🌅 Gradyan Tema:</strong> 
+                        Başlığa <code style={{color:'var(--purple)'}}>[gradient:sunset]</code> ekleyerek notunuza arka planda muhteşem bir gradyan tema verebilirsiniz (sunset, ocean, forest, neon, lava temaları bulunur).
                       </div>
-                      <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
-                        <strong style={{ color: '#10b981', display: 'inline-block', width: '120px' }}>🎬 Video Oynatıcı:</strong> 
-                        Yüklediğiniz videoları not içinde doğrudan oynatmak için <code style={{color:'#3b82f6'}}>video [video:media/video_adi.webm]</code> formatını kullanabilirsiniz.
+                      <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.04)', paddingTop: '6px' }}>
+                        <strong style={{ color: 'var(--success-color)', display: 'inline-block', width: '120px' }}>🎬 Video Oynatıcı:</strong> 
+                        Yüklediğiniz videoları not içinde doğrudan oynatmak için <code style={{color:'var(--blue)'}}>video [video:media/video_adi.webm]</code> formatını kullanabilirsiniz.
                       </div>
-                      <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
-                        <strong style={{ color: '#10b981', display: 'inline-block', width: '120px' }}>🎵 Ses Oynatıcı:</strong> 
-                        Ses kayıtlarınızı not içinden dinlemek için <code style={{color:'#3b82f6'}}>audio [audio:media/ses_adi.webm]</code> formatını kullanabilirsiniz.
+                      <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.04)', paddingTop: '6px' }}>
+                        <strong style={{ color: 'var(--success-color)', display: 'inline-block', width: '120px' }}>🎵 Ses Oynatıcı:</strong> 
+                        Ses kayıtlarınızı not içinden dinlemek için <code style={{color:'var(--blue)'}}>audio [audio:media/ses_adi.webm]</code> formatını kullanabilirsiniz.
                       </div>
-                      <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
-                        <strong style={{ color: '#10b981', display: 'inline-block', width: '120px' }}>📺 Youtube Gömme:</strong> 
+                      <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.04)', paddingTop: '6px' }}>
+                        <strong style={{ color: 'var(--success-color)', display: 'inline-block', width: '120px' }}>📺 Youtube Gömme:</strong> 
                         Notunuza doğrudan Youtube video linki veya iframe kodu yapıştırarak not içinden doğrudan video izleyebilirsiniz.
                       </div>
                     </div>
                   </div>
 
                   {/* Card 3: Takvim Planlayıcı */}
-                  <div style={{ background: 'rgba(255, 255, 255, 0.03)', borderRadius: '8px', padding: '20px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
-                    <h3 style={{ color: '#fff', fontSize: '15px', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '8px' }}>
+                  <div style={{ background: 'rgba(var(--ov-rgb), 0.03)', borderRadius: '8px', padding: '20px', border: '1px solid rgba(var(--ov-rgb), 0.05)' }}>
+                    <h3 style={{ color: 'var(--text-strong)', fontSize: '15px', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(var(--ov-rgb), 0.08)', paddingBottom: '8px' }}>
                       <span>📅</span> Takvim Planlayıcı & Akıllı Filtreleme
                     </h3>
                     <p style={{ margin: '0 0 12px 0' }}>Görevlerinize tarih/saat atayarak onları takvime koyabilirsiniz. Bazı özel notların takvimde kirlilik yaratmasını önleyebilirsiniz:</p>
                     
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', background: 'rgba(0,0,0,0.2)', padding: '12px', borderRadius: '8px', fontFamily: 'monospace', fontSize: '12px' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', background: 'rgba(var(--sh-rgb), 0.2)', padding: '12px', borderRadius: '8px', fontFamily: 'monospace', fontSize: '12px' }}>
                       <div>
-                        <strong style={{ color: '#3b82f6', display: 'inline-block', width: '140px' }}>🗓️ Görev Planlama:</strong> 
-                        Metne <code style={{color:'#10b981'}}>[due:2026-06-30] [time:09:00-10:00] [repeat:daily]</code> ekleyerek takvimde yerini almasını sağlayabilirsiniz.
+                        <strong style={{ color: 'var(--blue)', display: 'inline-block', width: '140px' }}>🗓️ Görev Planlama:</strong> 
+                        Metne <code style={{color:'var(--success-color)'}}>[due:2026-06-30] [time:09:00-10:00] [repeat:daily]</code> ekleyerek takvimde yerini almasını sağlayabilirsiniz.
                       </div>
-                      <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
-                        <strong style={{ color: '#3b82f6', display: 'inline-block', width: '140px' }}>🚫 Yan Paneli Temizle:</strong> 
-                        Notun içine <code style={{color:'#f59e0b'}}>#no-unplanned</code> (veya <code style={{color:'#f59e0b'}}>#exclude-unplanned</code>) eklediğinizde, o nottaki (örn: Alışveriş.md) planlanmamış görevler takvim yan listesinde gizlenir.
+                      <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.04)', paddingTop: '6px' }}>
+                        <strong style={{ color: 'var(--blue)', display: 'inline-block', width: '140px' }}>🚫 Yan Paneli Temizle:</strong> 
+                        Notun içine <code style={{color:'var(--warning-color)'}}>#no-unplanned</code> (veya <code style={{color:'var(--warning-color)'}}>#exclude-unplanned</code>) eklediğinizde, o nottaki (örn: Alışveriş.md) planlanmamış görevler takvim yan listesinde gizlenir.
                       </div>
-                      <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
-                        <strong style={{ color: '#3b82f6', display: 'inline-block', width: '140px' }}>❌ Takvimden Çıkar:</strong> 
-                        Notun içine <code style={{color:'#ef4444'}}>#no-calendar</code> (veya <code style={{color:'#ef4444'}}>#exclude-calendar</code>) ekleyerek o nottaki tüm görevleri takvimden tamamen gizleyebilirsiniz.
+                      <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.04)', paddingTop: '6px' }}>
+                        <strong style={{ color: 'var(--blue)', display: 'inline-block', width: '140px' }}>❌ Takvimden Çıkar:</strong> 
+                        Notun içine <code style={{color:'var(--danger-color)'}}>#no-calendar</code> (veya <code style={{color:'var(--danger-color)'}}>#exclude-calendar</code>) ekleyerek o nottaki tüm görevleri takvimden tamamen gizleyebilirsiniz.
                       </div>
                     </div>
                   </div>
 
                   {/* Card 4: Web clipping */}
-                  <div style={{ background: 'rgba(255, 255, 255, 0.03)', borderRadius: '8px', padding: '20px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
-                    <h3 style={{ color: '#fff', fontSize: '15px', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '8px' }}>
+                  <div style={{ background: 'rgba(var(--ov-rgb), 0.03)', borderRadius: '8px', padding: '20px', border: '1px solid rgba(var(--ov-rgb), 0.05)' }}>
+                    <h3 style={{ color: 'var(--text-strong)', fontSize: '15px', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(var(--ov-rgb), 0.08)', paddingBottom: '8px' }}>
                       <span>🌐</span> Web Kırpıcı (Web Clipper) & Eşitleme
                     </h3>
-                    <p style={{ margin: '0 0 8px 0' }}><strong style={{color:'#fff'}}>Web Araştırma (Browser) Kırpma:</strong> Masaüstünde <kbd style={{background:'rgba(255,255,255,0.1)', padding:'2px 6px', borderRadius:'4px', fontFamily:'monospace'}}>Alt + W</kbd> kısayolu ile tarayıcıyı açabilir, gezindiğiniz herhangi bir sayfada seçtiğiniz metne sağ tıklayarak **"Nota Kırp (Clip to Note)"** eylemiyle aktif notunuza veya Inbox'a kopyalayabilirsiniz.</p>
-                    <p style={{ margin: '0' }}><strong style={{color:'#fff'}}>3 Yollu Güvenli Bulut Eşitleme:</strong> Supabase ayarlarınız yapıldığında, yerel ve bulut veritabanınız otomatik olarak senkronize olur. Çakışma (conflict) durumunda yerel dosyanızın üzerine yazılmaması için otomatik olarak `.backup` uzantılı bir yedeği alınır.</p>
+                    <p style={{ margin: '0 0 8px 0' }}><strong style={{color:'var(--text-strong)'}}>Web Araştırma (Browser) Kırpma:</strong> Masaüstünde <kbd style={{background:'rgba(var(--ov-rgb), 0.1)', padding:'2px 6px', borderRadius:'4px', fontFamily:'monospace'}}>Alt + W</kbd> kısayolu ile tarayıcıyı açabilir, gezindiğiniz herhangi bir sayfada seçtiğiniz metne sağ tıklayarak **"Nota Kırp (Clip to Note)"** eylemiyle aktif notunuza veya Inbox'a kopyalayabilirsiniz.</p>
+                    <p style={{ margin: '0' }}><strong style={{color:'var(--text-strong)'}}>3 Yollu Güvenli Bulut Eşitleme:</strong> Supabase ayarlarınız yapıldığında, yerel ve bulut veritabanınız otomatik olarak senkronize olur. Çakışma (conflict) durumunda yerel dosyanızın üzerine yazılmaması için otomatik olarak `.backup` uzantılı bir yedeği alınır.</p>
                   </div>
 
                   {/* Card 5: Slash Commands & Gömülü Notlar */}
-                  <div style={{ background: 'rgba(255, 255, 255, 0.03)', borderRadius: '8px', padding: '20px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
-                    <h3 style={{ color: '#fff', fontSize: '15px', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '8px' }}>
-                      <span style={{ color: '#818cf8' }}>⚡</span> Eğik Çizgi Menüsü (/) & Canlı Akış (Flow) & Tablolar
+                  <div style={{ background: 'rgba(var(--ov-rgb), 0.03)', borderRadius: '8px', padding: '20px', border: '1px solid rgba(var(--ov-rgb), 0.05)' }}>
+                    <h3 style={{ color: 'var(--text-strong)', fontSize: '15px', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(var(--ov-rgb), 0.08)', paddingBottom: '8px' }}>
+                      <span style={{ color: 'var(--accent-soft)' }}>⚡</span> Eğik Çizgi Menüsü (/) & Canlı Akış (Flow) & Tablolar
                     </h3>
-                    <p style={{ margin: '0 0 12px 0' }}>Not yazarken satır başında veya boşluktan sonra <code style={{color:'#818cf8'}}>/</code> yazarak açılan menüden gelişmiş Notion/Obsidian bileşenlerini ekleyebilirsiniz:</p>
+                    <p style={{ margin: '0 0 12px 0' }}>Not yazarken satır başında veya boşluktan sonra <code style={{color:'var(--accent-soft)'}}>/</code> yazarak açılan menüden gelişmiş Notion/Obsidian bileşenlerini ekleyebilirsiniz:</p>
                     
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', background: 'rgba(0,0,0,0.2)', padding: '12px', borderRadius: '8px', fontFamily: 'monospace', fontSize: '12px' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', background: 'rgba(var(--sh-rgb), 0.2)', padding: '12px', borderRadius: '8px', fontFamily: 'monospace', fontSize: '12px' }}>
                       <div>
-                        <strong style={{ color: '#818cf8', display: 'inline-block', width: '150px' }}>🌊 Canlı Not Akışı:</strong> 
-                        Satıra <code style={{color:'#10b981'}}>flow: NotAdi.md</code> ekleyerek veya `/Flow` seçerek başka bir notu bu notun içine gömebilirsiniz. Sağ üstteki **"Düzenle"** butonuyla içindeki metni doğrudan düzenleyebilirsiniz.
+                        <strong style={{ color: 'var(--accent-soft)', display: 'inline-block', width: '150px' }}>🌊 Canlı Not Akışı:</strong> 
+                        Satıra <code style={{color:'var(--success-color)'}}>flow: NotAdi.md</code> ekleyerek veya `/Flow` seçerek başka bir notu bu notun içine gömebilirsiniz. Sağ üstteki **"Düzenle"** butonuyla içindeki metni doğrudan düzenleyebilirsiniz.
                       </div>
-                      <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
-                        <strong style={{ color: '#818cf8', display: 'inline-block', width: '150px' }}>📊 İnteraktif Tablo:</strong> 
-                        `/New Table` seçerek satıra dinamik, hücreleri tıklanıp düzenlenebilen Excel grid tabloları (<code style={{color:'#10b981'}}>tablo: Kolon1, Kolon2</code>) ekleyebilirsiniz.
+                      <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.04)', paddingTop: '6px' }}>
+                        <strong style={{ color: 'var(--accent-soft)', display: 'inline-block', width: '150px' }}>📊 İnteraktif Tablo:</strong> 
+                        `/New Table` seçerek satıra dinamik, hücreleri tıklanıp düzenlenebilen Excel grid tabloları (<code style={{color:'var(--success-color)'}}>tablo: Kolon1, Kolon2</code>) ekleyebilirsiniz.
                       </div>
-                      <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
-                        <strong style={{ color: '#818cf8', display: 'inline-block', width: '150px' }}>📋 Kanban Pano:</strong> 
-                        `/New Board` seçerek not içinde kolonlar ve kartlar barındıran tam etkileşimli bir pano (<code style={{color:'#10b981'}}>pano: Yapılacak, Tamamlandı</code>) çizebilirsiniz.
+                      <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.04)', paddingTop: '6px' }}>
+                        <strong style={{ color: 'var(--accent-soft)', display: 'inline-block', width: '150px' }}>📋 Kanban Pano:</strong> 
+                        `/New Board` seçerek not içinde kolonlar ve kartlar barındıran tam etkileşimli bir pano (<code style={{color:'var(--success-color)'}}>pano: Yapılacak, Tamamlandı</code>) çizebilirsiniz.
                       </div>
-                      <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
-                        <strong style={{ color: '#818cf8', display: 'inline-block', width: '150px' }}>⚠️ Açıklama Kutusu:</strong> 
-                        `/Callout` seçerek satıra <code style={{color:'#10b981'}}>&gt; [!NOTE] Başlık</code> yazıp odak dışına çıktığınızda renkli, ikonlu bilgi kutuları oluşturabilirsiniz (NOTE, TIP, WARNING, CAUTION, IMPORTANT desteklenir).
+                      <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.04)', paddingTop: '6px' }}>
+                        <strong style={{ color: 'var(--accent-soft)', display: 'inline-block', width: '150px' }}>⚠️ Açıklama Kutusu:</strong> 
+                        `/Callout` seçerek satıra <code style={{color:'var(--success-color)'}}>&gt; [!NOTE] Başlık</code> yazıp odak dışına çıktığınızda renkli, ikonlu bilgi kutuları oluşturabilirsiniz (NOTE, TIP, WARNING, CAUTION, IMPORTANT desteklenir).
                       </div>
-                      <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
-                        <strong style={{ color: '#818cf8', display: 'inline-block', width: '150px' }}>🔗 Bağlantı ve Görsel:</strong> 
-                        Standart Markdown formatlarıyla (<code style={{color:'#10b981'}}>[Link Metni](url)</code> ve <code style={{color:'#10b981'}}>![Görsel](url)</code>) harici bağlantılar ve resimler ekleyebilirsiniz.
+                      <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.04)', paddingTop: '6px' }}>
+                        <strong style={{ color: 'var(--accent-soft)', display: 'inline-block', width: '150px' }}>🔗 Bağlantı ve Görsel:</strong> 
+                        Standart Markdown formatlarıyla (<code style={{color:'var(--success-color)'}}>[Link Metni](url)</code> ve <code style={{color:'var(--success-color)'}}>![Görsel](url)</code>) harici bağlantılar ve resimler ekleyebilirsiniz.
                       </div>
                     </div>
                   </div>
 
                   {/* Card 6: Yeni Nesil İnteraktif Bileşenler & Grafikler */}
                   {/* Bu kart, kullanıcının yeni eklenen alışkanlık zinciri, grafik çizici ve sayaç günlükleyici özelliklerini nasıl kullanacağını açıklar. */}
-                  <div style={{ background: 'rgba(255, 255, 255, 0.03)', borderRadius: '8px', padding: '20px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
-                    <h3 style={{ color: '#fff', fontSize: '15px', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '8px' }}>
-                      <span style={{ color: '#10b981' }}>📊</span> Yeni Nesil İnteraktif Bileşenler & Grafikler
+                  <div style={{ background: 'rgba(var(--ov-rgb), 0.03)', borderRadius: '8px', padding: '20px', border: '1px solid rgba(var(--ov-rgb), 0.05)' }}>
+                    <h3 style={{ color: 'var(--text-strong)', fontSize: '15px', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(var(--ov-rgb), 0.08)', paddingBottom: '8px' }}>
+                      <span style={{ color: 'var(--success-color)' }}>📊</span> Yeni Nesil İnteraktif Bileşenler & Grafikler
                     </h3>
                     <p style={{ margin: '0 0 12px 0' }}>Not dosyanızın herhangi bir satırına yazacağınız özel kodlar veya tablolarla canlı etkileşimli grafikler ve takip panoları oluşturabilirsiniz:</p>
                     
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', background: 'rgba(0,0,0,0.2)', padding: '12px', borderRadius: '8px', fontFamily: 'monospace', fontSize: '12px' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', background: 'rgba(var(--sh-rgb), 0.2)', padding: '12px', borderRadius: '8px', fontFamily: 'monospace', fontSize: '12px' }}>
                       <div>
-                        <strong style={{ color: '#10b981', display: 'inline-block', width: '160px' }}>📅 Alışkanlık Takip Grid:</strong> 
-                        Boş bir satıra <code style={{color:'#10b981'}}>[habit: Kitap Okuma]</code> yazarak o aya ait günleri gösteren interaktif bir takip zinciri oluşturabilirsiniz. Tıklanan günler otomatik olarak <code style={{color:'#f59e0b'}}>[stats:...]</code> şeklinde dosyaya kaydedilir.
+                        <strong style={{ color: 'var(--success-color)', display: 'inline-block', width: '160px' }}>📅 Alışkanlık Takip Grid:</strong> 
+                        Boş bir satıra <code style={{color:'var(--success-color)'}}>[habit: Kitap Okuma]</code> yazarak o aya ait günleri gösteren interaktif bir takip zinciri oluşturabilirsiniz. Tıklanan günler otomatik olarak <code style={{color:'var(--warning-color)'}}>[stats:...]</code> şeklinde dosyaya kaydedilir.
                       </div>
-                      <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
-                        <strong style={{ color: '#10b981', display: 'inline-block', width: '160px' }}>📈 Dinamik SVG Grafikler:</strong> 
-                        Markdown formatındaki tablonun hemen üzerine <code style={{color:'#3b82f6'}}>[chart: bar]</code> veya <code style={{color:'#3b82f6'}}>[chart: line]</code> yazarak tablo verilerini anında etkileşimli bir sütun veya çizgi grafiğine dönüştürebilirsiniz (üzerine gelindiğinde değerleri gösterir).
+                      <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.04)', paddingTop: '6px' }}>
+                        <strong style={{ color: 'var(--success-color)', display: 'inline-block', width: '160px' }}>📈 Dinamik SVG Grafikler:</strong> 
+                        Markdown formatındaki tablonun hemen üzerine <code style={{color:'var(--blue)'}}>[chart: bar]</code> veya <code style={{color:'var(--blue)'}}>[chart: line]</code> yazarak tablo verilerini anında etkileşimli bir sütun veya çizgi grafiğine dönüştürebilirsiniz (üzerine gelindiğinde değerleri gösterir).
                       </div>
-                      <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
-                        <strong style={{ color: '#10b981', display: 'inline-block', width: '160px' }}>⏱️ Gelişmiş Odak Sayacı:</strong> 
-                        Satıra <code style={{color:'#a855f7'}}>timer 25</code> yazıp sayacı oynattığınızda süre dolunca sistem sesi ve push bildirimi tetiklenir. Ayrıca çalışma süresi notun en sonuna tarih damgasıyla otomatik günlüklenir.
+                      <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.04)', paddingTop: '6px' }}>
+                        <strong style={{ color: 'var(--success-color)', display: 'inline-block', width: '160px' }}>⏱️ Gelişmiş Odak Sayacı:</strong> 
+                        Satıra <code style={{color:'var(--purple)'}}>timer 25</code> yazıp sayacı oynattığınızda süre dolunca sistem sesi ve push bildirimi tetiklenir. Ayrıca çalışma süresi notun en sonuna tarih damgasıyla otomatik günlüklenir.
                       </div>
                     </div>
                   </div>
@@ -11389,24 +11392,24 @@ grant execute on function get_db_size() to anon;`}
                   {/* Card 7: Gelişmiş Verimlilik ve Otomasyon Araçları */}
                   {/* Projede yazılan kodun ne için gerekli olduğunu açıklayan Türkçe yorum satırı (Kural 5): */}
                   {/* Bu kart, yeni eklenen Şablon Sistemi, Ses Deşifre Etme ve Sorgu Blokları özelliklerinin sözdizimi ve kullanım detaylarını kullanıcıya sunar. */}
-                  <div style={{ background: 'rgba(255, 255, 255, 0.03)', borderRadius: '8px', padding: '20px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
-                    <h3 style={{ color: '#fff', fontSize: '15px', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '8px' }}>
-                      <span style={{ color: '#818cf8' }}>⚡</span> Gelişmiş Otomasyon & Arama Araçları
+                  <div style={{ background: 'rgba(var(--ov-rgb), 0.03)', borderRadius: '8px', padding: '20px', border: '1px solid rgba(var(--ov-rgb), 0.05)' }}>
+                    <h3 style={{ color: 'var(--text-strong)', fontSize: '15px', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(var(--ov-rgb), 0.08)', paddingBottom: '8px' }}>
+                      <span style={{ color: 'var(--accent-soft)' }}>⚡</span> Gelişmiş Otomasyon & Arama Araçları
                     </h3>
                     <p style={{ margin: '0 0 12px 0' }}>Not alma hızınızı ve verimliliğinizi en üst düzeye çıkaracak yeni dinamik otomasyon araçları:</p>
                     
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', background: 'rgba(0,0,0,0.2)', padding: '12px', borderRadius: '8px', fontFamily: 'monospace', fontSize: '12px' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', background: 'rgba(var(--sh-rgb), 0.2)', padding: '12px', borderRadius: '8px', fontFamily: 'monospace', fontSize: '12px' }}>
                       <div>
-                        <strong style={{ color: '#818cf8', display: 'inline-block', width: '160px' }}>🧩 Özel Şablon Sistemi:</strong> 
-                        Notlarınızın arasında <code style={{color:'#10b981'}}>Templates</code> veya <code style={{color:'#10b981'}}>Şablonlar</code> klasörü oluşturup içine şablonlarınızı ekleyin. Herhangi bir notta <code style={{color:'#3b82f6'}}>/</code> menüsünü açarak bu şablonları <code style={{color:'#f59e0b'}}>{"{{date}}"}</code> otomatik tarih damgalarıyla tek tıkla uygulayabilirsiniz.
+                        <strong style={{ color: 'var(--accent-soft)', display: 'inline-block', width: '160px' }}>🧩 Özel Şablon Sistemi:</strong> 
+                        Notlarınızın arasında <code style={{color:'var(--success-color)'}}>Templates</code> veya <code style={{color:'var(--success-color)'}}>Şablonlar</code> klasörü oluşturup içine şablonlarınızı ekleyin. Herhangi bir notta <code style={{color:'var(--blue)'}}>/</code> menüsünü açarak bu şablonları <code style={{color:'var(--warning-color)'}}>{"{{date}}"}</code> otomatik tarih damgalarıyla tek tıkla uygulayabilirsiniz.
                       </div>
-                      <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
-                        <strong style={{ color: '#818cf8', display: 'inline-block', width: '160px' }}>🎙️ Canlı Ses Deşifre:</strong> 
-                        <code style={{color:'#a855f7'}}>record</code> widget'ı ile sesinizi kaydederken konuşmalarınız anlık olarak analiz edilerek Türkçe metne çevrilir. Kaydı durdurduğunuzda deşifre metni otomatik olarak ses oynatıcısının altına eklenir.
+                      <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.04)', paddingTop: '6px' }}>
+                        <strong style={{ color: 'var(--accent-soft)', display: 'inline-block', width: '160px' }}>🎙️ Canlı Ses Deşifre:</strong> 
+                        <code style={{color:'var(--purple)'}}>record</code> widget'ı ile sesinizi kaydederken konuşmalarınız anlık olarak analiz edilerek Türkçe metne çevrilir. Kaydı durdurduğunuzda deşifre metni otomatik olarak ses oynatıcısının altına eklenir.
                       </div>
-                      <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
-                        <strong style={{ color: '#818cf8', display: 'inline-block', width: '160px' }}>🔍 Dinamik Arama Blokları:</strong> 
-                        Notun içine <code style={{color:'#3b82f6'}}>{"[query: due:today]"}</code> yazdığınızda, o gün teslim edilmesi gereken tüm görevleri (örneğin <code style={{color:'#f59e0b'}}>due:today</code>, <code style={{color:'#f59e0b'}}>due:tomorrow</code>, <code style={{color:'#f59e0b'}}>due:overdue</code> desteklenir) tüm notlarınızdan tarayıp listeler. Sadece belirli etiketlere sahip görevleri süzmek için <code style={{color:'#3b82f6'}}>{"[query: #görev due:today]"}</code> formatını da kullanabilirsiniz.
+                      <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.04)', paddingTop: '6px' }}>
+                        <strong style={{ color: 'var(--accent-soft)', display: 'inline-block', width: '160px' }}>🔍 Dinamik Arama Blokları:</strong> 
+                        Notun içine <code style={{color:'var(--blue)'}}>{"[query: due:today]"}</code> yazdığınızda, o gün teslim edilmesi gereken tüm görevleri (örneğin <code style={{color:'var(--warning-color)'}}>due:today</code>, <code style={{color:'var(--warning-color)'}}>due:tomorrow</code>, <code style={{color:'var(--warning-color)'}}>due:overdue</code> desteklenir) tüm notlarınızdan tarayıp listeler. Sadece belirli etiketlere sahip görevleri süzmek için <code style={{color:'var(--blue)'}}>{"[query: #görev due:today]"}</code> formatını da kullanabilirsiniz.
                       </div>
                     </div>
                   </div>
@@ -11414,34 +11417,34 @@ grant execute on function get_db_size() to anon;`}
                   {/* Card 8: Yeni Premium Verimlilik Modülleri */}
                   {/* Projede yazılan kodun ne için gerekli olduğunu açıklayan Türkçe yorum satırı (Kural 5): */}
                   {/* Bu kart, yeni eklenen Ezber Kartları, Zen/Daktilo Modu, Mini Masaüstü Widget, Analiz Paneli ve Sürükle-Bırak Dashboard özelliklerinin kılavuz bilgilerini kullanıcıya sunar. */}
-                  <div style={{ background: 'rgba(255, 255, 255, 0.03)', borderRadius: '8px', padding: '20px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
-                    <h3 style={{ color: '#fff', fontSize: '15px', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '8px' }}>
+                  <div style={{ background: 'rgba(var(--ov-rgb), 0.03)', borderRadius: '8px', padding: '20px', border: '1px solid rgba(var(--ov-rgb), 0.05)' }}>
+                    <h3 style={{ color: 'var(--text-strong)', fontSize: '15px', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(var(--ov-rgb), 0.08)', paddingBottom: '8px' }}>
                       <span style={{ color: '#e0f2fe' }}>💎</span> Yeni Premium Verimlilik Modülleri
                     </h3>
                     <p style={{ margin: '0 0 12px 0' }}>En son eklenen premium çalışma ve odaklanma araçları:</p>
                     
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', background: 'rgba(0,0,0,0.2)', padding: '12px', borderRadius: '8px', fontFamily: 'monospace', fontSize: '12px' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', background: 'rgba(var(--sh-rgb), 0.2)', padding: '12px', borderRadius: '8px', fontFamily: 'monospace', fontSize: '12px' }}>
                       <div>
                         <strong style={{ color: '#e0f2fe', display: 'inline-block', width: '160px' }}>🃏 Ezber Kartları (SRS):</strong> 
-                        Notlarınızın içinde <code style={{color:'#10b981'}}>[card: Soru || Cevap]</code> formatıyla kartlar tanımlayın. Sol menüden Ezber Kartları paneline giderek 3D animasyonlu kartlarla Leitner aralıklı tekrar metodunu uygulayın.
+                        Notlarınızın içinde <code style={{color:'var(--success-color)'}}>[card: Soru || Cevap]</code> formatıyla kartlar tanımlayın. Sol menüden Ezber Kartları paneline giderek 3D animasyonlu kartlarla Leitner aralıklı tekrar metodunu uygulayın.
                       </div>
-                      <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
+                      <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.04)', paddingTop: '6px' }}>
                         <strong style={{ color: '#e0f2fe', display: 'inline-block', width: '160px' }}>🧘 Zen & Daktilo Modu:</strong> 
-                        Editör toolbarındaki butonlarla veya <code style={{color:'#3b82f6'}}>Alt+Z</code> kısayoluyla tüm dikkatinizi dağıtacak panelleri gizleyin. Daktilo (Typewriter) moduyla odaklandığınız satırı ekranda dikey olarak ortalayın.
+                        Editör toolbarındaki butonlarla veya <code style={{color:'var(--blue)'}}>Alt+Z</code> kısayoluyla tüm dikkatinizi dağıtacak panelleri gizleyin. Daktilo (Typewriter) moduyla odaklandığınız satırı ekranda dikey olarak ortalayın.
                       </div>
-                      <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
+                      <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.04)', paddingTop: '6px' }}>
                         <strong style={{ color: '#e0f2fe', display: 'inline-block', width: '160px' }}>⚡ Flow & Power Mode:</strong> 
                         Yazma hızınız arttıkça imleçten rengarenk parıldayan piksel kıvılcımları dökülür, sağ üstte bir Combo sayacı belirir ve aktif satırınız göz alıcı bir odaklanma ışımasıyla dolar. Yazmayı bırakınca efektler yavaşça söner.
                       </div>
-                      <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
+                      <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.04)', paddingTop: '6px' }}>
                         <strong style={{ color: '#e0f2fe', display: 'inline-block', width: '160px' }}>🎛️ Mini Masaüstü Widget:</strong> 
                         Üst çubuktaki "Mini Mod" butonuyla uygulamayı her zaman üstte duran (Always-on-Top) 380x240px boyutlarında şık bir saate, Pomodoro sayacına, müzik kumandasına ve hızlı todo ekleme aracına dönüştürün.
                       </div>
-                      <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
+                      <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.04)', paddingTop: '6px' }}>
                         <strong style={{ color: '#e0f2fe', display: 'inline-block', width: '160px' }}>📊 Verimlilik Analizi:</strong> 
                         Notlardaki verileri tarayan analiz paneliyle son 7 günlük çalışma dakikası (SVG), görev tamamlanma oranı (SVG doughnut) ve dosya/kelime hacmi istatistiklerinizi anlık görüntüleyin.
                       </div>
-                      <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
+                      <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.04)', paddingTop: '6px' }}>
                         <strong style={{ color: '#e0f2fe', display: 'inline-block', width: '160px' }}>🎛️ Sürükle-Bırak Dashboard:</strong> 
                         Ana karşılama ekranında (Hızlı Giriş) Hızlı Giriş, Pomodoro, Son Notlar, Todo gibi widget'ları sürükleyip bırakarak kendi çalışma düzeninizi oluşturun. Sıralama kalıcı olarak kaydedilir.
                       </div>
@@ -11449,24 +11452,24 @@ grant execute on function get_db_size() to anon;`}
                   </div>
 
                   {/* Card 9: Gelişmiş Markdown Yardımcıları */}
-                  <div style={{ background: 'rgba(255, 255, 255, 0.03)', borderRadius: '8px', padding: '20px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
-                    <h3 style={{ color: '#fff', fontSize: '15px', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '8px' }}>
-                      <span style={{ color: '#f59e0b' }}>✍️</span> Gelişmiş Markdown Yardımcıları (Blok Gömme, TOC & Mermaid)
+                  <div style={{ background: 'rgba(var(--ov-rgb), 0.03)', borderRadius: '8px', padding: '20px', border: '1px solid rgba(var(--ov-rgb), 0.05)' }}>
+                    <h3 style={{ color: 'var(--text-strong)', fontSize: '15px', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(var(--ov-rgb), 0.08)', paddingBottom: '8px' }}>
+                      <span style={{ color: 'var(--warning-color)' }}>✍️</span> Gelişmiş Markdown Yardımcıları (Blok Gömme, TOC & Mermaid)
                     </h3>
                     <p style={{ margin: '0 0 12px 0' }}>Notlarınızı daha verimli bağlamak, yapılandırmak ve teknik şemalar çizmek için gelişmiş markdown araçları:</p>
                     
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', background: 'rgba(0,0,0,0.2)', padding: '12px', borderRadius: '8px', fontFamily: 'monospace', fontSize: '12px' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', background: 'rgba(var(--sh-rgb), 0.2)', padding: '12px', borderRadius: '8px', fontFamily: 'monospace', fontSize: '12px' }}>
                       <div>
-                        <strong style={{ color: '#f59e0b', display: 'inline-block', width: '160px' }}>🔗 Blok Gömme (Transclusion):</strong> 
-                        Notun içine <code style={{color:'#10b981'}}>![[Not_Adi#Bölüm_Basligi]]</code> yazarak o notun sadece o başlığı altındaki paragrafları canlı ve salt-okunur şekilde bu nota gömebilirsiniz. Başlık belirtilmezse tüm not gömülür.
+                        <strong style={{ color: 'var(--warning-color)', display: 'inline-block', width: '160px' }}>🔗 Blok Gömme (Transclusion):</strong> 
+                        Notun içine <code style={{color:'var(--success-color)'}}>![[Not_Adi#Bölüm_Basligi]]</code> yazarak o notun sadece o başlığı altındaki paragrafları canlı ve salt-okunur şekilde bu nota gömebilirsiniz. Başlık belirtilmezse tüm not gömülür.
                       </div>
-                      <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
-                        <strong style={{ color: '#f59e0b', display: 'inline-block', width: '160px' }}>📖 İçindekiler Tablosu:</strong> 
-                        Not içine <code style={{color:'#3b82f6'}}>[toc]</code> veya <code style={{color:'#3b82f6'}}>[TOC]</code> yazarak nottaki tüm başlıkları tarayan tıklanabilir bir dizin oluşturabilirsiniz. Başlığa tıkladığınızda editör o satıra otomatik kayar ve odaklanır.
+                      <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.04)', paddingTop: '6px' }}>
+                        <strong style={{ color: 'var(--warning-color)', display: 'inline-block', width: '160px' }}>📖 İçindekiler Tablosu:</strong> 
+                        Not içine <code style={{color:'var(--blue)'}}>[toc]</code> veya <code style={{color:'var(--blue)'}}>[TOC]</code> yazarak nottaki tüm başlıkları tarayan tıklanabilir bir dizin oluşturabilirsiniz. Başlığa tıkladığınızda editör o satıra otomatik kayar ve odaklanır.
                       </div>
-                      <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
-                        <strong style={{ color: '#f59e0b', display: 'inline-block', width: '160px' }}>🧜‍♂️ Mermaid Diyagramları:</strong> 
-                        Not içine <code style={{color:'#a855f7'}}>```mermaid</code> kod bloğu açıp akış şeması kodları yazarak şık ve etkileşimli teknik diyagramlar çizebilirsiniz (Uyumlu şemalar otomatik olarak çizilerek görselleştirilir).
+                      <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.04)', paddingTop: '6px' }}>
+                        <strong style={{ color: 'var(--warning-color)', display: 'inline-block', width: '160px' }}>🧜‍♂️ Mermaid Diyagramları:</strong> 
+                        Not içine <code style={{color:'var(--purple)'}}>```mermaid</code> kod bloğu açıp akış şeması kodları yazarak şık ve etkileşimli teknik diyagramlar çizebilirsiniz (Uyumlu şemalar otomatik olarak çizilerek görselleştirilir).
                       </div>
                     </div>
                   </div>
@@ -11475,7 +11478,7 @@ grant execute on function get_db_size() to anon;`}
             </div>
 
             {/* Footer */}
-            <div style={{ padding: '14px 20px', borderTop: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', justifyContent: 'flex-end', background: 'rgba(0,0,0,0.1)' }}>
+            <div style={{ padding: '14px 20px', borderTop: '1px solid rgba(var(--ov-rgb), 0.08)', display: 'flex', justifyContent: 'flex-end', background: 'rgba(var(--sh-rgb), 0.1)' }}>
               <button
                 type="button"
                 className="btn-modal-cancel"
@@ -11497,7 +11500,7 @@ grant execute on function get_db_size() to anon;`}
           bottom: '20px',
           left: '50%',
           transform: 'translateX(-50%)',
-          background: 'rgba(24, 24, 27, 0.95)',
+          background: 'rgba(var(--bg-secondary-rgb), 0.95)',
           backdropFilter: 'blur(10px)',
           border: '1px solid var(--border-color)',
           borderRadius: '12px',
@@ -11505,14 +11508,14 @@ grant execute on function get_db_size() to anon;`}
           display: 'flex',
           flexDirection: 'column',
           gap: '12px',
-          boxShadow: '0 10px 40px rgba(0, 0, 0, 0.6)',
+          boxShadow: '0 10px 40px rgba(var(--sh-rgb), 0.6)',
           zIndex: 9999,
           maxWidth: '90%',
           width: '400px',
           animation: 'fadeIn 0.25s cubic-bezier(0.4, 0, 0.2, 1)'
         }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-            <span style={{ fontSize: '10px', color: '#6366f1', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <span style={{ fontSize: '10px', color: 'var(--accent-color)', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               📋 Kopyalanan Metin Algılandı
             </span>
             <p style={{
@@ -11532,9 +11535,9 @@ grant execute on function get_db_size() to anon;`}
             <button
               onClick={handleDismissClipboard}
               style={{
-                background: 'rgba(255, 255, 255, 0.05)',
+                background: 'rgba(var(--ov-rgb), 0.05)',
                 color: 'var(--text-secondary)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
+                border: '1px solid rgba(var(--ov-rgb), 0.08)',
                 padding: '6px 14px',
                 borderRadius: '6px',
                 fontSize: '12px',
@@ -11547,15 +11550,15 @@ grant execute on function get_db_size() to anon;`}
             <button
               onClick={handlePasteClipboardToNote}
               style={{
-                background: '#6366f1',
-                color: '#fff',
+                background: 'var(--accent-color)',
+                color: 'var(--on-accent)',
                 border: 'none',
                 padding: '6px 14px',
                 borderRadius: '6px',
                 fontSize: '12px',
                 fontWeight: '600',
                 cursor: 'pointer',
-                boxShadow: '0 4px 12px rgba(99, 102, 241, 0.25)'
+                boxShadow: '0 4px 12px rgba(var(--accent-rgb), 0.25)'
               }}
             >
               Aktif Nota Ekle
@@ -11576,7 +11579,7 @@ grant execute on function get_db_size() to anon;`}
           background: 'var(--bg-secondary)',
           border: '1px solid var(--border-color)',
           borderRadius: '12px',
-          boxShadow: '0 10px 40px rgba(0, 0, 0, 0.5)',
+          boxShadow: '0 10px 40px rgba(var(--sh-rgb), 0.5)',
           zIndex: 9998,
           width: '380px',
           maxHeight: '70vh',
@@ -11591,7 +11594,7 @@ grant execute on function get_db_size() to anon;`}
             gap: '8px',
             fontSize: '12px',
             fontWeight: 700,
-            color: '#f59e0b',
+            color: 'var(--warning-color)',
             textTransform: 'uppercase',
             letterSpacing: '0.04em'
           }}>
@@ -11610,8 +11613,8 @@ grant execute on function get_db_size() to anon;`}
                   onClick={() => handleResolveConflict(c, 'local')}
                   style={{
                     flex: 1,
-                    background: c.autoChosenSide === 'local' ? 'rgba(99, 102, 241, 0.15)' : 'rgba(255,255,255,0.05)',
-                    border: c.autoChosenSide === 'local' ? '1px solid #6366f1' : '1px solid rgba(255,255,255,0.08)',
+                    background: c.autoChosenSide === 'local' ? 'rgba(var(--accent-rgb), 0.15)' : 'rgba(var(--ov-rgb), 0.05)',
+                    border: c.autoChosenSide === 'local' ? '1px solid var(--accent-color)' : '1px solid rgba(var(--ov-rgb), 0.08)',
                     color: 'var(--text-primary)',
                     borderRadius: '6px',
                     padding: '6px 8px',
@@ -11626,8 +11629,8 @@ grant execute on function get_db_size() to anon;`}
                   onClick={() => handleResolveConflict(c, 'remote')}
                   style={{
                     flex: 1,
-                    background: c.autoChosenSide === 'remote' ? 'rgba(99, 102, 241, 0.15)' : 'rgba(255,255,255,0.05)',
-                    border: c.autoChosenSide === 'remote' ? '1px solid #6366f1' : '1px solid rgba(255,255,255,0.08)',
+                    background: c.autoChosenSide === 'remote' ? 'rgba(var(--accent-rgb), 0.15)' : 'rgba(var(--ov-rgb), 0.05)',
+                    border: c.autoChosenSide === 'remote' ? '1px solid var(--accent-color)' : '1px solid rgba(var(--ov-rgb), 0.08)',
                     color: 'var(--text-primary)',
                     borderRadius: '6px',
                     padding: '6px 8px',
@@ -11691,8 +11694,8 @@ grant execute on function get_db_size() to anon;`}
               position: 'absolute',
               top: '-8px',
               right: '-8px',
-              background: '#ef4444',
-              color: '#fff',
+              background: 'var(--danger-color)',
+              color: 'var(--on-accent)',
               border: 'none',
               borderRadius: '50%',
               width: '18px',
@@ -11702,7 +11705,7 @@ grant execute on function get_db_size() to anon;`}
               justifyContent: 'center',
               cursor: 'pointer',
               fontSize: '10px',
-              boxShadow: '0 2px 4px rgba(0,0,0,0.3)',
+              boxShadow: '0 2px 4px rgba(var(--sh-rgb), 0.3)',
               zIndex: 1001
             }}
             title="Kapat"
@@ -11737,19 +11740,19 @@ grant execute on function get_db_size() to anon;`}
       )}
 
       {pendingSessions.length > 0 && !sessionModalOpen && !sessionBannerHidden && (
-        <div style={{ position: 'fixed', bottom: pendingTranscript ? '130px' : '24px', left: '24px', zIndex: 99998, maxWidth: 'min(380px, calc(100vw - 48px))', boxSizing: 'border-box', background: 'var(--bg-secondary)', border: '1px solid var(--accent-color)', borderRadius: '12px', padding: '12px 14px', boxShadow: '0 10px 30px rgba(0,0,0,0.5)', color: 'var(--text-primary)' }}>
+        <div style={{ position: 'fixed', bottom: pendingTranscript ? '130px' : '24px', left: '24px', zIndex: 99998, maxWidth: 'min(380px, calc(100vw - 48px))', boxSizing: 'border-box', background: 'var(--bg-secondary)', border: '1px solid var(--accent-color)', borderRadius: '12px', padding: '12px 14px', boxShadow: '0 10px 30px rgba(var(--sh-rgb), 0.5)', color: 'var(--text-primary)' }}>
           <div style={{ fontSize: '13px', fontWeight: 700 }}>Geçen çalışmanızı takvime işleyelim mi?</div>
           <div style={{ fontSize: '12px', color: 'var(--text-muted)', margin: '3px 0 10px' }}>
             {pendingSessions.length} blok taslağı hazır ({pendingSessions.filter(p => p.kind !== 'toplanti').length} çalışma, {pendingSessions.filter(p => p.kind === 'toplanti').length} toplantı).
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-            <button type="button" onClick={() => setSessionModalOpen(true)} style={{ background: 'var(--accent-color)', color: '#fff', border: 'none', borderRadius: '8px', padding: '7px 12px', fontSize: '12px', fontWeight: 700, cursor: 'pointer' }}>Aç</button>
+            <button type="button" onClick={() => setSessionModalOpen(true)} style={{ background: 'var(--accent-color)', color: 'var(--on-accent)', border: 'none', borderRadius: '8px', padding: '7px 12px', fontSize: '12px', fontWeight: 700, cursor: 'pointer' }}>Aç</button>
             <button type="button" onClick={() => setSessionBannerHidden(true)} style={{ background: 'var(--bg-hover)', color: 'var(--text-secondary)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '7px 12px', fontSize: '12px', cursor: 'pointer' }}>Sonra</button>
           </div>
         </div>
       )}
       {sessionToast && (
-        <div style={{ position: 'fixed', bottom: '24px', left: '50%', transform: 'translateX(-50%)', zIndex: 99999, background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '10px 16px', fontSize: '12.5px', color: 'var(--text-primary)', boxShadow: '0 8px 24px rgba(0,0,0,0.4)' }}>{sessionToast}</div>
+        <div style={{ position: 'fixed', bottom: '24px', left: '50%', transform: 'translateX(-50%)', zIndex: 99999, background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '10px 16px', fontSize: '12.5px', color: 'var(--text-primary)', boxShadow: '0 8px 24px rgba(var(--sh-rgb), 0.4)' }}>{sessionToast}</div>
       )}
       {sessionModalOpen && pendingSessions[0] && (
         <SessionSummaryModal
@@ -11796,11 +11799,11 @@ grant execute on function get_db_size() to anon;`}
         />
       )}
       {pendingTranscript && (
-        <div style={{ position: 'fixed', bottom: '24px', left: '24px', zIndex: 99998, maxWidth: 'min(380px, calc(100vw - 48px))', boxSizing: 'border-box', background: 'var(--bg-secondary)', border: '1px solid var(--accent-color)', borderRadius: '12px', padding: '12px 14px', boxShadow: '0 10px 30px rgba(0,0,0,0.5)', color: 'var(--text-primary)' }}>
+        <div style={{ position: 'fixed', bottom: '24px', left: '24px', zIndex: 99998, maxWidth: 'min(380px, calc(100vw - 48px))', boxSizing: 'border-box', background: 'var(--bg-secondary)', border: '1px solid var(--accent-color)', borderRadius: '12px', padding: '12px 14px', boxShadow: '0 10px 30px rgba(var(--sh-rgb), 0.5)', color: 'var(--text-primary)' }}>
           <div style={{ fontSize: '13px', fontWeight: 700 }}>Yeni toplantı transkripti</div>
           <div style={{ fontSize: '12px', color: 'var(--text-muted)', margin: '3px 0 10px', overflowWrap: 'anywhere' }}>{pendingTranscript.name}</div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-            <button type="button" onClick={openPendingTranscript} style={{ background: 'var(--accent-color)', color: '#fff', border: 'none', borderRadius: '8px', padding: '7px 12px', fontSize: '12px', fontWeight: 700, cursor: 'pointer' }}>İşle</button>
+            <button type="button" onClick={openPendingTranscript} style={{ background: 'var(--accent-color)', color: 'var(--on-accent)', border: 'none', borderRadius: '8px', padding: '7px 12px', fontSize: '12px', fontWeight: 700, cursor: 'pointer' }}>İşle</button>
             <button type="button" onClick={dismissPendingTranscript} style={{ background: 'var(--bg-hover)', color: 'var(--text-secondary)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '7px 12px', fontSize: '12px', cursor: 'pointer' }}>Yoksay</button>
           </div>
         </div>
@@ -11823,11 +11826,11 @@ grant execute on function get_db_size() to anon;`}
             bottom: '24px',
             right: '24px',
             zIndex: 99999,
-            background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-            color: '#ffffff',
+            background: 'linear-gradient(135deg, var(--success-color) 0%, var(--success-deep) 100%)',
+            color: 'var(--on-accent)',
             padding: '14px 20px',
             borderRadius: '12px',
-            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(16, 185, 129, 0.4)',
+            boxShadow: '0 10px 30px rgba(var(--sh-rgb), 0.5), 0 0 20px rgba(var(--success-rgb), 0.4)',
             display: 'flex',
             alignItems: 'center',
             gap: '16px',
@@ -11842,14 +11845,14 @@ grant execute on function get_db_size() to anon;`}
             onClick={handleRestartAndInstall}
             style={{
               background: '#ffffff',
-              color: '#059669',
+              color: 'var(--success-deep)',
               border: 'none',
               borderRadius: '8px',
               padding: '8px 14px',
               fontSize: '12px',
               fontWeight: 'bold',
               cursor: 'pointer',
-              boxShadow: '0 2px 8px rgba(0,0,0,0.2)',
+              boxShadow: '0 2px 8px rgba(var(--sh-rgb), 0.2)',
               transition: 'transform 0.15s ease'
             }}
           >

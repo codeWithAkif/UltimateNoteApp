@@ -460,7 +460,7 @@ ${val[0] || 'Çekirdek fikir girilmedi.'}
       }}>
         {/* Title */}
         <div style={{ padding: '16px', borderBottom: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Compass style={{ color: '#ff6b35' }} size={18} />
+          <Compass style={{ color: 'var(--orange-hot)' }} size={18} />
           <h2 style={{ margin: 0, fontSize: '15px', fontWeight: 'bold', color: 'var(--text-primary)' }}>Not Akademisi</h2>
         </div>
 
@@ -527,7 +527,7 @@ ${val[0] || 'Çekirdek fikir girilmedi.'}
                   </div>
                   <button
                     onClick={(e) => handleDeleteCustomMethod(method.id, e)}
-                    style={{ background: 'transparent', border: 'none', color: '#f87171', cursor: 'pointer', padding: '4px' }}
+                    style={{ background: 'transparent', border: 'none', color: 'var(--danger-soft)', cursor: 'pointer', padding: '4px' }}
                     title="Sil"
                   >
                     <Trash2 size={12} />
@@ -548,7 +548,7 @@ ${val[0] || 'Çekirdek fikir girilmedi.'}
               background: 'var(--bg-primary)',
               border: '1px dashed var(--border-color)',
               borderRadius: '8px',
-              color: '#ff6b35',
+              color: 'var(--orange-hot)',
               padding: '8px',
               fontSize: '12px',
               fontWeight: 'bold',
@@ -577,7 +577,7 @@ ${val[0] || 'Çekirdek fikir girilmedi.'}
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', maxWidth: '600px' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label style={{ fontSize: '11px', color: '#ff6b35', fontWeight: 'bold' }}>METOT ADI</label>
+                <label style={{ fontSize: '11px', color: 'var(--orange-hot)', fontWeight: 'bold' }}>METOT ADI</label>
                 <input
                   type="text"
                   placeholder="Orn: Haftalık_Rapor, Bug_Analizi"
@@ -588,7 +588,7 @@ ${val[0] || 'Çekirdek fikir girilmedi.'}
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label style={{ fontSize: '11px', color: '#ff6b35', fontWeight: 'bold' }}>MESLEK / ROL GRUBU</label>
+                <label style={{ fontSize: '11px', color: 'var(--orange-hot)', fontWeight: 'bold' }}>MESLEK / ROL GRUBU</label>
                 <input
                   type="text"
                   placeholder="Orn: Yöneticiler, Tasarım Ekibi"
@@ -599,7 +599,7 @@ ${val[0] || 'Çekirdek fikir girilmedi.'}
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label style={{ fontSize: '11px', color: '#ff6b35', fontWeight: 'bold' }}>KISA AÇIKLAMA</label>
+                <label style={{ fontSize: '11px', color: 'var(--orange-hot)', fontWeight: 'bold' }}>KISA AÇIKLAMA</label>
                 <input
                   type="text"
                   placeholder="Bu metot ne için kullanılır?"
@@ -610,7 +610,7 @@ ${val[0] || 'Çekirdek fikir girilmedi.'}
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <label style={{ fontSize: '11px', color: '#ff6b35', fontWeight: 'bold' }}>SİZDEN İSTENECEK ADIMLAR / SORULAR</label>
+                <label style={{ fontSize: '11px', color: 'var(--orange-hot)', fontWeight: 'bold' }}>SİZDEN İSTENECEK ADIMLAR / SORULAR</label>
                 {customSteps.map((step, idx) => (
                   <div key={idx} style={{ display: 'flex', gap: '8px' }}>
                     <input
@@ -626,7 +626,7 @@ ${val[0] || 'Çekirdek fikir girilmedi.'}
                     />
                     <button
                       onClick={() => removeStepField(idx)}
-                      style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: '6px', color: '#ef4444', padding: '6px 12px', cursor: 'pointer', fontSize: '11px' }}
+                      style={{ background: 'rgba(var(--danger-rgb), 0.1)', border: '1px solid rgba(var(--danger-rgb), 0.3)', borderRadius: '6px', color: 'var(--danger-color)', padding: '6px 12px', cursor: 'pointer', fontSize: '11px' }}
                     >
                       Kaldır
                     </button>
@@ -644,13 +644,13 @@ ${val[0] || 'Çekirdek fikir girilmedi.'}
               <div style={{ display: 'flex', gap: '12px', marginTop: '16px' }}>
                 <button
                   onClick={handleSaveCustomMethod}
-                  style={{ background: '#ff6b35', border: 'none', borderRadius: '6px', color: '#fff', padding: '10px 24px', fontSize: '13px', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
+                  style={{ background: 'var(--orange-hot)', border: 'none', borderRadius: '6px', color: 'var(--on-accent)', padding: '10px 24px', fontSize: '13px', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
                 >
                   <Save size={14} /> Metodu Şablon Kaydet
                 </button>
                 <button
                   onClick={() => setIsAddingCustom(false)}
-                  style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '6px', color: '#cbd5e1', padding: '10px 24px', fontSize: '13px', cursor: 'pointer' }}
+                  style={{ background: 'transparent', border: '1px solid rgba(var(--ov-rgb), 0.15)', borderRadius: '6px', color: 'var(--text-faint)', padding: '10px 24px', fontSize: '13px', cursor: 'pointer' }}
                 >
                   İptal
                 </button>
@@ -695,7 +695,7 @@ ${val[0] || 'Çekirdek fikir girilmedi.'}
 
               {/* Title input */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label style={{ fontSize: '10.5px', color: '#ff6b35', fontWeight: 'bold', letterSpacing: '0.5px' }}>SENTEZ NOTU BAŞLIĞI</label>
+                <label style={{ fontSize: '10.5px', color: 'var(--orange-hot)', fontWeight: 'bold', letterSpacing: '0.5px' }}>SENTEZ NOTU BAŞLIĞI</label>
                 <input
                   type="text"
                   placeholder="Orn: Toplanti_Notu"
@@ -717,7 +717,7 @@ ${val[0] || 'Çekirdek fikir girilmedi.'}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                 {activeMethod.steps.map((step, idx) => (
                   <div key={idx} style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                    <label style={{ fontSize: '11px', color: '#ff6b35', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                    <label style={{ fontSize: '11px', color: 'var(--orange-hot)', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '4px' }}>
                       <Sparkles size={11} style={{ color: activeMethod.color }} /> {step.toUpperCase()}
                     </label>
                     <textarea
@@ -745,10 +745,10 @@ ${val[0] || 'Çekirdek fikir girilmedi.'}
               <button
                 onClick={handleSaveNote}
                 style={{
-                  background: 'linear-gradient(90deg, #ea580c 0%, #f97316 100%)',
+                  background: 'linear-gradient(90deg, var(--orange-deep) 0%, var(--orange) 100%)',
                   border: 'none',
                   borderRadius: '8px',
-                  color: '#fff',
+                  color: 'var(--on-accent)',
                   padding: '12px',
                   fontSize: '13px',
                   fontWeight: 'bold',
@@ -808,7 +808,7 @@ ${val[0] || 'Çekirdek fikir girilmedi.'}
           position: 'fixed',
           top: 0, left: 0,
           width: '100vw', height: '100vh',
-          background: 'rgba(0, 0, 0, 0.4)',
+          background: 'rgba(var(--sh-rgb), 0.4)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -822,7 +822,7 @@ ${val[0] || 'Çekirdek fikir girilmedi.'}
             padding: '24px',
             width: '320px',
             textAlign: 'center',
-            boxShadow: '0 4px 20px rgba(0,0,0,0.1)'
+            boxShadow: '0 4px 20px rgba(var(--sh-rgb), 0.1)'
           }}>
             <div style={{ fontSize: '32px', marginBottom: '12px' }}>⚠️</div>
             <p style={{ margin: '0 0 20px 0', fontSize: '13px', color: 'var(--text-primary)', lineHeight: '1.5' }}>
@@ -831,10 +831,10 @@ ${val[0] || 'Çekirdek fikir girilmedi.'}
             <button
               onClick={() => setAlertText(null)}
               style={{
-                background: 'linear-gradient(90deg, #ea580c 0%, #f97316 100%)',
+                background: 'linear-gradient(90deg, var(--orange-deep) 0%, var(--orange) 100%)',
                 border: 'none',
                 borderRadius: '6px',
-                color: '#fff',
+                color: 'var(--on-accent)',
                 padding: '8px 24px',
                 fontSize: '12.5px',
                 fontWeight: 'bold',
@@ -890,13 +890,13 @@ function PreviewRenderer({ markdown }: { markdown: string }) {
         const codeContent = codeBlockLines.join('\n');
         renderedElements.push(
           <pre key={`code-${idx}`} style={{
-            background: 'rgba(0,0,0,0.4)',
-            border: '1px solid rgba(255,255,255,0.08)',
+            background: 'rgba(var(--sh-rgb), 0.4)',
+            border: '1px solid rgba(var(--ov-rgb), 0.08)',
             padding: '12px',
             borderRadius: '6px',
             fontFamily: 'monospace',
             fontSize: '11px',
-            color: '#34d399',
+            color: 'var(--success-soft)',
             overflowX: 'auto',
             margin: '10px 0'
           }}>
@@ -917,15 +917,15 @@ function PreviewRenderer({ markdown }: { markdown: string }) {
 
     // Başlıklar
     if (line.startsWith('# ')) {
-      renderedElements.push(<h1 key={idx} style={{ fontSize: '18px', color: '#fff', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '6px', margin: '18px 0 10px 0', fontWeight: 'bold' }}>{parseInline(line.substring(2))}</h1>);
+      renderedElements.push(<h1 key={idx} style={{ fontSize: '18px', color: 'var(--text-strong)', borderBottom: '1px solid rgba(var(--ov-rgb), 0.08)', paddingBottom: '6px', margin: '18px 0 10px 0', fontWeight: 'bold' }}>{parseInline(line.substring(2))}</h1>);
       continue;
     }
     if (line.startsWith('## ')) {
-      renderedElements.push(<h2 key={idx} style={{ fontSize: '14.5px', color: '#ffd7ba', margin: '14px 0 8px 0', borderLeft: '3px solid #ff6b35', paddingLeft: '8px', fontWeight: 'bold' }}>{parseInline(line.substring(3))}</h2>);
+      renderedElements.push(<h2 key={idx} style={{ fontSize: '14.5px', color: '#ffd7ba', margin: '14px 0 8px 0', borderLeft: '3px solid var(--orange-hot)', paddingLeft: '8px', fontWeight: 'bold' }}>{parseInline(line.substring(3))}</h2>);
       continue;
     }
     if (line.startsWith('### ')) {
-      renderedElements.push(<h3 key={idx} style={{ fontSize: '13px', color: '#fff', margin: '12px 0 6px 0', fontWeight: 'bold' }}>{parseInline(line.substring(4))}</h3>);
+      renderedElements.push(<h3 key={idx} style={{ fontSize: '13px', color: 'var(--text-strong)', margin: '12px 0 6px 0', fontWeight: 'bold' }}>{parseInline(line.substring(4))}</h3>);
       continue;
     }
 
@@ -933,11 +933,11 @@ function PreviewRenderer({ markdown }: { markdown: string }) {
     if (line.startsWith('> ')) {
       renderedElements.push(
         <blockquote key={idx} style={{
-          borderLeft: '3px solid #ea580c',
+          borderLeft: '3px solid var(--orange-deep)',
           padding: '4px 12px',
           background: 'rgba(234, 88, 12, 0.05)',
           margin: '10px 0',
-          color: '#94a3b8',
+          color: 'var(--text-soft)',
           fontSize: '12px',
           fontStyle: 'italic',
           borderRadius: '0 6px 6px 0'
@@ -952,8 +952,8 @@ function PreviewRenderer({ markdown }: { markdown: string }) {
     if (line.trim().startsWith('- [ ] ') || line.trim().startsWith('- [] ')) {
       renderedElements.push(
         <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '6px 0', fontSize: '12.5px' }}>
-          <input type="checkbox" disabled style={{ accentColor: '#ff6b35' }} />
-          <span style={{ color: '#cbd5e1' }}>{parseInline(line.substring(6))}</span>
+          <input type="checkbox" disabled style={{ accentColor: 'var(--orange-hot)' }} />
+          <span style={{ color: 'var(--text-faint)' }}>{parseInline(line.substring(6))}</span>
         </div>
       );
       continue;
@@ -962,8 +962,8 @@ function PreviewRenderer({ markdown }: { markdown: string }) {
     // Normal Liste
     if (line.trim().startsWith('- ') || line.trim().startsWith('* ')) {
       renderedElements.push(
-        <div key={idx} style={{ display: 'flex', gap: '6px', margin: '6px 0 6px 12px', fontSize: '12.5px', color: '#cbd5e1' }}>
-          <span style={{ color: '#ff6b35' }}>•</span>
+        <div key={idx} style={{ display: 'flex', gap: '6px', margin: '6px 0 6px 12px', fontSize: '12.5px', color: 'var(--text-faint)' }}>
+          <span style={{ color: 'var(--orange-hot)' }}>•</span>
           <span>{parseInline(line.substring(2))}</span>
         </div>
       );
@@ -972,7 +972,7 @@ function PreviewRenderer({ markdown }: { markdown: string }) {
 
     // Yatay Çizgi
     if (line.trim() === '---') {
-      renderedElements.push(<hr key={idx} style={{ border: 'none', borderTop: '1px solid rgba(255,255,255,0.08)', margin: '16px 0' }} />);
+      renderedElements.push(<hr key={idx} style={{ border: 'none', borderTop: '1px solid rgba(var(--ov-rgb), 0.08)', margin: '16px 0' }} />);
       continue;
     }
 
@@ -985,11 +985,11 @@ function PreviewRenderer({ markdown }: { markdown: string }) {
       renderedElements.push(
         <div key={idx} style={{
           display: 'flex',
-          borderBottom: '1px solid rgba(255,255,255,0.05)',
+          borderBottom: '1px solid rgba(var(--ov-rgb), 0.05)',
           padding: '6px 8px',
           fontSize: '11.5px',
-          background: idx % 2 === 0 ? 'rgba(255,255,255,0.01)' : 'transparent',
-          color: '#cbd5e1'
+          background: idx % 2 === 0 ? 'rgba(var(--ov-rgb), 0.01)' : 'transparent',
+          color: 'var(--text-faint)'
         }}>
           {cells.map((cell, cidx) => (
             <div key={cidx} style={{ flex: 1, paddingRight: '8px', wordBreak: 'break-word' }}>
@@ -1009,7 +1009,7 @@ function PreviewRenderer({ markdown }: { markdown: string }) {
 
     // Normal paragraf
     renderedElements.push(
-      <p key={idx} style={{ fontSize: '12.5px', color: '#cbd5e1', lineHeight: '1.6', margin: '4px 0' }}>
+      <p key={idx} style={{ fontSize: '12.5px', color: 'var(--text-faint)', lineHeight: '1.6', margin: '4px 0' }}>
         {parseInline(line)}
       </p>
     );
@@ -1024,13 +1024,13 @@ function parseInline(text: string): React.ReactNode[] {
   const parts = text.split(/(\*\*.*?\*\*|`.*?`|\[\[.*?\]\])/g);
   return parts.map((part, idx) => {
     if (part.startsWith('**') && part.endsWith('**')) {
-      return <strong key={idx} style={{ color: '#fff', fontWeight: 'bold' }}>{part.slice(2, -2)}</strong>;
+      return <strong key={idx} style={{ color: 'var(--text-strong)', fontWeight: 'bold' }}>{part.slice(2, -2)}</strong>;
     }
     if (part.startsWith('`') && part.endsWith('`')) {
-      return <code key={idx} style={{ background: 'rgba(255,255,255,0.06)', padding: '2px 5px', borderRadius: '4px', fontFamily: 'monospace', fontSize: '11px', color: '#f43f5e' }}>{part.slice(1, -1)}</code>;
+      return <code key={idx} style={{ background: 'rgba(var(--ov-rgb), 0.06)', padding: '2px 5px', borderRadius: '4px', fontFamily: 'monospace', fontSize: '11px', color: 'var(--rose)' }}>{part.slice(1, -1)}</code>;
     }
     if (part.startsWith('[[') && part.endsWith(']]')) {
-      return <span key={idx} style={{ color: '#ff6b35', textDecoration: 'underline', fontWeight: 'bold' }}>{part.slice(2, -2)}</span>;
+      return <span key={idx} style={{ color: 'var(--orange-hot)', textDecoration: 'underline', fontWeight: 'bold' }}>{part.slice(2, -2)}</span>;
     }
     return part;
   });

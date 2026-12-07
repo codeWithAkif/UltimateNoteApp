@@ -49,7 +49,7 @@ export default function ProjectFolderRow({ project }: { project: string }) {
         <FolderOpen size={14} style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
         <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.5px', color: 'var(--text-muted)' }}>Proje klasörü</span>
         {dir ? (
-          <span title={dir} style={{ fontSize: '12px', color: bad ? '#ef4444' : 'var(--text-secondary)', overflowWrap: 'anywhere', minWidth: 0, flex: '1 1 120px' }}>
+          <span title={dir} style={{ fontSize: '12px', color: bad ? 'var(--danger-color)' : 'var(--text-secondary)', overflowWrap: 'anywhere', minWidth: 0, flex: '1 1 120px' }}>
             {info?.ok ? `${info.name}${info.branch ? ` · dal: ${info.branch}` : ''}` : dir}
           </span>
         ) : (
@@ -66,9 +66,9 @@ export default function ProjectFolderRow({ project }: { project: string }) {
         )}
       </div>
       {dir && <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '3px', overflowWrap: 'anywhere' }}>{dir}</div>}
-      {bad && <div style={{ fontSize: '11.5px', color: '#ef4444', marginTop: '4px' }}>{info?.error}</div>}
+      {bad && <div style={{ fontSize: '11.5px', color: 'var(--danger-color)', marginTop: '4px' }}>{info?.error}</div>}
       {info?.ok && info.warning && (
-        <div style={{ fontSize: '11.5px', color: '#f59e0b', marginTop: '4px', display: 'flex', gap: '5px', alignItems: 'flex-start' }}>
+        <div style={{ fontSize: '11.5px', color: 'var(--warning-color)', marginTop: '4px', display: 'flex', gap: '5px', alignItems: 'flex-start' }}>
           <AlertTriangle size={13} style={{ flexShrink: 0, marginTop: '1px' }} /><span>{info.warning}</span>
         </div>
       )}
@@ -78,7 +78,7 @@ export default function ProjectFolderRow({ project }: { project: string }) {
           Kart "Devam Ediyor"a geçince "Claude başlasın mı?" diye sor
         </label>
       )}
-      {error && <div style={{ fontSize: '11.5px', color: '#ef4444', marginTop: '4px', overflowWrap: 'anywhere' }}>{error}</div>}
+      {error && <div style={{ fontSize: '11.5px', color: 'var(--danger-color)', marginTop: '4px', overflowWrap: 'anywhere' }}>{error}</div>}
     </div>
   );
 }

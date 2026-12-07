@@ -191,7 +191,7 @@ export default function TripPlannerPanel({ fileContents, onSaveNote, onOpenNote 
               {weatherState === 'none' && 'Hava durumu alınamadı, mevsime göre devam edilecek.'}
               {weatherState === 'ok' && (pickedDays.length === 0
                 ? 'Yukarıda "Ne zaman?" seçince o günün hava tahmini burada görünür.'
-                : pickedDays.map(d => <div key={d.date} style={{ color: outdoorFriendly(d) ? '#22c55e' : '#eab308' }}>{weatherLine(d)}</div>))}
+                : pickedDays.map(d => <div key={d.date} style={{ color: outdoorFriendly(d) ? 'var(--green)' : 'var(--yellow)' }}>{weatherLine(d)}</div>))}
             </div>
           )}
 
@@ -258,7 +258,7 @@ export default function TripPlannerPanel({ fileContents, onSaveNote, onOpenNote 
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '12px' }}>
                 {stops.length > 0 && (
-                  <a href={mapsRouteUrl(stops, location, travelModeOf(answers))} target="_blank" rel="noopener noreferrer" style={{ ...btn, background: 'var(--accent-glow)', color: 'var(--accent-color)', border: '1px solid rgba(168, 85, 247, 0.3)' }}>
+                  <a href={mapsRouteUrl(stops, location, travelModeOf(answers))} target="_blank" rel="noopener noreferrer" style={{ ...btn, background: 'var(--accent-glow)', color: 'var(--accent-color)', border: '1px solid rgba(var(--purple-rgb), 0.3)' }}>
                     <Route size={13} /> Tüm rotayı haritada aç
                   </a>
                 )}
@@ -279,7 +279,7 @@ export default function TripPlannerPanel({ fileContents, onSaveNote, onOpenNote 
       )}
 
       {busy && <AiWorking text={step === 'suggestions' ? 'Rota hazırlanıyor, yerler ve saatler kontrol ediliyor…' : 'Öneriler hazırlanıyor, hava ve tercihleriniz değerlendiriliyor…'} />}
-      {error && <div style={{ marginTop: '12px', fontSize: '12.5px', color: '#ef4444', overflowWrap: 'anywhere', whiteSpace: 'pre-wrap' }}>{error}</div>}
+      {error && <div style={{ marginTop: '12px', fontSize: '12.5px', color: 'var(--danger-color)', overflowWrap: 'anywhere', whiteSpace: 'pre-wrap' }}>{error}</div>}
     </div>
   );
 }

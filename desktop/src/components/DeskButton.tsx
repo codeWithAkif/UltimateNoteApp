@@ -11,7 +11,7 @@ export default function DeskButton({ path, kind = 'note', compact = false, style
     <button type="button" onClick={(e) => { e.stopPropagation(); toggleDesk(path, kind); }} disabled={full}
       title={on ? 'Çalışma masasından çıkar' : full ? `Masa dolu (en fazla ${DESK_MAX} öğe)` : 'Çalışma masasına al (Ctrl+Shift+M ile masayı açın)'}
       aria-label={on ? 'Masadan çıkar' : 'Masaya al'}
-      style={{ display: 'inline-flex', alignItems: 'center', gap: 5, cursor: full ? 'default' : 'pointer', padding: compact ? '3px 7px' : '5px 10px', fontSize: 12, borderRadius: 8, border: '1px solid var(--border-color, #8884)', background: on ? 'var(--accent, #6366f1)' : 'transparent', color: on ? '#fff' : 'inherit', opacity: full ? 0.5 : 1, ...style }}>
+      style={{ display: 'inline-flex', alignItems: 'center', gap: 5, cursor: full ? 'default' : 'pointer', padding: compact ? '3px 7px' : '5px 10px', fontSize: 12, borderRadius: 8, border: '1px solid var(--border-color, #8884)', background: on ? 'var(--accent, var(--accent-color))' : 'transparent', color: on ? 'var(--on-accent)' : 'inherit', opacity: full ? 0.5 : 1, ...style }}>
       {on ? <Check size={13} /> : <LayoutGrid size={13} />}{compact ? null : <span>{on ? 'Masada' : 'Masaya al'}</span>}
     </button>
   );

@@ -129,7 +129,7 @@ export default function MeetingTranscriptPanel({ source: initial, fileContents, 
             </div>
           )}
           <input ref={fileInput} type="file" accept=".vtt" style={{ display: 'none' }} onChange={(e) => { const f = e.target.files?.[0]; if (f) load(f); e.target.value = ''; }} />
-          {state === 'error' && <div style={{ marginTop: '10px', fontSize: '12.5px', color: '#ef4444', overflowWrap: 'anywhere' }}>{error}</div>}
+          {state === 'error' && <div style={{ marginTop: '10px', fontSize: '12.5px', color: 'var(--danger-color)', overflowWrap: 'anywhere' }}>{error}</div>}
         </div>
       ) : (
         <div>
@@ -138,7 +138,7 @@ export default function MeetingTranscriptPanel({ source: initial, fileContents, 
           <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '6px', lineHeight: 1.5, overflowWrap: 'anywhere' }}>
             {parsed && parsed.turns.length > 0
               ? <>Süre {fmtClock(parsed.durationSec)} · {parsed.turns.length} konuşma · Katılımcılar: {parsed.speakers.map(s => s.name).join(', ')}</>
-              : <span style={{ color: '#eab308' }}>Bu dosyada okunabilir konuşma bulunamadı.</span>}
+              : <span style={{ color: 'var(--yellow)' }}>Bu dosyada okunabilir konuşma bulunamadı.</span>}
             <br />Onay verince bu metin Gemini'ye gönderilir.
           </div>
 
@@ -148,7 +148,7 @@ export default function MeetingTranscriptPanel({ source: initial, fileContents, 
                 type="button"
                 disabled={!parsed || parsed.turns.length === 0 || state === 'loading'}
                 onClick={run}
-                style={{ ...btn, background: 'var(--accent-color)', color: '#fff', border: 'none', opacity: parsed && parsed.turns.length && state !== 'loading' ? 1 : 0.5 }}
+                style={{ ...btn, background: 'var(--accent-color)', color: 'var(--on-accent)', border: 'none', opacity: parsed && parsed.turns.length && state !== 'loading' ? 1 : 0.5 }}
               >
                 <Sparkles size={13} /> {state === 'loading' ? 'Hazırlanıyor…' : summary ? 'Yeniden üret' : 'Özet ve görevleri çıkar'}
               </button>
@@ -157,9 +157,9 @@ export default function MeetingTranscriptPanel({ source: initial, fileContents, 
           )}
 
           {state === 'loading' && <AiWorking text="Özet, kararlar ve görevler hazırlanıyor…" />}
-          {state === 'error' && <div style={{ marginTop: '12px', fontSize: '12.5px', color: '#ef4444', overflowWrap: 'anywhere' }}>{error}</div>}
+          {state === 'error' && <div style={{ marginTop: '12px', fontSize: '12.5px', color: 'var(--danger-color)', overflowWrap: 'anywhere' }}>{error}</div>}
           {state === 'saved' && (
-            <div style={{ marginTop: '14px', fontSize: '12.5px', color: '#22c55e', overflowWrap: 'anywhere' }}>
+            <div style={{ marginTop: '14px', fontSize: '12.5px', color: 'var(--green)', overflowWrap: 'anywhere' }}>
               Kaydedildi: {savedPath} ({chosenTasks.length} görev eklendi)
               {onDone && <div style={{ marginTop: '10px' }}><button type="button" style={btn} onClick={onDone}>Kapat</button></div>}
             </div>
@@ -226,7 +226,7 @@ export function MeetingTranscriptModal({ source, fileContents, clientsFolder, on
   return createPortal(
     <div style={overlayStyle} onClick={onClose}>
       <div
-        style={{ width: 'min(560px, 100%)', maxHeight: '88vh', overflowY: 'auto', boxSizing: 'border-box', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '12px', padding: '18px', boxShadow: '0 20px 40px rgba(0,0,0,0.5)', color: 'var(--text-primary)' }}
+        style={{ width: 'min(560px, 100%)', maxHeight: '88vh', overflowY: 'auto', boxSizing: 'border-box', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '12px', padding: '18px', boxShadow: '0 20px 40px rgba(var(--sh-rgb), 0.5)', color: 'var(--text-primary)' }}
         onClick={(e) => e.stopPropagation()}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '6px' }}>

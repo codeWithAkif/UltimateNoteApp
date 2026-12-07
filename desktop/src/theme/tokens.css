@@ -1,0 +1,103 @@
+/* Ortak renk değişkenleri (tema sistemi temeli).
+   Kural: bileşenler ve stiller HAM renk (#fff, rgba(255,255,255,.08) …) yazmaz; aşağıdaki anlamlı değişkenleri kullanır. Böylece tema (koyu/açık/Cyberpunk…) tek yerden değişir.
+   Varsayılan (koyu) değerler, eski ham renklerin BİREBİR aynısıdır: koyu temada görünüm değişmez. Açık değerler `.light-theme` altındadır.
+
+   Saydam katmanlar kanal değişkeniyle yazılır:  rgba(var(--ov-rgb), .08)  (ov = yüzeyin üstüne bindirilen yıkama: koyuda beyaz, açıkta koyu mürekkep). */
+
+:root {
+  /* --- Saydam katman kanalları (R, G, B) --- */
+  --ov-rgb: 255, 255, 255;      /* hover/cam/ince çizgi yıkamaları */
+  --sh-rgb: 0, 0, 0;            /* gölge ve karartma (modal arkası) */
+  --ink-rgb: 15, 23, 42;        /* koyu lacivert yüzey yıkamaları */
+  --accent-rgb: 99, 102, 241;   /* --accent-color'ın kanalları */
+  --danger-rgb: 239, 68, 68;
+  --success-rgb: 16, 185, 129;
+  --warning-rgb: 245, 158, 11;
+  --green-rgb: 34, 197, 94;
+  --blue-rgb: 59, 130, 246;
+  --orange-rgb: 249, 115, 22;
+  --yellow-rgb: 234, 179, 8;
+  --cyan-rgb: 6, 182, 212;
+  --violet-rgb: 139, 92, 246;
+  --purple-rgb: 168, 85, 247;
+  --neon-rgb: 0, 200, 255;      /* Jarvis / sahne vurgusu */
+
+  /* --- Anlamlı düz renkler (accent/danger/success/warning --accent-color vb. zaten yukarıda tanımlı) --- */
+  --green: #22c55e;
+  --blue: #3b82f6;
+  --orange: #f97316;
+  --yellow: #eab308;
+  --cyan: #06b6d4;
+  --violet: #8b5cf6;
+  --purple: #a855f7;
+  --accent-soft: #818cf8;       /* vurgunun açık tonu (koyu zeminde okunur) */
+  --accent-softer: #a5b4fc;
+  --danger-soft: #f87171;
+  --success-soft: #34d399;
+
+  --green-soft-rgb: 74, 222, 128;
+  --cyan-soft-rgb: 34, 211, 238;
+  --amber-rgb: 251, 191, 36;
+  --surface-deep-rgb: 20, 20, 25;
+  --bg-secondary-rgb: 24, 24, 27;
+
+  /* --- Koyu yüzey kademeleri (ham #1c1c24 / #141419 yerine) ve ek tonlar --- */
+  --surface-input: #1c1c24;     /* seçim kutusu, giriş alanı zemini */
+  --surface-deep: #141419;      /* en koyu panel */
+  --text-body: #e1e1e6;
+  --text-faint: #cbd5e1;
+  --green-soft: #4ade80;
+  --cyan-soft: #22d3ee;
+  --amber: #fbbf24;
+  --green-alt: #4caf50;
+  --orange-hot: #ff6b35;
+  --orange-deep: #ea580c;
+  --rose: #f43f5e;
+  --purple-soft: #c084fc;
+  --blue-soft: #60a5fa;
+  --success-deep: #059669;
+  --green-deep: #16a34a;
+  --danger-softer: #fca5a5;
+  --green-softer: #86efac;
+  --violet-soft: #a78bfa;
+
+  /* --- Metin kademeleri (ham #fff / slate tonları yerine) --- */
+  --text-strong: #ffffff;       /* en güçlü metin: koyuda beyaz, açıkta koyu mürekkep */
+  --text-strong-2: #e2e8f0;
+  --text-soft: #94a3b8;
+  --text-dim: #64748b;
+  --on-accent: #ffffff;         /* renkli düğme/rozet üzerindeki metin: her temada açık */
+}
+
+.light-theme {
+  --ov-rgb: 15, 23, 42;
+  --sh-rgb: 15, 23, 42;
+  --ink-rgb: 241, 245, 249;
+  --accent-rgb: 79, 70, 229;
+
+  --accent-soft: #6366f1;
+  --accent-softer: #4f46e5;
+  --danger-soft: #dc2626;
+  --success-soft: #059669;
+
+  --surface-input: #ffffff;
+  --surface-deep: #f1f5f9;
+  --surface-deep-rgb: 241, 245, 249;
+  --bg-secondary-rgb: 255, 255, 255;
+  --text-body: #1e293b;
+  --text-faint: #475569;
+  --green-soft: #16a34a;
+  --cyan-soft: #0891b2;
+  --green-softer: #15803d;
+  --purple-soft: #9333ea;
+  --blue-soft: #2563eb;
+  --violet-soft: #7c3aed;
+  --danger-softer: #b91c1c;
+  --amber: #d97706;
+
+  --text-strong: #0f172a;
+  --text-strong-2: #1e293b;
+  --text-soft: #475569;
+  --text-dim: #64748b;
+  --on-accent: #ffffff;
+}

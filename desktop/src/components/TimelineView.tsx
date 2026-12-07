@@ -313,14 +313,14 @@ export default function TimelineView({
           )}
           
           {/* Tab Navigation */}
-          <div style={{ display: 'flex', background: 'rgba(255, 255, 255, 0.03)', padding: '4px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.06)', gap: '4px' }}>
+          <div style={{ display: 'flex', background: 'rgba(var(--ov-rgb), 0.03)', padding: '4px', borderRadius: '8px', border: '1px solid rgba(var(--ov-rgb), 0.06)', gap: '4px' }}>
             <button
               onClick={() => setActiveViewTab('timeline')}
               style={{
                 padding: '6px 12px',
                 borderRadius: '6px',
                 background: activeViewTab === 'timeline' ? 'var(--accent-color)' : 'transparent',
-                color: '#fff',
+                color: 'var(--on-accent)',
                 border: 'none',
                 cursor: 'pointer',
                 fontSize: '12px',
@@ -336,7 +336,7 @@ export default function TimelineView({
                 padding: '6px 12px',
                 borderRadius: '6px',
                 background: activeViewTab === 'graph' ? 'var(--accent-color)' : 'transparent',
-                color: '#fff',
+                color: 'var(--on-accent)',
                 border: 'none',
                 cursor: 'pointer',
                 fontSize: '12px',
@@ -362,10 +362,10 @@ export default function TimelineView({
                 minWidth: '240px',
                 maxWidth: '400px',
                 padding: '8px 12px',
-                background: 'rgba(0,0,0,0.2)',
+                background: 'rgba(var(--sh-rgb), 0.2)',
                 border: '1px solid var(--border-color)',
                 borderRadius: '8px',
-                color: '#fff',
+                color: 'var(--text-strong)',
                 fontSize: '13px',
                 outline: 'none'
               }}

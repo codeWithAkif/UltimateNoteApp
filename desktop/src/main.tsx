@@ -14,6 +14,8 @@ import { Buffer } from 'buffer';
 };
 
 import App from './App';
+import { initTheme } from './theme/themeStore';
+initTheme(); // seçili temayı ilk çizimden önce uygula (yanıp sönme olmasın)
 import './style.css';
 import { installDevDemo } from './devDemo';
 
@@ -52,14 +54,14 @@ class ErrorBoundary extends Component<Props, State> {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#121214',
-          color: '#e1e1e6',
+          background: 'var(--bg-primary)',
+          color: 'var(--text-body)',
           fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
           padding: '20px',
           textAlign: 'center',
           boxSizing: 'border-box'
         }}>
-          <h2 style={{ color: '#ef4444', marginBottom: '10px', fontSize: '20px', fontWeight: '700' }}>⚠️ Bir Şeyler Yanlış Gitti</h2>
+          <h2 style={{ color: 'var(--danger-color)', marginBottom: '10px', fontSize: '20px', fontWeight: '700' }}>⚠️ Bir Şeyler Yanlış Gitti</h2>
           <p style={{ color: '#a0a0b2', fontSize: '13px', maxWidth: '420px', marginBottom: '24px', lineHeight: '1.6' }}>
             Uygulama yüklenirken veya çalışırken kritik bir hata oluştu. Ayarları sıfırlayarak kurtarmayı deneyebilirsiniz.
           </p>
@@ -70,8 +72,8 @@ class ErrorBoundary extends Component<Props, State> {
                 window.location.reload();
               }}
               style={{
-                background: '#ef4444',
-                color: '#fff',
+                background: 'var(--danger-color)',
+                color: 'var(--on-accent)',
                 border: 'none',
                 padding: '10px 20px',
                 borderRadius: '8px',
@@ -86,8 +88,8 @@ class ErrorBoundary extends Component<Props, State> {
             <button 
               onClick={() => window.location.reload()}
               style={{
-                background: '#2d2d34',
-                color: '#fff',
+                background: 'var(--bg-hover)',
+                color: 'var(--text-strong)',
                 border: 'none',
                 padding: '10px 20px',
                 borderRadius: '8px',
@@ -105,7 +107,7 @@ class ErrorBoundary extends Component<Props, State> {
               marginTop: '32px',
               padding: '14px',
               background: '#1a1a1e',
-              border: '1px solid #2d2d34',
+              border: '1px solid var(--bg-hover)',
               borderRadius: '8px',
               fontSize: '11px',
               fontFamily: 'monospace',
@@ -113,7 +115,7 @@ class ErrorBoundary extends Component<Props, State> {
               maxWidth: '80vw',
               maxHeight: '200px',
               overflow: 'auto',
-              color: '#f43f5e',
+              color: 'var(--rose)',
               whiteSpace: 'pre-wrap',
               wordBreak: 'break-all'
             }}>

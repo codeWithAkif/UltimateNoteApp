@@ -69,7 +69,7 @@ function CardBody({ body }: { body: Card['body'] }) {
         <div key={j} style={{ fontSize: '12px', lineHeight: 1.5, color: 'var(--text-secondary)', paddingLeft: b.depth ? '14px' : 0, overflowWrap: 'anywhere' }}>{plain(b.text)}</div>
       ))}
       {body.length > 4 && (
-        <button type="button" onClick={() => setAll(!all)} style={{ alignSelf: 'flex-start', background: 'none', border: 'none', padding: '2px 0', color: 'var(--accent-color, #6366f1)', fontSize: '11.5px', cursor: 'pointer', fontFamily: 'inherit' }}>
+        <button type="button" onClick={() => setAll(!all)} style={{ alignSelf: 'flex-start', background: 'none', border: 'none', padding: '2px 0', color: 'var(--accent-color, var(--accent-color))', fontSize: '11.5px', cursor: 'pointer', fontFamily: 'inherit' }}>
           {all ? 'Daha az göster' : `+${body.length - 4} satır daha`}
         </button>
       )}
@@ -88,7 +88,7 @@ export default function DayNoteCards({ content, clientBySlug, query }: { content
     <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '4px 2px 10px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', fontSize: '12px', color: 'var(--text-secondary)' }}>
         {parsed.heading && <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>{parsed.heading}</span>}
-        {parsed.cards.length > 0 && <span style={{ background: 'rgba(34,197,94,0.14)', color: '#22c55e', borderRadius: '999px', padding: '1px 8px', fontSize: '11px' }}>{done}/{parsed.cards.length} bitti</span>}
+        {parsed.cards.length > 0 && <span style={{ background: 'rgba(var(--green-rgb), 0.14)', color: 'var(--green)', borderRadius: '999px', padding: '1px 8px', fontSize: '11px' }}>{done}/{parsed.cards.length} bitti</span>}
       </div>
       {cards.length === 0 && free.length === 0 && (
         <div style={{ color: 'var(--text-muted)', fontSize: '12px', padding: '14px 4px' }}>{q ? 'Eşleşen kayıt yok.' : 'Bu günde henüz kayıt yok. "Metin" kipinde yazmaya başlayın.'}</div>
@@ -99,9 +99,9 @@ export default function DayNoteCards({ content, clientBySlug, query }: { content
         const isDone = c.status === 'x';
         const t = timeText(c);
         return (
-          <div key={i} style={{ border: '1px solid var(--border-color)', borderLeft: `3px solid ${accent}`, borderRadius: '8px', padding: '8px 10px', background: 'rgba(255,255,255,0.02)' }}>
+          <div key={i} style={{ border: '1px solid var(--border-color)', borderLeft: `3px solid ${accent}`, borderRadius: '8px', padding: '8px 10px', background: 'rgba(var(--ov-rgb), 0.02)' }}>
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
-              <span style={{ marginTop: '2px', color: isDone ? '#22c55e' : c.status === '/' ? '#f59e0b' : 'var(--text-muted)', flex: 'none' }}>
+              <span style={{ marginTop: '2px', color: isDone ? 'var(--green)' : c.status === '/' ? 'var(--warning-color)' : 'var(--text-muted)', flex: 'none' }}>
                 {isDone ? <Check size={14} /> : c.status === '/' ? <CircleDot size={14} /> : <Circle size={14} />}
               </span>
               <div style={{ minWidth: 0, flex: 1 }}>

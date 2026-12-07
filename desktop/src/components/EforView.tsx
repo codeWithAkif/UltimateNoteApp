@@ -371,8 +371,8 @@ export default function EforView({ notes, fileContents, projectNames }: EforView
                   title="Süreyi (hh:mm) kopyala"
                   style={{
                     flexShrink: 0, display: 'flex', alignItems: 'center', gap: '5px',
-                    padding: '6px 12px', background: copiedKey === durKey ? '#22c55e' : 'var(--accent-color)',
-                    border: 'none', borderRadius: '5px', fontSize: '12px', fontWeight: 700, color: '#fff',
+                    padding: '6px 12px', background: copiedKey === durKey ? 'var(--green)' : 'var(--accent-color)',
+                    border: 'none', borderRadius: '5px', fontSize: '12px', fontWeight: 700, color: 'var(--on-accent)',
                     cursor: 'pointer', fontFamily: 'monospace', minWidth: '64px', justifyContent: 'center'
                   }}
                 >
@@ -406,7 +406,7 @@ export default function EforView({ notes, fileContents, projectNames }: EforView
               style={{
                 padding: '6px 12px', borderRadius: '6px', border: 'none', cursor: 'pointer', fontSize: '12px', fontWeight: 600,
                 background: viewMode === 'day' ? 'var(--accent-color)' : 'transparent',
-                color: viewMode === 'day' ? '#fff' : 'var(--text-secondary)'
+                color: viewMode === 'day' ? 'var(--on-accent)' : 'var(--text-secondary)'
               }}
             >
               Günlük
@@ -417,7 +417,7 @@ export default function EforView({ notes, fileContents, projectNames }: EforView
               style={{
                 padding: '6px 12px', borderRadius: '6px', border: 'none', cursor: 'pointer', fontSize: '12px', fontWeight: 600,
                 background: viewMode === 'week' ? 'var(--accent-color)' : 'transparent',
-                color: viewMode === 'week' ? '#fff' : 'var(--text-secondary)'
+                color: viewMode === 'week' ? 'var(--on-accent)' : 'var(--text-secondary)'
               }}
             >
               Haftalık
@@ -544,10 +544,10 @@ export default function EforView({ notes, fileContents, projectNames }: EforView
                                   title="Süreyi (hh:mm) kopyala"
                                   style={{
                                     display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '5px 8px',
-                                    background: copiedKey === durKey ? '#22c55e' : 'var(--bg-tertiary)',
+                                    background: copiedKey === durKey ? 'var(--green)' : 'var(--bg-tertiary)',
                                     border: '1px solid var(--border-color)', borderRadius: '5px',
                                     fontSize: '11.5px', fontWeight: 700, fontFamily: 'monospace',
-                                    color: copiedKey === durKey ? '#fff' : 'var(--text-primary)', cursor: 'pointer'
+                                    color: copiedKey === durKey ? 'var(--on-accent)' : 'var(--text-primary)', cursor: 'pointer'
                                   }}
                                 >
                                   {copiedKey === durKey ? <Check size={11} /> : <Clock size={11} />}
@@ -559,9 +559,9 @@ export default function EforView({ notes, fileContents, projectNames }: EforView
                                   title="Açıklamayı kopyala"
                                   style={{
                                     display: 'inline-flex', alignItems: 'center', padding: '5px 6px',
-                                    background: copiedKey === descKey ? '#22c55e' : 'var(--bg-tertiary)',
+                                    background: copiedKey === descKey ? 'var(--green)' : 'var(--bg-tertiary)',
                                     border: '1px solid var(--border-color)', borderRadius: '5px',
-                                    color: copiedKey === descKey ? '#fff' : 'var(--text-secondary)', cursor: 'pointer'
+                                    color: copiedKey === descKey ? 'var(--on-accent)' : 'var(--text-secondary)', cursor: 'pointer'
                                   }}
                                 >
                                   {copiedKey === descKey ? <Check size={11} /> : <Copy size={11} />}
@@ -642,10 +642,10 @@ export default function EforView({ notes, fileContents, projectNames }: EforView
                                     title="Süreyi (hh:mm) kopyala"
                                     style={{
                                       display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '4px 7px',
-                                      background: copiedKey === durKey ? '#22c55e' : 'var(--bg-tertiary)',
+                                      background: copiedKey === durKey ? 'var(--green)' : 'var(--bg-tertiary)',
                                       border: '1px solid var(--border-color)', borderRadius: '5px',
                                       fontSize: '11px', fontWeight: 700, fontFamily: 'monospace',
-                                      color: copiedKey === durKey ? '#fff' : 'var(--text-primary)', cursor: 'pointer'
+                                      color: copiedKey === durKey ? 'var(--on-accent)' : 'var(--text-primary)', cursor: 'pointer'
                                     }}
                                   >
                                     {copiedKey === durKey ? <Check size={10} /> : null}

@@ -671,30 +671,30 @@ export default function GraphView({
           zIndex: 10, 
           display: 'flex', 
           gap: '6px', 
-          background: 'rgba(15, 23, 42, 0.8)', 
+          background: 'rgba(var(--ink-rgb), 0.8)', 
           backdropFilter: 'blur(8px)', 
-          border: '1px solid rgba(255,255,255,0.08)', 
+          border: '1px solid rgba(var(--ov-rgb), 0.08)', 
           borderRadius: '8px', 
           padding: '6px' 
         }}
       >
         <button 
           onClick={() => setZoom(z => Math.min(z * 1.2, 5))}
-          style={{ width: '28px', height: '28px', background: 'transparent', border: 'none', color: '#fff', fontSize: '16px', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+          style={{ width: '28px', height: '28px', background: 'transparent', border: 'none', color: 'var(--text-strong)', fontSize: '16px', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           title="Yakınlaştır"
         >
           ＋
         </button>
         <button 
           onClick={() => setZoom(z => Math.max(z * 0.8, 0.15))}
-          style={{ width: '28px', height: '28px', background: 'transparent', border: 'none', color: '#fff', fontSize: '16px', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+          style={{ width: '28px', height: '28px', background: 'transparent', border: 'none', color: 'var(--text-strong)', fontSize: '16px', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           title="Uzaklaştır"
         >
           －
         </button>
         <button 
           onClick={() => { setZoom(1); setPan({ x: 0, y: 0 }); }}
-          style={{ width: '28px', height: '28px', background: 'transparent', border: 'none', color: '#fff', fontSize: '11px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+          style={{ width: '28px', height: '28px', background: 'transparent', border: 'none', color: 'var(--text-strong)', fontSize: '11px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           title="Sıfırla"
         >
           🏠
@@ -710,15 +710,15 @@ export default function GraphView({
             top: '12px',
             right: '12px',
             width: '280px',
-            background: 'rgba(15, 23, 42, 0.85)',
+            background: 'rgba(var(--ink-rgb), 0.85)',
             backdropFilter: 'blur(16px)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            border: '1px solid rgba(var(--ov-rgb), 0.08)',
             borderRadius: '8px',
-            color: '#e2e8f0',
+            color: 'var(--text-strong-2)',
             fontFamily: 'sans-serif',
             fontSize: '12px',
             zIndex: 100,
-            boxShadow: '0 10px 25px rgba(0,0,0,0.5)',
+            boxShadow: '0 10px 25px rgba(var(--sh-rgb), 0.5)',
             overflow: 'hidden',
             display: 'flex',
             flexDirection: 'column',
@@ -729,7 +729,7 @@ export default function GraphView({
           <div 
             style={{ 
               padding: '12px 14px', 
-              borderBottom: '1px solid rgba(255, 255, 255, 0.08)', 
+              borderBottom: '1px solid rgba(var(--ov-rgb), 0.08)', 
               display: 'flex', 
               justifyContent: 'space-between', 
               alignItems: 'center',
@@ -752,14 +752,14 @@ export default function GraphView({
                   setGravity(0.006);
                   setLinkLength(100);
                 }}
-                style={{ background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.4)', cursor: 'pointer', fontSize: '13px', padding: 0 }}
+                style={{ background: 'transparent', border: 'none', color: 'rgba(var(--ov-rgb), 0.4)', cursor: 'pointer', fontSize: '13px', padding: 0 }}
                 title="Ayarları Sıfırla"
               >
                 🔄
               </button>
               <button 
                 onClick={() => setIsPanelOpen(false)}
-                style={{ background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.4)', cursor: 'pointer', fontSize: '14px', padding: 0 }}
+                style={{ background: 'transparent', border: 'none', color: 'rgba(var(--ov-rgb), 0.4)', cursor: 'pointer', fontSize: '14px', padding: 0 }}
                 title="Kapat"
               >
                 ✕
@@ -776,22 +776,22 @@ export default function GraphView({
                 onClick={() => setActiveAccordion(activeAccordion === 'filters' ? null : 'filters')}
                 style={{ 
                   padding: '10px 14px', 
-                  borderBottom: '1px solid rgba(255, 255, 255, 0.05)', 
+                  borderBottom: '1px solid rgba(var(--ov-rgb), 0.05)', 
                   display: 'flex', 
                   justifyContent: 'space-between', 
                   alignItems: 'center', 
                   cursor: 'pointer',
                   fontWeight: 500,
-                  background: activeAccordion === 'filters' ? 'rgba(255,255,255,0.02)' : 'transparent'
+                  background: activeAccordion === 'filters' ? 'rgba(var(--ov-rgb), 0.02)' : 'transparent'
                 }}
               >
                 <span>Filtreler</span>
                 <span>{activeAccordion === 'filters' ? '▼' : '▶'}</span>
               </div>
               {activeAccordion === 'filters' && (
-                <div style={{ padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: '10px', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
+                <div style={{ padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: '10px', borderBottom: '1px solid rgba(var(--ov-rgb), 0.05)' }}>
                   <div>
-                    <label style={{ display: 'block', marginBottom: '4px', fontSize: '11px', color: 'rgba(255,255,255,0.4)' }}>Not Ara</label>
+                    <label style={{ display: 'block', marginBottom: '4px', fontSize: '11px', color: 'rgba(var(--ov-rgb), 0.4)' }}>Not Ara</label>
                     <input
                       type="text"
                       placeholder="Not adını yazın..."
@@ -800,10 +800,10 @@ export default function GraphView({
                       style={{
                         width: '100%',
                         padding: '6px 10px',
-                        background: 'rgba(0,0,0,0.3)',
-                        border: '1px solid rgba(255, 255, 255, 0.1)',
+                        background: 'rgba(var(--sh-rgb), 0.3)',
+                        border: '1px solid rgba(var(--ov-rgb), 0.1)',
                         borderRadius: '4px',
-                        color: '#fff',
+                        color: 'var(--text-strong)',
                         fontSize: '11px',
                         outline: 'none'
                       }}
@@ -828,21 +828,21 @@ export default function GraphView({
                 onClick={() => setActiveAccordion(activeAccordion === 'groups' ? null : 'groups')}
                 style={{ 
                   padding: '10px 14px', 
-                  borderBottom: '1px solid rgba(255, 255, 255, 0.05)', 
+                  borderBottom: '1px solid rgba(var(--ov-rgb), 0.05)', 
                   display: 'flex', 
                   justifyContent: 'space-between', 
                   alignItems: 'center', 
                   cursor: 'pointer',
                   fontWeight: 500,
-                  background: activeAccordion === 'groups' ? 'rgba(255,255,255,0.02)' : 'transparent'
+                  background: activeAccordion === 'groups' ? 'rgba(var(--ov-rgb), 0.02)' : 'transparent'
                 }}
               >
                 <span>Gruplar (Klasörler)</span>
                 <span>{activeAccordion === 'groups' ? '▼' : '▶'}</span>
               </div>
               {activeAccordion === 'groups' && (
-                <div style={{ padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: '8px', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
-                  <div style={{ fontSize: '10.5px', color: 'rgba(255,255,255,0.4)', marginBottom: '4px' }}>
+                <div style={{ padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: '8px', borderBottom: '1px solid rgba(var(--ov-rgb), 0.05)' }}>
+                  <div style={{ fontSize: '10.5px', color: 'rgba(var(--ov-rgb), 0.4)', marginBottom: '4px' }}>
                     Sol menüde klasörlere atadığınız özel renkler grafiğe yansır:
                   </div>
                   {(() => {
@@ -852,7 +852,7 @@ export default function GraphView({
                     }).filter(Boolean)));
 
                     if (folderNames.length === 0) {
-                      return <div style={{ fontStyle: 'italic', color: 'rgba(255,255,255,0.4)' }}>Aktif klasör bulunamadı.</div>;
+                      return <div style={{ fontStyle: 'italic', color: 'rgba(var(--ov-rgb), 0.4)' }}>Aktif klasör bulunamadı.</div>;
                     }
 
                     return folderNames.map(f => {
@@ -866,12 +866,12 @@ export default function GraphView({
                                 width: '10px', 
                                 height: '10px', 
                                 borderRadius: '50%', 
-                                background: hasCustom || '#94a3b8',
+                                background: hasCustom || 'var(--text-soft)',
                                 display: 'inline-block',
                                 boxShadow: hasCustom ? `0 0 8px ${hasCustom}` : 'none'
                               }} 
                             />
-                            <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.4)' }}>
+                            <span style={{ fontSize: '10px', color: 'rgba(var(--ov-rgb), 0.4)' }}>
                               {hasCustom ? 'Özel Renk' : 'Varsayılan'}
                             </span>
                           </div>
@@ -889,20 +889,20 @@ export default function GraphView({
                 onClick={() => setActiveAccordion(activeAccordion === 'show' ? null : 'show')}
                 style={{ 
                   padding: '10px 14px', 
-                  borderBottom: '1px solid rgba(255, 255, 255, 0.05)', 
+                  borderBottom: '1px solid rgba(var(--ov-rgb), 0.05)', 
                   display: 'flex', 
                   justifyContent: 'space-between', 
                   alignItems: 'center', 
                   cursor: 'pointer',
                   fontWeight: 500,
-                  background: activeAccordion === 'show' ? 'rgba(255,255,255,0.02)' : 'transparent'
+                  background: activeAccordion === 'show' ? 'rgba(var(--ov-rgb), 0.02)' : 'transparent'
                 }}
               >
                 <span>Göster</span>
                 <span>{activeAccordion === 'show' ? '▼' : '▶'}</span>
               </div>
               {activeAccordion === 'show' && (
-                <div style={{ padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: '10px', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
+                <div style={{ padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: '10px', borderBottom: '1px solid rgba(var(--ov-rgb), 0.05)' }}>
                   <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
                     <input
                       type="checkbox"
@@ -931,22 +931,22 @@ export default function GraphView({
                 onClick={() => setActiveAccordion(activeAccordion === 'forces' ? null : 'forces')}
                 style={{ 
                   padding: '10px 14px', 
-                  borderBottom: '1px solid rgba(255, 255, 255, 0.05)', 
+                  borderBottom: '1px solid rgba(var(--ov-rgb), 0.05)', 
                   display: 'flex', 
                   justifyContent: 'space-between', 
                   alignItems: 'center', 
                   cursor: 'pointer',
                   fontWeight: 500,
-                  background: activeAccordion === 'forces' ? 'rgba(255,255,255,0.02)' : 'transparent'
+                  background: activeAccordion === 'forces' ? 'rgba(var(--ov-rgb), 0.02)' : 'transparent'
                 }}
               >
                 <span>Güçler (Fizik Motoru)</span>
                 <span>{activeAccordion === 'forces' ? '▼' : '▶'}</span>
               </div>
               {activeAccordion === 'forces' && (
-                <div style={{ padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: '12px', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
+                <div style={{ padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: '12px', borderBottom: '1px solid rgba(var(--ov-rgb), 0.05)' }}>
                   <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', marginBottom: '2px', color: 'rgba(255,255,255,0.4)' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', marginBottom: '2px', color: 'rgba(var(--ov-rgb), 0.4)' }}>
                       <span>İtme Gücü (Repulsion)</span>
                       <span>{repulsion}</span>
                     </div>
@@ -962,7 +962,7 @@ export default function GraphView({
                   </div>
                   
                   <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', marginBottom: '2px', color: 'rgba(255,255,255,0.4)' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', marginBottom: '2px', color: 'rgba(var(--ov-rgb), 0.4)' }}>
                       <span>Çekim Gücü (Attraction)</span>
                       <span>{attraction.toFixed(3)}</span>
                     </div>
@@ -978,7 +978,7 @@ export default function GraphView({
                   </div>
 
                   <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', marginBottom: '2px', color: 'rgba(255,255,255,0.4)' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', marginBottom: '2px', color: 'rgba(var(--ov-rgb), 0.4)' }}>
                       <span>Merkez Çekimi (Gravity)</span>
                       <span>{gravity.toFixed(3)}</span>
                     </div>
@@ -994,7 +994,7 @@ export default function GraphView({
                   </div>
 
                   <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', marginBottom: '2px', color: 'rgba(255,255,255,0.4)' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', marginBottom: '2px', color: 'rgba(var(--ov-rgb), 0.4)' }}>
                       <span>Bağlantı Mesafesi</span>
                       <span>{linkLength}px</span>
                     </div>
@@ -1024,16 +1024,16 @@ export default function GraphView({
             width: '36px',
             height: '36px',
             borderRadius: '50%',
-            background: 'rgba(15, 23, 42, 0.85)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
-            color: '#fff',
+            background: 'rgba(var(--ink-rgb), 0.85)',
+            border: '1px solid rgba(var(--ov-rgb), 0.08)',
+            color: 'var(--text-strong)',
             fontSize: '16px',
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             zIndex: 100,
-            boxShadow: '0 4px 10px rgba(0,0,0,0.3)',
+            boxShadow: '0 4px 10px rgba(var(--sh-rgb), 0.3)',
             transition: 'all 0.2s'
           }}
           title="Ayarları Aç"

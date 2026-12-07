@@ -44,7 +44,7 @@ export default function QuickSlotsSettings({ slots, onChange, projectNames, note
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-      <h3 style={{ margin: '4px 0 0 0', fontSize: '16px', color: '#fff' }}>Hızlı slotlar</h3>
+      <h3 style={{ margin: '4px 0 0 0', fontSize: '16px', color: 'var(--text-strong)' }}>Hızlı slotlar</h3>
       <p style={{ margin: 0, fontSize: '12px', color: 'var(--text-muted)' }}>
         Her slota belirli bir hedef atayın: şu proje şu görünümde, şu not, bugünün günlüğü ya da takvim. Uygulamanın herhangi bir
         yerindeyken (not yazarken de) Alt + rakam o hedefi açar. "Not" ve "Son açılan not" slotlarında Ctrl + Alt + rakam, notu sağda bölünmüş görünümde açar
@@ -56,7 +56,7 @@ export default function QuickSlotsSettings({ slots, onChange, projectNames, note
         return (
           <div key={i} style={cardStyle}>
             <div style={{ minWidth: '150px', flex: '1 1 150px' }}>
-              <div style={{ fontWeight: '600', color: t ? '#fff' : 'var(--text-muted)', overflowWrap: 'anywhere' }}>{describeTarget(t)}</div>
+              <div style={{ fontWeight: '600', color: t ? 'var(--text-strong)' : 'var(--text-muted)', overflowWrap: 'anywhere' }}>{describeTarget(t)}</div>
               <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Aksiyon: slot_{i + 1}</div>
             </div>
 
@@ -88,7 +88,7 @@ export default function QuickSlotsSettings({ slots, onChange, projectNames, note
                     style={{ ...fieldStyle, width: '260px' }}
                   />
                   <datalist id={`slot-notes-${i}`}>{notePaths.map(p => <option key={p} value={p} />)}</datalist>
-                  {t.path && !notePaths.includes(t.path) && <span style={{ fontSize: '11px', color: '#eab308' }}>Not bulunamadı</span>}
+                  {t.path && !notePaths.includes(t.path) && <span style={{ fontSize: '11px', color: 'var(--yellow)' }}>Not bulunamadı</span>}
                 </>
               )}
 

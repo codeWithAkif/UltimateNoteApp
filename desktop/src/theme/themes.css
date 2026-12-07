@@ -1,0 +1,127 @@
+/* Temalar. Her tema <html data-theme="id"> ile seçilir; koyu/açık mod ayrıca .light-theme sınıfıyla (mevcut düğme) gelir.
+   Her tema iki blok tanımlar: koyu (`:not(.light-theme)`) ve açık (`.light-theme`). "Mevcut tema" için blok yoktur: tokens.css ve style.css varsayılanları geçerlidir.
+   Yazı tipleri sistem yazı tipi yığınlarıdır (internetsiz çalışsın); özel font dosyaları paketlenince yığının başına eklenir. */
+
+/* ============================== Ember (sıcak koyu, turuncu vurgu) ============================== */
+html[data-theme="ember"]:not(.light-theme) {
+  --bg-primary: #1f1d19; --bg-secondary: #26231e; --bg-tertiary: #2e2a24; --bg-hover: #38342c;
+  --border-color: #3a362e; --border-focus: #4f493d;
+  --accent-color: #e8a65d; --accent-hover: #d4903f; --accent-rgb: 232, 166, 93; --accent-glow: rgba(232, 166, 93, 0.14);
+  --text-primary: #f1ece0; --text-secondary: #b8b09c; --text-muted: #9a9484; --text-body: #e6dfcf; --text-strong: #fffaf0; --text-strong-2: #efe7d6; --text-soft: #b0a892; --text-dim: #857f70;
+  --success-color: #7fc98a; --success-rgb: 127, 201, 138; --warning-color: #f2c14e; --warning-rgb: 242, 193, 78; --danger-color: #e5675d; --danger-rgb: 229, 103, 93;
+  --on-accent: #2b1a08;
+  --surface-input: #2b2822; --surface-deep: #191713; --surface-deep-rgb: 25, 23, 19; --bg-secondary-rgb: 38, 35, 30;
+  --ov-rgb: 255, 244, 220; --sh-rgb: 0, 0, 0;
+  --st-done: #7fc98a; --st-doing: #e8a65d; --st-todo: #8c8677; --st-wait: #a78bda;
+  --font-ui: Inter, "Segoe UI", system-ui, sans-serif; --font-heading: Inter, "Segoe UI", system-ui, sans-serif; --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+}
+html[data-theme="ember"].light-theme {
+  --bg-primary: #f7f3ea; --bg-secondary: #fffdf8; --bg-tertiary: #efe8d9; --bg-hover: #e8dfcc;
+  --border-color: #e0d6c2; --border-focus: #cdbf9f;
+  --accent-color: #c77a1e; --accent-hover: #a9650f; --accent-rgb: 199, 122, 30; --accent-glow: rgba(199, 122, 30, 0.1);
+  --text-primary: #2a251c; --text-secondary: #5f5848; --text-muted: #857a66; --text-body: #3a3326; --text-strong: #1b1710; --text-strong-2: #2a251c; --text-soft: #5f5848; --text-dim: #857a66;
+  --success-color: #3f9b57; --success-rgb: 63, 155, 87; --warning-color: #c98a00; --warning-rgb: 201, 138, 0; --danger-color: #c8473c; --danger-rgb: 200, 71, 60;
+  --on-accent: #ffffff;
+  --surface-input: #ffffff; --surface-deep: #efe8d9; --surface-deep-rgb: 239, 232, 217; --bg-secondary-rgb: 255, 253, 248;
+  --ov-rgb: 42, 37, 28; --sh-rgb: 42, 37, 28; --ink-rgb: 247, 243, 234;
+  --st-done: #3f9b57; --st-doing: #c77a1e; --st-todo: #857a66; --st-wait: #7d5fc0;
+  --font-ui: Inter, "Segoe UI", system-ui, sans-serif; --font-heading: Inter, "Segoe UI", system-ui, sans-serif; --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+}
+
+/* ============================== Cyberpunk (neon cyan + magenta) ============================== */
+html[data-theme="cyberpunk"]:not(.light-theme) {
+  --bg-primary: #0a0a12; --bg-secondary: #12121f; --bg-tertiary: #1a1a2e; --bg-hover: #24243d;
+  --border-color: #2a2a4a; --border-focus: #3a3a66;
+  --accent-color: #00f0ff; --accent-hover: #00c8d6; --accent-rgb: 0, 240, 255; --accent-glow: rgba(0, 240, 255, 0.14);
+  --text-primary: #e6f7ff; --text-secondary: #9fb4d6; --text-muted: #7f8fb0; --text-body: #d8ecff; --text-strong: #ffffff; --text-strong-2: #e6f7ff; --text-soft: #9fb4d6; --text-dim: #6b7aa0;
+  --success-color: #05ffa1; --success-rgb: 5, 255, 161; --warning-color: #fcee0a; --warning-rgb: 252, 238, 10; --danger-color: #ff2a6d; --danger-rgb: 255, 42, 109;
+  --on-accent: #04141a;
+  --surface-input: #15152a; --surface-deep: #07070e; --surface-deep-rgb: 7, 7, 14; --bg-secondary-rgb: 18, 18, 31;
+  --ov-rgb: 200, 230, 255; --sh-rgb: 0, 0, 0;
+  --st-done: #05ffa1; --st-doing: #fcee0a; --st-todo: #5d6b8f; --st-wait: #b967ff;
+  --font-ui: Rajdhani, Bahnschrift, "Segoe UI Semibold", "Segoe UI", sans-serif; --font-heading: Orbitron, Bahnschrift, "Segoe UI Semibold", sans-serif; --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+}
+html[data-theme="cyberpunk"].light-theme {
+  --bg-primary: #f3f0ff; --bg-secondary: #ffffff; --bg-tertiary: #ebe6ff; --bg-hover: #ddd5ff;
+  --border-color: #cfc5ff; --border-focus: #b3a4ff;
+  --accent-color: #d4006a; --accent-hover: #b30059; --accent-rgb: 212, 0, 106; --accent-glow: rgba(212, 0, 106, 0.1);
+  --text-primary: #1a1033; --text-secondary: #4d4270; --text-muted: #6a5f8f; --text-body: #261848; --text-strong: #0d0620; --text-strong-2: #1a1033; --text-soft: #4d4270; --text-dim: #6a5f8f;
+  --success-color: #00a86b; --success-rgb: 0, 168, 107; --warning-color: #b87d00; --warning-rgb: 184, 125, 0; --danger-color: #d4002f; --danger-rgb: 212, 0, 47;
+  --on-accent: #ffffff;
+  --surface-input: #ffffff; --surface-deep: #ebe6ff; --surface-deep-rgb: 235, 230, 255; --bg-secondary-rgb: 255, 255, 255;
+  --ov-rgb: 26, 16, 51; --sh-rgb: 26, 16, 51; --ink-rgb: 243, 240, 255;
+  --st-done: #00a86b; --st-doing: #b87d00; --st-todo: #7a6fa0; --st-wait: #7a3cff;
+  --font-ui: Rajdhani, Bahnschrift, "Segoe UI Semibold", "Segoe UI", sans-serif; --font-heading: Orbitron, Bahnschrift, "Segoe UI Semibold", sans-serif; --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+}
+
+/* ============================== Digital night (lacivert, elektrik mavisi) ============================== */
+html[data-theme="night"]:not(.light-theme) {
+  --bg-primary: #070b14; --bg-secondary: #0d1424; --bg-tertiary: #131c32; --bg-hover: #1b2745;
+  --border-color: #1f2b4a; --border-focus: #2c3d6b;
+  --accent-color: #4da3ff; --accent-hover: #2f8bf0; --accent-rgb: 77, 163, 255; --accent-glow: rgba(77, 163, 255, 0.14);
+  --text-primary: #cfe0ff; --text-secondary: #93a8d1; --text-muted: #7385ab; --text-body: #c4d6f5; --text-strong: #ffffff; --text-strong-2: #dbe8ff; --text-soft: #93a8d1; --text-dim: #5f719a;
+  --success-color: #2de2c9; --success-rgb: 45, 226, 201; --warning-color: #ffb454; --warning-rgb: 255, 180, 84; --danger-color: #ff6b81; --danger-rgb: 255, 107, 129;
+  --on-accent: #06101f;
+  --surface-input: #0f182c; --surface-deep: #050810; --surface-deep-rgb: 5, 8, 16; --bg-secondary-rgb: 13, 20, 36;
+  --ov-rgb: 190, 215, 255; --sh-rgb: 0, 0, 0;
+  --st-done: #2de2c9; --st-doing: #ffb454; --st-todo: #5a6d94; --st-wait: #a78bfa;
+  --font-ui: "Space Grotesk", "Segoe UI Variable Text", "Segoe UI", Inter, sans-serif; --font-heading: "Space Grotesk", "Segoe UI Variable Display", "Segoe UI", Inter, sans-serif; --font-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+}
+html[data-theme="night"].light-theme {
+  --bg-primary: #eef3fb; --bg-secondary: #ffffff; --bg-tertiary: #e3ebf8; --bg-hover: #d6e2f5;
+  --border-color: #cdd9ee; --border-focus: #a9bde3;
+  --accent-color: #2563eb; --accent-hover: #1d4fc4; --accent-rgb: 37, 99, 235; --accent-glow: rgba(37, 99, 235, 0.1);
+  --text-primary: #0b1b33; --text-secondary: #3f5273; --text-muted: #5b6f8f; --text-body: #14284a; --text-strong: #050f20; --text-strong-2: #0b1b33; --text-soft: #3f5273; --text-dim: #5b6f8f;
+  --success-color: #0e9f8e; --success-rgb: 14, 159, 142; --warning-color: #d97706; --warning-rgb: 217, 119, 6; --danger-color: #dc3a52; --danger-rgb: 220, 58, 82;
+  --on-accent: #ffffff;
+  --surface-input: #ffffff; --surface-deep: #e3ebf8; --surface-deep-rgb: 227, 235, 248; --bg-secondary-rgb: 255, 255, 255;
+  --ov-rgb: 11, 27, 51; --sh-rgb: 11, 27, 51; --ink-rgb: 238, 243, 251;
+  --st-done: #0e9f8e; --st-doing: #d97706; --st-todo: #6b7fa0; --st-wait: #7c5cdb;
+  --font-ui: "Space Grotesk", "Segoe UI Variable Text", "Segoe UI", Inter, sans-serif; --font-heading: "Space Grotesk", "Segoe UI Variable Display", "Segoe UI", Inter, sans-serif; --font-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+}
+
+/* ============================== Ortak: yazı tipi uygulaması ============================== */
+:root { --font-ui: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif; --font-heading: var(--font-ui); --font-mono: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+  --st-done: #7fc98a; --st-doing: #e8a65d; --st-todo: #8c8677; --st-wait: #a78bda; }
+.light-theme { --st-done: #3f9b57; --st-doing: #c77a1e; --st-todo: #857a66; --st-wait: #7d5fc0; }
+html[data-theme] { font-family: var(--font-ui); }
+html[data-theme] body, html[data-theme] button, html[data-theme] input, html[data-theme] select, html[data-theme] textarea { font-family: inherit; }
+html[data-theme] h1, html[data-theme] h2, html[data-theme] h3 { font-family: var(--font-heading); }
+html[data-theme] code, html[data-theme] pre, html[data-theme] kbd, html[data-theme] samp { font-family: var(--font-mono); }
+
+/* ============================== Ortak: görev işareti (StatusMark) ve onay kutuları ==============================
+   StatusMark: <span class="sm" data-s="done|doing|todo|wait">. Biçim html[data-cb] ile seçilir: round (varsayılan) · chamfer (kırık köşe) · glass (cam halka) · bracket ([x]) · ink (mürekkep). */
+.sm { --c: var(--st-todo); flex: none; position: relative; display: inline-grid; place-items: center; box-sizing: border-box; padding: 0; vertical-align: middle; border: 2px solid var(--c); border-radius: 29%; background: transparent; color: var(--bg-secondary); }
+.sm[data-s="done"] { --c: var(--st-done); background: var(--c); }
+.sm[data-s="doing"] { --c: var(--st-doing); background: linear-gradient(90deg, var(--c) 50%, transparent 50%); }
+.sm[data-s="wait"] { --c: var(--st-wait); border-style: dashed; }
+button.sm { cursor: pointer; }
+.sm svg { display: block; width: 62%; height: 62%; }
+html[data-cb="glass"] .sm { border-radius: 36%; border-width: 1.5px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent); }
+html[data-cb="chamfer"] .sm { border-radius: 0; clip-path: polygon(0 0, calc(100% - 28%) 0, 100% 28%, 100% 100%, 28% 100%, 0 calc(100% - 28%)); }
+html[data-cb="ink"] .sm { border-radius: 55% 45% 50% 50% / 50% 55% 45% 50%; }
+html[data-cb="ink"] .sm[data-s="done"] { background: transparent; color: var(--c); }
+html[data-cb="ink"] .sm[data-s="done"] svg { width: 90%; height: 90%; }
+html[data-cb="bracket"] .sm { width: auto !important; height: auto !important; border: 0; border-radius: 0; background: none !important; clip-path: none; font-family: var(--font-mono); color: var(--c); font-size: 0.95em; line-height: 1; }
+html[data-cb="bracket"] .sm svg { display: none; }
+html[data-cb="bracket"] .sm::before { content: "[ ]"; }
+html[data-cb="bracket"] .sm[data-s="done"]::before { content: "[x]"; }
+html[data-cb="bracket"] .sm[data-s="doing"]::before { content: "[/]"; }
+html[data-cb="bracket"] .sm[data-s="wait"]::before { content: "[~]"; }
+
+/* Görevler ekranındaki ve not önizlemesindeki onay kutusu aynı biçimi izler */
+html[data-cb="chamfer"] .preview-custom-checkbox { border-radius: 0; clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 5px 100%, 0 calc(100% - 5px)); }
+html[data-cb="glass"] .preview-custom-checkbox { border-radius: 6px; box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.18); }
+html[data-cb="ink"] .preview-custom-checkbox { border-radius: 55% 45% 50% 50% / 50% 55% 45% 50%; }
+html[data-cb="bracket"] .preview-custom-checkbox { border: 0; background: none !important; box-shadow: none !important; width: auto; height: auto; font-family: var(--font-mono); }
+html[data-cb="bracket"] .preview-custom-checkbox::after { display: none; }
+html[data-cb="bracket"] .preview-custom-checkbox::before { content: "[ ]"; color: var(--text-muted); font-size: 13px; }
+html[data-cb="bracket"] .preview-checklist-item.checked .preview-custom-checkbox::before { content: "[x]"; color: var(--st-done); }
+html[data-cb="bracket"] .preview-checklist-item.doing .preview-custom-checkbox::before { content: "[/]"; color: var(--st-doing); }
+
+/* ============================== Efektler (Ayarlar > Görünüm'den kapatılabilir; telefonda varsayılan kapalı) ============================== */
+html[data-fx="on"][data-theme="cyberpunk"]:not(.light-theme) h1, html[data-fx="on"][data-theme="cyberpunk"]:not(.light-theme) h2 { text-shadow: 0 0 10px rgba(var(--accent-rgb), 0.55); }
+html[data-fx="on"][data-theme="cyberpunk"]:not(.light-theme) .sm { filter: drop-shadow(0 0 3px var(--c)); }
+html[data-fx="on"][data-theme="cyberpunk"]:not(.light-theme) .modal-content, html[data-fx="on"][data-theme="cyberpunk"]:not(.light-theme) .kanban-card { box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.14); border-color: rgba(var(--accent-rgb), 0.35); }
+html[data-fx="on"][data-theme="cyberpunk"].light-theme .kanban-card { box-shadow: 3px 3px 0 rgba(var(--accent-rgb), 0.5); }
+html[data-fx="on"][data-theme="night"]:not(.light-theme) .sm { filter: drop-shadow(0 0 2px color-mix(in srgb, var(--c) 60%, transparent)); }

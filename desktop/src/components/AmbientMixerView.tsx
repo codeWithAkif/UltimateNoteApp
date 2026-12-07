@@ -149,8 +149,8 @@ export default function AmbientMixerView() {
           display: 'flex',
           alignItems: 'center',
           gap: '12px',
-          background: 'rgba(15, 23, 42, 0.4)',
-          border: '1px solid rgba(255,255,255,0.06)',
+          background: 'rgba(var(--ink-rgb), 0.4)',
+          border: '1px solid rgba(var(--ov-rgb), 0.06)',
           borderRadius: '12px',
           padding: '8px 16px',
           backdropFilter: 'blur(8px)'
@@ -167,7 +167,7 @@ export default function AmbientMixerView() {
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
-              color: '#fff'
+              color: 'var(--on-accent)'
             }}
             title={isGlobalPlaying ? 'Tümünü Duraklat' : 'Tümünü Oynat'}
           >
@@ -177,7 +177,7 @@ export default function AmbientMixerView() {
           <button
             onClick={() => ambientAudioService.setMuted(!isMuted)}
             style={{
-              background: 'rgba(255,255,255,0.05)',
+              background: 'rgba(var(--ov-rgb), 0.05)',
               border: 'none',
               borderRadius: '99px',
               width: '36px',
@@ -186,7 +186,7 @@ export default function AmbientMixerView() {
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
-              color: isMuted ? '#ef4444' : 'var(--text-main)'
+              color: isMuted ? 'var(--danger-color)' : 'var(--text-main)'
             }}
             title={isMuted ? 'Sesi Aç' : 'Sesi Sustur'}
           >
@@ -215,7 +215,7 @@ export default function AmbientMixerView() {
             style={{
               background: 'transparent',
               border: 'none',
-              color: '#f87171',
+              color: 'var(--danger-soft)',
               fontSize: '11px',
               fontWeight: 'bold',
               cursor: 'pointer',
@@ -235,7 +235,7 @@ export default function AmbientMixerView() {
         
         {/* Presets Row */}
         <div>
-          <h3 style={{ margin: '0 0 12px 0', fontSize: '14px', color: '#fff', display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <h3 style={{ margin: '0 0 12px 0', fontSize: '14px', color: 'var(--text-strong)', display: 'flex', alignItems: 'center', gap: '6px' }}>
             <Music size={14} style={{ color: 'var(--accent)' }} /> Hazır Atmosfer Ön Ayarları
           </h3>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
@@ -244,11 +244,11 @@ export default function AmbientMixerView() {
                 key={idx}
                 onClick={() => applyPreset(preset)}
                 style={{
-                  background: 'rgba(15, 23, 42, 0.3)',
-                  border: '1px solid rgba(255,255,255,0.06)',
+                  background: 'rgba(var(--ink-rgb), 0.3)',
+                  border: '1px solid rgba(var(--ov-rgb), 0.06)',
                   borderRadius: '10px',
                   padding: '10px 16px',
-                  color: '#fff',
+                  color: 'var(--text-strong)',
                   fontSize: '12.5px',
                   fontWeight: '500',
                   cursor: 'pointer',
@@ -281,7 +281,7 @@ export default function AmbientMixerView() {
               <div
                 key={sound.id}
                 style={{
-                  background: isPlaying ? 'rgba(30, 41, 59, 0.45)' : 'rgba(15, 23, 42, 0.25)',
+                  background: isPlaying ? 'rgba(30, 41, 59, 0.45)' : 'rgba(var(--ink-rgb), 0.25)',
                   border: `1px solid ${isPlaying ? sound.color : 'rgba(255,255,255,0.05)'}`,
                   borderRadius: '16px',
                   padding: '20px',
@@ -310,7 +310,7 @@ export default function AmbientMixerView() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <span style={{ fontSize: '24px' }}>{sound.emoji}</span>
                     <div>
-                      <strong style={{ fontSize: '14.5px', color: '#fff', display: 'block' }}>{sound.name}</strong>
+                      <strong style={{ fontSize: '14.5px', color: 'var(--text-strong)', display: 'block' }}>{sound.name}</strong>
                       <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Ortam Elementi</span>
                     </div>
                   </div>
@@ -318,7 +318,7 @@ export default function AmbientMixerView() {
                   <button
                     onClick={() => toggleSound(sound.id)}
                     style={{
-                      background: isPlaying ? sound.color : 'rgba(255,255,255,0.04)',
+                      background: isPlaying ? sound.color : 'rgba(var(--ov-rgb), 0.04)',
                       border: 'none',
                       borderRadius: '99px',
                       width: '32px',
@@ -327,7 +327,7 @@ export default function AmbientMixerView() {
                       alignItems: 'center',
                       justifyContent: 'center',
                       cursor: 'pointer',
-                      color: isPlaying ? '#fff' : 'var(--text-main)',
+                      color: isPlaying ? 'var(--text-strong)' : 'var(--text-main)',
                       transition: 'all 0.2s'
                     }}
                   >
@@ -339,7 +339,7 @@ export default function AmbientMixerView() {
                   {sound.desc}
                 </p>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', borderTop: '1px dashed rgba(255,255,255,0.05)', paddingTop: '12px', marginTop: '4px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', borderTop: '1px dashed rgba(var(--ov-rgb), 0.05)', paddingTop: '12px', marginTop: '4px' }}>
                   <span style={{ fontSize: '11px', color: 'var(--text-muted)', width: '30px' }}>
                     {Math.round(currentVol * 100)}%
                   </span>

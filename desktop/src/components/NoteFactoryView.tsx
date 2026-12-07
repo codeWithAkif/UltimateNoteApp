@@ -165,8 +165,8 @@ export default function NoteFactoryView({
         );
       } else if (part.startsWith('[priority:') || part.startsWith('[p:')) {
         const pValue = part.startsWith('[priority:') ? part.slice(10, -1) : part.slice(3, -1);
-        const pColor = pValue === 'critical' ? '#f87171' : pValue === 'high' ? '#fb923c' : pValue === 'medium' ? '#fbbf24' : '#a1a1aa';
-        const pBg = pValue === 'critical' ? 'rgba(239, 68, 68, 0.15)' : pValue === 'high' ? 'rgba(249, 115, 22, 0.15)' : pValue === 'medium' ? 'rgba(245, 158, 11, 0.15)' : 'rgba(161, 161, 170, 0.15)';
+        const pColor = pValue === 'critical' ? 'var(--danger-soft)' : pValue === 'high' ? '#fb923c' : pValue === 'medium' ? 'var(--amber)' : 'var(--text-secondary)';
+        const pBg = pValue === 'critical' ? 'rgba(var(--danger-rgb), 0.15)' : pValue === 'high' ? 'rgba(var(--orange-rgb), 0.15)' : pValue === 'medium' ? 'rgba(var(--warning-rgb), 0.15)' : 'rgba(161, 161, 170, 0.15)';
         const pBorder = pValue === 'critical' ? 'rgba(239, 68, 68, 0.3)' : pValue === 'high' ? 'rgba(249, 115, 22, 0.3)' : pValue === 'medium' ? 'rgba(245, 158, 11, 0.3)' : 'rgba(161, 161, 170, 0.3)';
         return (
           <span key={idx} className="rich-badge priority-rich-badge" style={{ background: pBg, color: pColor, border: `1px solid ${pBorder}` }}>
@@ -175,13 +175,13 @@ export default function NoteFactoryView({
         );
       } else if (part.startsWith('[due:')) {
         return (
-          <span key={idx} className="rich-badge due-rich-badge" style={{ background: 'rgba(99, 102, 241, 0.15)', color: '#818cf8', border: '1px solid rgba(99, 102, 241, 0.3)' }}>
+          <span key={idx} className="rich-badge due-rich-badge" style={{ background: 'rgba(var(--accent-rgb), 0.15)', color: 'var(--accent-soft)', border: '1px solid rgba(var(--accent-rgb), 0.3)' }}>
             {part}
           </span>
         );
       } else if (part.startsWith('[plannedtime:') || part.startsWith('[time:') || part.startsWith('[window:')) {
         return (
-          <span key={idx} className="rich-badge time-rich-badge" style={{ background: 'rgba(245, 158, 11, 0.15)', color: '#fbbf24', border: '1px solid rgba(245, 158, 11, 0.3)' }}>
+          <span key={idx} className="rich-badge time-rich-badge" style={{ background: 'rgba(var(--warning-rgb), 0.15)', color: 'var(--amber)', border: '1px solid rgba(var(--warning-rgb), 0.3)' }}>
             {part}
           </span>
         );
@@ -320,7 +320,7 @@ export default function NoteFactoryView({
                 gap: '6px',
               }}
             >
-              <Folder size={11} className="text-accent" style={{ color: '#818cf8' }} />
+              <Folder size={11} className="text-accent" style={{ color: 'var(--accent-soft)' }} />
               <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{f}</span>
             </div>
           ))
@@ -384,7 +384,7 @@ export default function NoteFactoryView({
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <FileText size={11} className="text-warning" style={{ color: '#fbbf24' }} />
+                <FileText size={11} className="text-warning" style={{ color: 'var(--amber)' }} />
                 <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: '500' }}>{n.name}</span>
               </div>
               {n.path.includes('/') ? (
@@ -432,7 +432,7 @@ export default function NoteFactoryView({
                 gap: '6px',
               }}
             >
-              <Hash size={11} className="text-success" style={{ color: '#34d399' }} />
+              <Hash size={11} className="text-success" style={{ color: 'var(--success-soft)' }} />
               <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t}</span>
             </div>
           ))
@@ -514,7 +514,7 @@ export default function NoteFactoryView({
           🌅 Yarın ({tomorrowStr})
         </div>
 
-        <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', margin: '6px 0' }} />
+        <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.08)', margin: '6px 0' }} />
 
         <div style={{ padding: '4px 6px' }}>
           <label style={{ fontSize: '10px', fontWeight: 'bold', color: 'var(--text-muted)', display: 'block', marginBottom: '6px', textTransform: 'uppercase' }}>Özel Tarih:</label>
@@ -524,10 +524,10 @@ export default function NoteFactoryView({
               id="popover-date-input"
               style={{
                 flex: 1,
-                background: 'rgba(0,0,0,0.3)',
+                background: 'rgba(var(--sh-rgb), 0.3)',
                 border: '1px solid var(--border-color)',
                 borderRadius: '6px',
-                color: '#fff',
+                color: 'var(--text-strong)',
                 fontSize: '13px',
                 padding: '6px',
                 outline: 'none',
@@ -546,7 +546,7 @@ export default function NoteFactoryView({
               }}
               style={{
                 background: 'var(--accent-color)',
-                color: '#fff',
+                color: 'var(--on-accent)',
                 border: 'none',
                 borderRadius: '6px',
                 padding: '6px 12px',
@@ -590,14 +590,14 @@ export default function NoteFactoryView({
                 setActivePopover(null);
               }}
               className="autocomplete-item"
-              style={{ padding: '6px 8px', borderRadius: '6px', cursor: 'pointer', fontSize: '11.5px', color: 'var(--text-primary)', textAlign: 'center', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.03)' }}
+              style={{ padding: '6px 8px', borderRadius: '6px', cursor: 'pointer', fontSize: '11.5px', color: 'var(--text-primary)', textAlign: 'center', background: 'rgba(var(--ov-rgb), 0.02)', border: '1px solid rgba(var(--ov-rgb), 0.03)' }}
             >
               ⏰ {slot}
             </div>
           ))}
         </div>
 
-        <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', margin: '6px 0' }} />
+        <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.08)', margin: '6px 0' }} />
 
         <div style={{ padding: '4px 6px' }}>
           <label style={{ fontSize: '10px', fontWeight: 'bold', color: 'var(--text-muted)', display: 'block', marginBottom: '6px', textTransform: 'uppercase' }}>Özel Saat:</label>
@@ -608,10 +608,10 @@ export default function NoteFactoryView({
               placeholder="Örn: 09:30-10:45"
               style={{
                 flex: 1,
-                background: 'rgba(0,0,0,0.3)',
+                background: 'rgba(var(--sh-rgb), 0.3)',
                 border: '1px solid var(--border-color)',
                 borderRadius: '6px',
-                color: '#fff',
+                color: 'var(--text-strong)',
                 fontSize: '12px',
                 padding: '6px',
                 outline: 'none'
@@ -633,7 +633,7 @@ export default function NoteFactoryView({
               }}
               style={{
                 background: 'var(--accent-color)',
-                color: '#fff',
+                color: 'var(--on-accent)',
                 border: 'none',
                 borderRadius: '6px',
                 padding: '6px 12px',
@@ -919,8 +919,8 @@ export default function NoteFactoryView({
             gap: '8px',
             flexWrap: 'wrap',
             padding: '12px 14px',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
-            background: 'rgba(255, 255, 255, 0.01)',
+            borderBottom: '1px solid rgba(var(--ov-rgb), 0.06)',
+            background: 'rgba(var(--ov-rgb), 0.01)',
             borderTopLeftRadius: '16px',
             borderTopRightRadius: '16px'
           }}>
@@ -957,7 +957,7 @@ export default function NoteFactoryView({
                       fontWeight: isActive ? '600' : '400',
                       cursor: 'pointer',
                       transition: 'all 0.2s ease',
-                      boxShadow: isActive ? '0 0 10px rgba(99, 102, 241, 0.2)' : 'none'
+                      boxShadow: isActive ? '0 0 10px rgba(var(--accent-rgb), 0.2)' : 'none'
                     }}
                     title={s.syntax}
                   >
@@ -975,7 +975,7 @@ export default function NoteFactoryView({
                   gap: '4px',
                   padding: '4px 10px',
                   borderRadius: '20px',
-                  border: '1px dashed rgba(255, 255, 255, 0.15)',
+                  border: '1px dashed rgba(var(--ov-rgb), 0.15)',
                   background: 'transparent',
                   color: 'var(--text-muted)',
                   fontSize: '11px',
@@ -990,8 +990,8 @@ export default function NoteFactoryView({
               <div style={{
                 marginLeft: 'auto',
                 fontSize: '11px',
-                color: 'var(--accent-color, #818cf8)',
-                background: 'rgba(99, 102, 241, 0.08)',
+                color: 'var(--accent-color, var(--accent-soft))',
+                background: 'rgba(var(--accent-rgb), 0.08)',
                 padding: '4px 8px',
                 borderRadius: '8px',
                 display: 'flex',
@@ -999,7 +999,7 @@ export default function NoteFactoryView({
                 gap: '4px'
               }}>
                 <span>🔒 Aktif Kilit:</span>
-                <code style={{ fontSize: '10px', background: 'rgba(0,0,0,0.2)', padding: '2px 4px', borderRadius: '4px' }}>
+                <code style={{ fontSize: '10px', background: 'rgba(var(--sh-rgb), 0.2)', padding: '2px 4px', borderRadius: '4px' }}>
                   {shortcuts.find(s => s.id === activeShortcutId)?.syntax}
                 </code>
               </div>
@@ -1049,7 +1049,7 @@ export default function NoteFactoryView({
                     style={getToolbarButtonStyle(activePopover === '@')}
                     title="Klasör Etiketi Ekle (@)"
                   >
-                    <Folder size={12} style={{ color: '#818cf8' }} />
+                    <Folder size={12} style={{ color: 'var(--accent-soft)' }} />
                     <span>@ Klasör</span>
                   </button>
                   {!isMobile && activePopover === '@' && renderFolderPopover()}
@@ -1064,7 +1064,7 @@ export default function NoteFactoryView({
                     style={getToolbarButtonStyle(activePopover === '!')}
                     title="Hedef Not Ekle (!)"
                   >
-                    <FileText size={12} style={{ color: '#fbbf24' }} />
+                    <FileText size={12} style={{ color: 'var(--amber)' }} />
                     <span>! Not</span>
                   </button>
                   {!isMobile && activePopover === '!' && renderNotePopover()}
@@ -1079,7 +1079,7 @@ export default function NoteFactoryView({
                     style={getToolbarButtonStyle(activePopover === '#')}
                     title="Etiket Ekle (#)"
                   >
-                    <Hash size={12} style={{ color: '#34d399' }} />
+                    <Hash size={12} style={{ color: 'var(--success-soft)' }} />
                     <span># Etiket</span>
                   </button>
                   {!isMobile && activePopover === '#' && renderTagPopover()}
@@ -1109,7 +1109,7 @@ export default function NoteFactoryView({
                     style={getToolbarButtonStyle(activePopover === 'due')}
                     title="Bitiş Tarihi Ekle [due:]"
                   >
-                    <Calendar size={12} style={{ color: '#818cf8' }} />
+                    <Calendar size={12} style={{ color: 'var(--accent-soft)' }} />
                     <span>📅 Bitiş</span>
                   </button>
                   {!isMobile && activePopover === 'due' && renderDuePopover()}
@@ -1124,7 +1124,7 @@ export default function NoteFactoryView({
                     style={getToolbarButtonStyle(activePopover === 'time')}
                     title="Saat Dilimi Ekle [time:]"
                   >
-                    <Clock size={12} style={{ color: '#fbbf24' }} />
+                    <Clock size={12} style={{ color: 'var(--amber)' }} />
                     <span>⏰ Saat</span>
                   </button>
                   {!isMobile && activePopover === 'time' && renderTimePopover()}
@@ -1139,7 +1139,7 @@ export default function NoteFactoryView({
                     style={getToolbarButtonStyle(false)}
                     title="Metindeki tarih/saat ifadesini AI ile algıla (ör. 'yarın öğlen')"
                   >
-                    <Sparkles size={12} style={{ color: '#c084fc' }} />
+                    <Sparkles size={12} style={{ color: 'var(--purple-soft)' }} />
                     <span>{isDetectingDate ? 'Algılanıyor...' : '✨ Tarihi Algıla'}</span>
                   </button>
                 )}
@@ -1218,10 +1218,10 @@ export default function NoteFactoryView({
                   right: 'auto',
                   width: '230px',
                   zIndex: 1000,
-                  background: 'rgba(20, 20, 25, 0.95)',
+                  background: 'rgba(var(--surface-deep-rgb), 0.95)',
                   border: '1px solid var(--border-color)',
                   borderRadius: '8px',
-                  boxShadow: '0 8px 32px rgba(0, 0, 0, 0.5)',
+                  boxShadow: '0 8px 32px rgba(var(--sh-rgb), 0.5)',
                   backdropFilter: 'blur(12px)',
                   maxHeight: '180px',
                   overflowY: 'auto'
@@ -1238,7 +1238,7 @@ export default function NoteFactoryView({
                       gap: '8px',
                       padding: '8px 12px',
                       fontSize: '12px',
-                      color: i === activeSuggestionIndex ? '#fff' : 'var(--text-secondary)',
+                      color: i === activeSuggestionIndex ? 'var(--on-accent)' : 'var(--text-secondary)',
                       background: i === activeSuggestionIndex ? 'var(--accent-color)' : 'transparent',
                       cursor: 'pointer',
                       transition: 'background 0.1s'
@@ -1373,7 +1373,7 @@ export default function NoteFactoryView({
           left: 0,
           right: 0,
           bottom: 0,
-          background: 'rgba(0,0,0,0.65)',
+          background: 'rgba(var(--sh-rgb), 0.65)',
           backdropFilter: 'blur(8px)',
           display: 'flex',
           alignItems: 'center',
@@ -1389,7 +1389,7 @@ export default function NoteFactoryView({
             display: 'flex',
             flexDirection: 'column',
             gap: '16px',
-            boxShadow: '0 20px 40px rgba(0,0,0,0.1)'
+            boxShadow: '0 20px 40px rgba(var(--sh-rgb), 0.1)'
           }}>
             <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '700', color: 'var(--text-primary)' }}>Yeni Kısayol Ekle</h3>
             
@@ -1472,10 +1472,10 @@ export default function NoteFactoryView({
                 }}
                 style={{
                   padding: '8px 16px',
-                  background: 'var(--accent-color, #818cf8)',
+                  background: 'var(--accent-color, var(--accent-soft))',
                   border: 'none',
                   borderRadius: '8px',
-                  color: '#fff',
+                  color: 'var(--on-accent)',
                   cursor: 'pointer',
                   fontWeight: '600',
                   fontSize: '13px'

@@ -105,7 +105,7 @@ const TaskCountdownInline: React.FC<{ startedAt: string; deadline: Date }> = ({ 
   const txt = h > 0 ? `${h}s ${m}dk` : `${m}dk`;
 
   return (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: isOverdue ? '#ef4444' : 'var(--text-muted)' }}>
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: isOverdue ? 'var(--danger-color)' : 'var(--text-muted)' }}>
       <Hourglass remainingFraction={isOverdue ? 0 : remainingFraction} active={!isOverdue} size={16} />
       {isOverdue ? `${txt} geçti — geciktin` : `${txt} kaldı`}
     </span>
@@ -1016,7 +1016,7 @@ export default function TasksView({
           </div>
           <div className="row-control">
             {task.questOutcome ? (
-              <span style={{ fontSize: '11px', fontWeight: 'bold', color: task.questOutcome === 'fast' ? '#22c55e' : task.questOutcome === 'ontime' ? '#94a3b8' : '#ef4444' }}>
+              <span style={{ fontSize: '11px', fontWeight: 'bold', color: task.questOutcome === 'fast' ? 'var(--green)' : task.questOutcome === 'ontime' ? 'var(--text-soft)' : 'var(--danger-color)' }}>
                 {task.questOutcome === 'fast' ? '⚡ Erken bitirdi' : task.questOutcome === 'ontime' ? '✅ Zamanında bitirdi' : task.questOutcome === 'incomplete' ? '❌ Bitirilmedi' : '🐌 Geç kaldı'}
               </span>
             ) : task.questStartedAt ? (
@@ -1040,9 +1040,9 @@ export default function TasksView({
         </div>
 
         {/* ALT GÖREVLER (SUBTASKS) SECTION */}
-        <div className="drawer-row subtasks-section-header" style={{ borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: '14px', marginTop: '4px' }}>
+        <div className="drawer-row subtasks-section-header" style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.06)', paddingTop: '14px', marginTop: '4px' }}>
           <div className="row-label">
-            <CheckSquare size={13} style={{ color: '#06b6d4' }} />
+            <CheckSquare size={13} style={{ color: 'var(--cyan)' }} />
             <span>ALT GÖREVLER</span>
           </div>
           <div className="row-control" style={{ color: 'var(--text-muted)', fontSize: '11px', fontWeight: 'bold' }}>
@@ -1057,14 +1057,14 @@ export default function TasksView({
           const checked = task.subtasks.filter(s => s.isChecked).length;
           const pct = Math.round((checked / total) * 100);
           return (
-            <div className="subtask-progress-container" style={{ width: '100%', height: '6px', background: 'rgba(255,255,255,0.05)', borderRadius: '3px', overflow: 'hidden', margin: '-4px 0 6px 0', border: '1px solid rgba(255,255,255,0.05)' }}>
+            <div className="subtask-progress-container" style={{ width: '100%', height: '6px', background: 'rgba(var(--ov-rgb), 0.05)', borderRadius: '3px', overflow: 'hidden', margin: '-4px 0 6px 0', border: '1px solid rgba(var(--ov-rgb), 0.05)' }}>
               <div 
                 className="subtask-progress-bar" 
                 style={{ 
                   width: `${pct}%`, 
                   height: '100%', 
-                  background: pct === 100 ? 'linear-gradient(90deg, #10b981, #059669)' : 'linear-gradient(90deg, #06b6d4, #0891b2)', 
-                  boxShadow: pct === 100 ? '0 0 10px rgba(16, 185, 129, 0.4)' : '0 0 10px rgba(6, 182, 212, 0.4)',
+                  background: pct === 100 ? 'linear-gradient(90deg, var(--success-color), var(--success-deep))' : 'linear-gradient(90deg, var(--cyan), #0891b2)', 
+                  boxShadow: pct === 100 ? '0 0 10px rgba(var(--success-rgb), 0.4)' : '0 0 10px rgba(var(--cyan-rgb), 0.4)',
                   transition: 'width 0.3s cubic-bezier(0.4, 0, 0.2, 1)' 
                 }} 
               />
@@ -1075,7 +1075,7 @@ export default function TasksView({
         {task.subtasks && task.subtasks.length > 0 && (
           <div className="drawer-subtasks-list" style={{ display: 'flex', flexDirection: 'column', gap: '8px', paddingLeft: '8px', maxHeight: '180px', overflowY: 'auto' }}>
             {task.subtasks.map(sub => (
-              <div key={sub.id} className="drawer-subtask-item" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 8px', borderRadius: '6px', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.04)', transition: 'all 0.2s ease' }}>
+              <div key={sub.id} className="drawer-subtask-item" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 8px', borderRadius: '6px', background: 'rgba(var(--ov-rgb), 0.02)', border: '1px solid rgba(var(--ov-rgb), 0.04)', transition: 'all 0.2s ease' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1 }}>
                   <div 
                     onClick={() => handleToggleSubtask(sub)} 
@@ -1088,11 +1088,11 @@ export default function TasksView({
                       height: '15px',
                       borderRadius: '4px',
                       border: `1px solid ${sub.isChecked ? '#10b981' : 'var(--text-muted)'}`,
-                      background: sub.isChecked ? 'rgba(16, 185, 129, 0.2)' : 'transparent',
+                      background: sub.isChecked ? 'rgba(var(--success-rgb), 0.2)' : 'transparent',
                       transition: 'all 0.15s ease'
                     }}
                   >
-                    {sub.isChecked && <div style={{ width: '7px', height: '7px', borderRadius: '1px', background: '#10b981' }} />}
+                    {sub.isChecked && <div style={{ width: '7px', height: '7px', borderRadius: '1px', background: 'var(--success-color)' }} />}
                   </div>
                   <span style={{ 
                     fontSize: '12px', 
@@ -1109,7 +1109,7 @@ export default function TasksView({
                   style={{ 
                     background: 'transparent', 
                     border: 'none', 
-                    color: 'rgba(239, 68, 68, 0.6)', 
+                    color: 'rgba(var(--danger-rgb), 0.6)', 
                     cursor: 'pointer', 
                     padding: '4px', 
                     borderRadius: '4px', 
@@ -1118,8 +1118,8 @@ export default function TasksView({
                     justifyContent: 'center',
                     transition: 'all 0.2s ease'
                   }}
-                  onMouseEnter={(e) => e.currentTarget.style.color = '#ef4444'}
-                  onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(239, 68, 68, 0.6)'}
+                  onMouseEnter={(e) => e.currentTarget.style.color = 'var(--danger-color)'}
+                  onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(var(--danger-rgb), 0.6)'}
                   title="Alt görevi sil"
                 >
                   <Trash2 size={12} />
@@ -1167,9 +1167,9 @@ export default function TasksView({
             style={{ 
               padding: '6px 14px', 
               borderRadius: '6px', 
-              background: 'rgba(6, 182, 212, 0.15)', 
+              background: 'rgba(var(--cyan-rgb), 0.15)', 
               color: '#67e8f9', 
-              border: '1px solid rgba(6, 182, 212, 0.3)',
+              border: '1px solid rgba(var(--cyan-rgb), 0.3)',
               display: 'flex',
               alignItems: 'center',
               gap: '4px',
@@ -1220,8 +1220,8 @@ export default function TasksView({
             margin: '10px 12px 0 12px',
             padding: '9px 14px',
             borderRadius: '8px',
-            background: 'rgba(245, 158, 11, 0.1)',
-            border: '1px solid rgba(245, 158, 11, 0.4)',
+            background: 'rgba(var(--warning-rgb), 0.1)',
+            border: '1px solid rgba(var(--warning-rgb), 0.4)',
             display: 'flex',
             alignItems: 'center',
             gap: '8px'
@@ -1243,7 +1243,7 @@ export default function TasksView({
             left: 0,
             right: 0,
             bottom: 0,
-            background: 'rgba(0, 0, 0, 0.5)',
+            background: 'rgba(var(--sh-rgb), 0.5)',
             zIndex: 998,
             backdropFilter: 'blur(2px)'
           }}
@@ -1414,7 +1414,7 @@ export default function TasksView({
               onClick={() => setIsNewTaskFormOpen(prev => !prev)}
               style={{
                 display: 'flex', alignItems: 'center', gap: '6px',
-                background: 'var(--accent-color)', color: '#fff', border: 'none',
+                background: 'var(--accent-color)', color: 'var(--on-accent)', border: 'none',
                 borderRadius: '8px', padding: '8px 14px', fontSize: '12.5px', fontWeight: '700', cursor: 'pointer'
               }}
             >
@@ -1428,7 +1428,7 @@ export default function TasksView({
               style={{
                 background: 'var(--accent-glow)',
                 color: 'var(--accent-color)',
-                border: '1px solid rgba(168, 85, 247, 0.3)',
+                border: '1px solid rgba(var(--purple-rgb), 0.3)',
                 borderRadius: '6px',
                 padding: '6px 12px',
                 fontSize: '11px',
@@ -1478,7 +1478,7 @@ export default function TasksView({
               type="submit"
               disabled={!newTaskText.trim()}
               style={{
-                padding: '8px 16px', fontSize: '12.5px', fontWeight: '700', color: '#fff',
+                padding: '8px 16px', fontSize: '12.5px', fontWeight: '700', color: 'var(--on-accent)',
                 background: 'var(--accent-color)', border: 'none', borderRadius: '8px',
                 cursor: newTaskText.trim() ? 'pointer' : 'not-allowed', opacity: newTaskText.trim() ? 1 : 0.5
               }}
@@ -1570,7 +1570,7 @@ export default function TasksView({
                           </span>
                         )}
                         {task.subtasks && task.subtasks.length > 0 && (
-                          <span className="preview-task-score-badge" style={{ background: 'rgba(6, 182, 212, 0.08)', color: '#67e8f9', border: '1px solid rgba(6, 182, 212, 0.18)' }} title="Alt Görev İlerlemesi">
+                          <span className="preview-task-score-badge" style={{ background: 'rgba(var(--cyan-rgb), 0.08)', color: '#67e8f9', border: '1px solid rgba(var(--cyan-rgb), 0.18)' }} title="Alt Görev İlerlemesi">
                             📊 {task.subtasks.filter(s => s.isChecked).length}/{task.subtasks.length}
                           </span>
                         )}

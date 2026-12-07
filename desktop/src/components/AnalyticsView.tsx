@@ -222,7 +222,7 @@ export default function AnalyticsView({
           {/* Geciken Görevler */}
           <div style={{
             background: 'var(--bg-sidebar)',
-            border: '1px solid rgba(239, 68, 68, 0.25)',
+            border: '1px solid rgba(var(--danger-rgb), 0.25)',
             borderRadius: '12px',
             padding: '16px',
             display: 'flex',
@@ -232,9 +232,9 @@ export default function AnalyticsView({
             overflowY: 'auto'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <AlertTriangle size={16} style={{ color: '#ef4444' }} />
+              <AlertTriangle size={16} style={{ color: 'var(--danger-color)' }} />
               <span style={{ fontSize: '14px', fontWeight: 600 }}>Geciken Görevler</span>
-              <span style={{ marginLeft: 'auto', fontSize: '12px', fontWeight: 700, color: '#ef4444' }}>{overdueTasks.length}</span>
+              <span style={{ marginLeft: 'auto', fontSize: '12px', fontWeight: 700, color: 'var(--danger-color)' }}>{overdueTasks.length}</span>
             </div>
             {overdueTasks.length === 0 ? (
               <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Geciken görev yok. 🎉</div>
@@ -243,10 +243,10 @@ export default function AnalyticsView({
                 <div
                   key={i}
                   onClick={() => onSelectNote(t.path)}
-                  style={{ display: 'flex', flexDirection: 'column', gap: '2px', cursor: 'pointer', padding: '6px 8px', borderRadius: '6px', background: 'rgba(239, 68, 68, 0.06)' }}
+                  style={{ display: 'flex', flexDirection: 'column', gap: '2px', cursor: 'pointer', padding: '6px 8px', borderRadius: '6px', background: 'rgba(var(--danger-rgb), 0.06)' }}
                 >
                   <span style={{ fontSize: '12px', color: 'var(--text-primary)' }}>{t.text || '(başlıksız görev)'}</span>
-                  <span style={{ fontSize: '10px', color: '#ef4444' }}>{t.dueDate} · {t.noteName}</span>
+                  <span style={{ fontSize: '10px', color: 'var(--danger-color)' }}>{t.dueDate} · {t.noteName}</span>
                 </div>
               ))
             )}
@@ -255,7 +255,7 @@ export default function AnalyticsView({
           {/* Bugüne Düşen Görevler */}
           <div style={{
             background: 'var(--bg-sidebar)',
-            border: '1px solid rgba(255, 255, 255, 0.05)',
+            border: '1px solid rgba(var(--ov-rgb), 0.05)',
             borderRadius: '12px',
             padding: '16px',
             display: 'flex',
@@ -265,9 +265,9 @@ export default function AnalyticsView({
             overflowY: 'auto'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Sun size={16} style={{ color: '#f59e0b' }} />
+              <Sun size={16} style={{ color: 'var(--warning-color)' }} />
               <span style={{ fontSize: '14px', fontWeight: 600 }}>Bugüne Düşen Görevler</span>
-              <span style={{ marginLeft: 'auto', fontSize: '12px', fontWeight: 700, color: '#f59e0b' }}>{dueTodayTasks.length}</span>
+              <span style={{ marginLeft: 'auto', fontSize: '12px', fontWeight: 700, color: 'var(--warning-color)' }}>{dueTodayTasks.length}</span>
             </div>
             {dueTodayTasks.length === 0 ? (
               <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Bugün için planlanmış görev yok.</div>
@@ -276,10 +276,10 @@ export default function AnalyticsView({
                 <div
                   key={i}
                   onClick={() => onSelectNote(t.path)}
-                  style={{ display: 'flex', flexDirection: 'column', gap: '2px', cursor: 'pointer', padding: '6px 8px', borderRadius: '6px', background: 'rgba(245, 158, 11, 0.06)' }}
+                  style={{ display: 'flex', flexDirection: 'column', gap: '2px', cursor: 'pointer', padding: '6px 8px', borderRadius: '6px', background: 'rgba(var(--warning-rgb), 0.06)' }}
                 >
                   <span style={{ fontSize: '12px', color: 'var(--text-primary)' }}>{t.text || '(başlıksız görev)'}</span>
-                  <span style={{ fontSize: '10px', color: '#f59e0b' }}>{t.noteName}</span>
+                  <span style={{ fontSize: '10px', color: 'var(--warning-color)' }}>{t.noteName}</span>
                 </div>
               ))
             )}
@@ -288,7 +288,7 @@ export default function AnalyticsView({
           {/* Durağan Projeler */}
           <div style={{
             background: 'var(--bg-sidebar)',
-            border: '1px solid rgba(255, 255, 255, 0.05)',
+            border: '1px solid rgba(var(--ov-rgb), 0.05)',
             borderRadius: '12px',
             padding: '16px',
             display: 'flex',
@@ -298,9 +298,9 @@ export default function AnalyticsView({
             overflowY: 'auto'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Archive size={16} style={{ color: '#8b5cf6' }} />
+              <Archive size={16} style={{ color: 'var(--violet)' }} />
               <span style={{ fontSize: '14px', fontWeight: 600 }}>Durağan Projeler</span>
-              <span style={{ marginLeft: 'auto', fontSize: '12px', fontWeight: 700, color: '#8b5cf6' }}>{staleNotesList.length}</span>
+              <span style={{ marginLeft: 'auto', fontSize: '12px', fontWeight: 700, color: 'var(--violet)' }}>{staleNotesList.length}</span>
             </div>
             {staleNotesList.length === 0 ? (
               <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Durağan proje yok.</div>
@@ -309,10 +309,10 @@ export default function AnalyticsView({
                 <div
                   key={i}
                   onClick={() => onSelectNote(s.path)}
-                  style={{ display: 'flex', flexDirection: 'column', gap: '2px', cursor: 'pointer', padding: '6px 8px', borderRadius: '6px', background: 'rgba(139, 92, 246, 0.06)' }}
+                  style={{ display: 'flex', flexDirection: 'column', gap: '2px', cursor: 'pointer', padding: '6px 8px', borderRadius: '6px', background: 'rgba(var(--violet-rgb), 0.06)' }}
                 >
                   <span style={{ fontSize: '12px', color: 'var(--text-primary)' }}>{s.noteName}</span>
-                  <span style={{ fontSize: '10px', color: '#8b5cf6' }}>{s.daysSinceUpdate} gündür güncellenmedi · {s.pendingCount} açık görev</span>
+                  <span style={{ fontSize: '10px', color: 'var(--violet)' }}>{s.daysSinceUpdate} gündür güncellenmedi · {s.pendingCount} açık görev</span>
                 </div>
               ))
             )}
@@ -329,7 +329,7 @@ export default function AnalyticsView({
         {/* Card 1: Focus Hours */}
         <div className="analytics-card" style={{
           background: 'var(--bg-sidebar)',
-          border: '1px solid rgba(255, 255, 255, 0.05)',
+          border: '1px solid rgba(var(--ov-rgb), 0.05)',
           borderRadius: '8px',
           padding: '16px',
           display: 'flex',
@@ -337,7 +337,7 @@ export default function AnalyticsView({
           gap: '16px'
         }}>
           <div style={{
-            background: 'rgba(99, 102, 241, 0.15)',
+            background: 'rgba(var(--accent-rgb), 0.15)',
             color: 'var(--accent)',
             borderRadius: '8px',
             width: '42px',
@@ -357,7 +357,7 @@ export default function AnalyticsView({
         {/* Card 2: Task Rate */}
         <div className="analytics-card" style={{
           background: 'var(--bg-sidebar)',
-          border: '1px solid rgba(255, 255, 255, 0.05)',
+          border: '1px solid rgba(var(--ov-rgb), 0.05)',
           borderRadius: '8px',
           padding: '16px',
           display: 'flex',
@@ -365,8 +365,8 @@ export default function AnalyticsView({
           gap: '16px'
         }}>
           <div style={{
-            background: 'rgba(16, 185, 129, 0.15)',
-            color: '#10b981',
+            background: 'rgba(var(--success-rgb), 0.15)',
+            color: 'var(--success-color)',
             borderRadius: '8px',
             width: '42px',
             height: '42px',
@@ -385,7 +385,7 @@ export default function AnalyticsView({
         {/* Card 3: Note Count */}
         <div className="analytics-card" style={{
           background: 'var(--bg-sidebar)',
-          border: '1px solid rgba(255, 255, 255, 0.05)',
+          border: '1px solid rgba(var(--ov-rgb), 0.05)',
           borderRadius: '8px',
           padding: '16px',
           display: 'flex',
@@ -393,8 +393,8 @@ export default function AnalyticsView({
           gap: '16px'
         }}>
           <div style={{
-            background: 'rgba(245, 158, 11, 0.15)',
-            color: '#f59e0b',
+            background: 'rgba(var(--warning-rgb), 0.15)',
+            color: 'var(--warning-color)',
             borderRadius: '8px',
             width: '42px',
             height: '42px',
@@ -413,7 +413,7 @@ export default function AnalyticsView({
         {/* Card 4: Word Count */}
         <div className="analytics-card" style={{
           background: 'var(--bg-sidebar)',
-          border: '1px solid rgba(255, 255, 255, 0.05)',
+          border: '1px solid rgba(var(--ov-rgb), 0.05)',
           borderRadius: '8px',
           padding: '16px',
           display: 'flex',
@@ -421,8 +421,8 @@ export default function AnalyticsView({
           gap: '16px'
         }}>
           <div style={{
-            background: 'rgba(139, 92, 246, 0.15)',
-            color: '#8b5cf6',
+            background: 'rgba(var(--violet-rgb), 0.15)',
+            color: 'var(--violet)',
             borderRadius: '8px',
             width: '42px',
             height: '42px',
@@ -449,7 +449,7 @@ export default function AnalyticsView({
         {/* Column 1: Focus Duration Bar Chart */}
         <div style={{
           background: 'var(--bg-sidebar)',
-          border: '1px solid rgba(255, 255, 255, 0.05)',
+          border: '1px solid rgba(var(--ov-rgb), 0.05)',
           borderRadius: '12px',
           padding: '20px',
           display: 'flex',
@@ -462,7 +462,7 @@ export default function AnalyticsView({
           </div>
 
           {/* SVG Bar Chart */}
-          <div style={{ width: '100%', height: '180px', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', padding: '10px 0', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+          <div style={{ width: '100%', height: '180px', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', padding: '10px 0', borderBottom: '1px solid rgba(var(--ov-rgb), 0.06)' }}>
             {last7Days.map((d, index) => {
               // Bar yüksekliği oranını hesapla (maksimum 140px olacak şekilde)
               const height = (d.minutes / maxFocusMinutes) * 140;
@@ -477,7 +477,7 @@ export default function AnalyticsView({
                   <div style={{
                     width: '28px',
                     height: `${Math.max(height, 4)}px`,
-                    background: d.minutes > 0 ? 'linear-gradient(to top, rgba(99, 102, 241, 0.2), var(--accent))' : 'rgba(255,255,255,0.04)',
+                    background: d.minutes > 0 ? 'linear-gradient(to top, rgba(var(--accent-rgb), 0.2), var(--accent))' : 'rgba(var(--ov-rgb), 0.04)',
                     borderTopLeftRadius: '4px',
                     borderTopRightRadius: '4px',
                     border: d.minutes > 0 ? '1px solid var(--accent)' : 'none',
@@ -497,7 +497,7 @@ export default function AnalyticsView({
         {/* Column 2: Doughnut Task Chart */}
         <div style={{
           background: 'var(--bg-sidebar)',
-          border: '1px solid rgba(255, 255, 255, 0.05)',
+          border: '1px solid rgba(var(--ov-rgb), 0.05)',
           borderRadius: '12px',
           padding: '20px',
           display: 'flex',
@@ -505,7 +505,7 @@ export default function AnalyticsView({
           gap: '16px'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <TrendingUp size={16} style={{ color: '#10b981' }} />
+            <TrendingUp size={16} style={{ color: 'var(--success-color)' }} />
             <span style={{ fontSize: '14px', fontWeight: 600 }}>Görev Tamamlama Analizi</span>
           </div>
 
@@ -546,14 +546,14 @@ export default function AnalyticsView({
             {/* List values */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10b981' }} />
+                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--success-color)' }} />
                 <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Tamamlanan: <strong>{completedTasks}</strong></span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'rgba(255,255,255,0.2)' }} />
+                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'rgba(var(--ov-rgb), 0.2)' }} />
                 <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Bekleyen: <strong>{pendingTasks}</strong></span>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: '6px', marginTop: '2px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderTop: '1px solid rgba(var(--ov-rgb), 0.06)', paddingTop: '6px', marginTop: '2px' }}>
                 <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Toplam Görev: <strong>{totalTasks}</strong></span>
               </div>
             </div>
@@ -564,7 +564,7 @@ export default function AnalyticsView({
       {/* Folder Stats & File Distribution */}
       <div style={{
         background: 'var(--bg-sidebar)',
-        border: '1px solid rgba(255, 255, 255, 0.05)',
+        border: '1px solid rgba(var(--ov-rgb), 0.05)',
         borderRadius: '12px',
         padding: '20px',
         display: 'flex',
@@ -572,7 +572,7 @@ export default function AnalyticsView({
         gap: '16px'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <FileText size={16} style={{ color: '#f59e0b' }} />
+          <FileText size={16} style={{ color: 'var(--warning-color)' }} />
           <span style={{ fontSize: '14px', fontWeight: 600 }}>Klasör Bazlı Dosya Dağılımı</span>
         </div>
 
@@ -591,11 +591,11 @@ export default function AnalyticsView({
                     <span style={{ color: 'var(--text-muted)' }}>{item.count} dosya</span>
                   </div>
                   {/* Progress bar */}
-                  <div style={{ width: '100%', height: '8px', background: 'rgba(255,255,255,0.04)', borderRadius: '4px', overflow: 'hidden' }}>
+                  <div style={{ width: '100%', height: '8px', background: 'rgba(var(--ov-rgb), 0.04)', borderRadius: '4px', overflow: 'hidden' }}>
                     <div style={{
                       width: `${percent}%`,
                       height: '100%',
-                      background: 'linear-gradient(to right, rgba(245, 158, 11, 0.3), #f59e0b)',
+                      background: 'linear-gradient(to right, rgba(var(--warning-rgb), 0.3), var(--warning-color))',
                       borderRadius: '4px'
                     }} />
                   </div>

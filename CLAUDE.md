@@ -18,6 +18,7 @@ Bu dosya, uygulamanın "Geliştir" bölümünden (ve elle) çalışan Claude Cod
 
 ## Kod biçimi
 - Arayüz metinleri **Türkçe**.
+- **Renk:** bileşenlerde ve stillerde ham renk (`#fff`, `rgba(255,255,255,.08)`) yazma; `src/theme/tokens.css` ve `style.css`'teki değişkenleri kullan (`var(--text-primary)`, `rgba(var(--ov-rgb), .08)`, `var(--danger-color)`). Böylece tema tek yerden değişir. Kapsama: `npm run theme:audit` (desktop klasöründe). Veri renkleri (kullanıcının seçtiği, grafik paleti) ve canvas/SVG öznitelikleri istisnadır.
 - Yorumlar **Türkçe** ve *neden* gerektiğini açıklar (ne yaptığını değil). Mevcut dosyalardaki yorum diline uy.
 - Dosyaların mevcut satır sonlarını koru (`App.tsx` gibi bazı dosyalar CRLF). Tek satırlık değişiklik yüzünden tüm dosyanın farkı değişmemeli.
 - Kullanıcıya gösterilen hata mesajları açık ve eyleme yönelik olsun ("ne oldu, ne yapmalı").

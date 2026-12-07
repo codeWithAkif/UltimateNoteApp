@@ -99,8 +99,8 @@ export default function NotesChatView({ notes, fileContents, onSelectNote }: Not
               lineHeight: 1.5,
               whiteSpace: 'pre-wrap',
               background: m.role === 'user' ? '#7c5cff' : (m.isError ? 'var(--bg-tertiary)' : 'var(--bg-secondary)'),
-              color: m.role === 'user' ? '#fff' : (m.isError ? '#ef4444' : 'var(--text-primary)'),
-              border: m.isError ? '1px solid #ef444444' : 'none'
+              color: m.role === 'user' ? 'var(--on-accent)' : (m.isError ? 'var(--danger-color)' : 'var(--text-primary)'),
+              border: m.isError ? '1px solid rgba(var(--danger-rgb), 0.267)' : 'none'
             }}>
               {m.isError && <AlertCircle size={13} style={{ verticalAlign: 'middle', marginRight: '4px' }} />}
               {m.text}
@@ -154,7 +154,7 @@ export default function NotesChatView({ notes, fileContents, onSelectNote }: Not
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             width: '38px', height: '38px', borderRadius: '10px', border: 'none',
             background: isAsking || !input.trim() ? 'var(--bg-tertiary)' : '#7c5cff',
-            color: '#fff', cursor: isAsking || !input.trim() ? 'default' : 'pointer', flexShrink: 0
+            color: 'var(--on-accent)', cursor: isAsking || !input.trim() ? 'default' : 'pointer', flexShrink: 0
           }}
         >
           <Send size={16} />

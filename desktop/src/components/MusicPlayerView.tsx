@@ -453,7 +453,7 @@ export default function MusicPlayerView({
                 display: 'flex',
                 gap: '8px',
                 padding: '0 16px 12px 16px',
-                borderBottom: '1px solid rgba(255, 255, 255, 0.06)'
+                borderBottom: '1px solid rgba(var(--ov-rgb), 0.06)'
               }}>
                 <input
                   type="text"
@@ -462,11 +462,11 @@ export default function MusicPlayerView({
                   onChange={(e) => setYoutubeUrlInput(e.target.value)}
                   style={{
                     flex: 1,
-                    background: 'rgba(255, 255, 255, 0.05)',
-                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                    background: 'rgba(var(--ov-rgb), 0.05)',
+                    border: '1px solid rgba(var(--ov-rgb), 0.1)',
                     borderRadius: '6px',
                     padding: '6px 12px',
-                    color: '#fff',
+                    color: 'var(--text-strong)',
                     fontSize: '12px'
                   }}
                 />
@@ -475,7 +475,7 @@ export default function MusicPlayerView({
                   disabled={ytLoading}
                   style={{
                     background: 'var(--accent-color)',
-                    color: '#fff',
+                    color: 'var(--on-accent)',
                     border: 'none',
                     borderRadius: '6px',
                     padding: '6px 12px',
@@ -496,10 +496,10 @@ export default function MusicPlayerView({
                     padding: '8px 12px',
                     margin: '0 12px 12px 12px',
                     borderRadius: '8px',
-                    background: 'rgba(99, 102, 241, 0.1)',
-                    border: '1px solid rgba(99, 102, 241, 0.2)',
+                    background: 'rgba(var(--accent-rgb), 0.1)',
+                    border: '1px solid rgba(var(--accent-rgb), 0.2)',
                     fontSize: '12px',
-                    color: '#e1e1e6'
+                    color: 'var(--text-body)'
                   }}>
                     <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <Cloud size={14} className="text-accent" style={{ color: 'var(--accent-color)' }} />
@@ -510,8 +510,8 @@ export default function MusicPlayerView({
                       style={{
                         padding: '4px 8px',
                         borderRadius: '4px',
-                        background: '#6366f1',
-                        color: '#fff',
+                        background: 'var(--accent-color)',
+                        color: 'var(--on-accent)',
                         border: 'none',
                         cursor: 'pointer',
                         fontSize: '11px',
@@ -589,13 +589,13 @@ export default function MusicPlayerView({
                             <span className="track-name">
                               {track.name}
                               {isMissing && <span style={{ fontSize: '10px', color: '#888', marginLeft: '6px' }}>(Bulutta)</span>}
-                              {track.source === 'youtube' && <span style={{ fontSize: '10px', color: '#ef4444', marginLeft: '6px' }}>(YouTube)</span>}
+                              {track.source === 'youtube' && <span style={{ fontSize: '10px', color: 'var(--danger-color)', marginLeft: '6px' }}>(YouTube)</span>}
                             </span>
                           </div>
                           {isMissing && !isDownloading && (
                             <button
                               className="btn-delete-track"
-                              style={{ marginRight: '6px', color: '#6366f1' }}
+                              style={{ marginRight: '6px', color: 'var(--accent-color)' }}
                               onClick={async (e) => {
                                 e.stopPropagation();
                                 setDownloadingPaths(prev => ({ ...prev, [track.path]: true }));

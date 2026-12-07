@@ -115,7 +115,7 @@ export default function TaskAttachmentsModal({ taskTitle, attachments, onAdd, on
           <input ref={input} type="file" multiple style={{ display: 'none' }} onChange={(e) => { void add(Array.from(e.target.files || [])); e.target.value = ''; }} />
         </div>
 
-        {error && <div style={{ marginTop: '10px', fontSize: '12.5px', color: '#ef4444', overflowWrap: 'anywhere' }}>{error}</div>}
+        {error && <div style={{ marginTop: '10px', fontSize: '12.5px', color: 'var(--danger-color)', overflowWrap: 'anywhere' }}>{error}</div>}
 
         <div style={{ marginTop: '14px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
           {attachments.length === 0 && <div style={{ fontSize: '12.5px', color: 'var(--text-muted)' }}>Bu görevde henüz ek yok.</div>}
@@ -141,7 +141,7 @@ export default function TaskAttachmentsModal({ taskTitle, attachments, onAdd, on
         </div>
       </div>
       {big && (
-        <div onClick={() => setBig(null)} style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, zIndex: 2400, background: 'rgba(0,0,0,0.85)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px', cursor: 'zoom-out' }}>
+        <div onClick={() => setBig(null)} style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, zIndex: 2400, background: 'rgba(var(--sh-rgb), 0.85)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px', cursor: 'zoom-out' }}>
           <img src={big} alt="Önizleme" style={{ maxWidth: '100%', maxHeight: '100%', borderRadius: '8px' }} />
         </div>
       )}

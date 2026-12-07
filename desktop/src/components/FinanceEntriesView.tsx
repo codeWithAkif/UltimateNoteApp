@@ -166,7 +166,7 @@ const FinanceEntriesView: React.FC<FinanceEntriesViewProps> = ({
               style={{
                 padding: '6px 12px', borderRadius: '4px', border: 'none', fontSize: '12px', fontWeight: 500, cursor: 'pointer',
                 background: subView === v ? 'var(--accent-color)' : 'transparent',
-                color: subView === v ? '#fff' : 'var(--text-secondary)'
+                color: subView === v ? 'var(--on-accent)' : 'var(--text-secondary)'
               }}
             >
               {v === 'list' ? 'Kayıtlar' : v === 'report' ? 'Aylık Rapor' : v === 'categories' ? 'Kategoriler' : `İçe Aktar${pendingImportCandidates.length > 0 ? ` (${pendingImportCandidates.length})` : ''}`}
@@ -176,7 +176,7 @@ const FinanceEntriesView: React.FC<FinanceEntriesViewProps> = ({
         {subView === 'list' && (
           <button
             onClick={openAddForm}
-            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '7px 14px', background: 'var(--accent-color)', color: '#fff', border: 'none', borderRadius: '6px', fontSize: '12px', fontWeight: 600, cursor: 'pointer' }}
+            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '7px 14px', background: 'var(--accent-color)', color: 'var(--on-accent)', border: 'none', borderRadius: '6px', fontSize: '12px', fontWeight: 600, cursor: 'pointer' }}
           >
             <Plus size={14} /> Yeni Kayıt
           </button>
@@ -192,9 +192,9 @@ const FinanceEntriesView: React.FC<FinanceEntriesViewProps> = ({
             style={{ width: '160px', padding: '6px 10px', fontSize: '12px', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '4px', color: 'var(--text-primary)' }}
           />
           <div style={{ display: 'flex', gap: '12px', fontSize: '12px' }}>
-            <span style={{ color: '#10b981' }}>Gelir: {monthTotals.gelir.toLocaleString('tr-TR')} TL</span>
-            <span style={{ color: '#ef4444' }}>Gider: {monthTotals.gider.toLocaleString('tr-TR')} TL</span>
-            <span style={{ color: monthTotals.gelir - monthTotals.gider >= 0 ? '#10b981' : '#ef4444' }}>
+            <span style={{ color: 'var(--success-color)' }}>Gelir: {monthTotals.gelir.toLocaleString('tr-TR')} TL</span>
+            <span style={{ color: 'var(--danger-color)' }}>Gider: {monthTotals.gider.toLocaleString('tr-TR')} TL</span>
+            <span style={{ color: monthTotals.gelir - monthTotals.gider >= 0 ? 'var(--success-color)' : 'var(--danger-color)' }}>
               Net: {(monthTotals.gelir - monthTotals.gider).toLocaleString('tr-TR')} TL
             </span>
           </div>
@@ -209,7 +209,7 @@ const FinanceEntriesView: React.FC<FinanceEntriesViewProps> = ({
             const cat = categories.find(c => c.name === entry.category);
             return (
               <div key={entry.id} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 12px', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '6px' }}>
-                <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: cat?.color || '#94a3b8', flexShrink: 0 }} />
+                <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: cat?.color || 'var(--text-soft)', flexShrink: 0 }} />
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: '12.5px', fontWeight: 600, color: 'var(--text-primary)', display: 'flex', gap: '8px', alignItems: 'center' }}>
                     <span>{entry.category}</span>
@@ -223,14 +223,14 @@ const FinanceEntriesView: React.FC<FinanceEntriesViewProps> = ({
                   )}
                   {entry.note && <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '2px' }}>{entry.note}</div>}
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: entry.type === 'gelir' ? '#10b981' : entry.type === 'gider' ? '#ef4444' : 'var(--text-secondary)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: entry.type === 'gelir' ? 'var(--success-color)' : entry.type === 'gider' ? 'var(--danger-color)' : 'var(--text-secondary)' }}>
                   {entry.type === 'gelir' ? <TrendingUp size={14} /> : entry.type === 'gider' ? <TrendingDown size={14} /> : null}
                   <span style={{ fontSize: '13px', fontWeight: 700 }}>{entry.amount.toLocaleString('tr-TR')} TL</span>
                 </div>
                 <button onClick={() => openEditForm(entry)} style={{ background: 'transparent', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', padding: '4px' }}>
                   <Pencil size={13} />
                 </button>
-                <button onClick={() => onDeleteEntry(entry.id)} style={{ background: 'transparent', border: 'none', color: '#ef4444', cursor: 'pointer', padding: '4px' }}>
+                <button onClick={() => onDeleteEntry(entry.id)} style={{ background: 'transparent', border: 'none', color: 'var(--danger-color)', cursor: 'pointer', padding: '4px' }}>
                   <Trash2 size={13} />
                 </button>
               </div>
@@ -291,7 +291,7 @@ const FinanceEntriesView: React.FC<FinanceEntriesViewProps> = ({
             </div>
             <button
               onClick={async () => { if (newCategoryName.trim()) { await onAddCategory(newCategoryName.trim(), newCategoryColor); setNewCategoryName(''); } }}
-              style={{ padding: '7px 14px', background: 'var(--accent-color)', color: '#fff', border: 'none', borderRadius: '4px', fontSize: '12px', cursor: 'pointer' }}
+              style={{ padding: '7px 14px', background: 'var(--accent-color)', color: 'var(--on-accent)', border: 'none', borderRadius: '4px', fontSize: '12px', cursor: 'pointer' }}
             >
               Ekle
             </button>
@@ -299,9 +299,9 @@ const FinanceEntriesView: React.FC<FinanceEntriesViewProps> = ({
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
             {categories.map(cat => (
               <div key={cat.name} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 12px', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '6px' }}>
-                <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: cat.color || '#94a3b8' }} />
+                <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: cat.color || 'var(--text-soft)' }} />
                 <span style={{ flex: 1, fontSize: '12.5px', color: 'var(--text-primary)' }}>{cat.name}</span>
-                <button onClick={() => onDeleteCategory(cat.name)} style={{ background: 'transparent', border: 'none', color: '#ef4444', cursor: 'pointer', padding: '4px' }}>
+                <button onClick={() => onDeleteCategory(cat.name)} style={{ background: 'transparent', border: 'none', color: 'var(--danger-color)', cursor: 'pointer', padding: '4px' }}>
                   <Trash2 size={13} />
                 </button>
               </div>
@@ -338,7 +338,7 @@ const FinanceEntriesView: React.FC<FinanceEntriesViewProps> = ({
                     setSelectedImportKeys(new Set());
                   }}
                   disabled={selectedImportKeys.size === 0}
-                  style={{ padding: '5px 14px', fontSize: '11px', fontWeight: 600, background: selectedImportKeys.size === 0 ? 'rgba(16,185,129,0.3)' : '#10b981', border: 'none', borderRadius: '4px', color: '#fff', cursor: selectedImportKeys.size === 0 ? 'not-allowed' : 'pointer' }}
+                  style={{ padding: '5px 14px', fontSize: '11px', fontWeight: 600, background: selectedImportKeys.size === 0 ? 'rgba(var(--success-rgb), 0.3)' : 'var(--success-color)', border: 'none', borderRadius: '4px', color: 'var(--on-accent)', cursor: selectedImportKeys.size === 0 ? 'not-allowed' : 'pointer' }}
                 >
                   Seçilenleri İçe Aktar ({selectedImportKeys.size})
                 </button>
@@ -371,7 +371,7 @@ const FinanceEntriesView: React.FC<FinanceEntriesViewProps> = ({
       {isFormOpen && (
         <div
           onClick={() => setIsFormOpen(false)}
-          style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}
+          style={{ position: 'fixed', inset: 0, background: 'rgba(var(--sh-rgb), 0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}
         >
           <div onClick={e => e.stopPropagation()} style={{ background: 'var(--bg-primary)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '20px', width: '420px', maxWidth: '92vw', maxHeight: '86vh', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -427,7 +427,7 @@ const FinanceEntriesView: React.FC<FinanceEntriesViewProps> = ({
                       onChange={e => setFormItems(prev => prev.map((it, i) => i === idx ? { ...it, price: parseFloat(e.target.value) || 0 } : it))}
                       style={{ width: '70px', padding: '5px 8px', fontSize: '11.5px', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '4px', color: 'var(--text-primary)' }} />
                     <button onClick={() => setFormItems(prev => prev.filter((_, i) => i !== idx))}
-                      style={{ background: 'transparent', border: 'none', color: '#ef4444', cursor: 'pointer' }}>✕</button>
+                      style={{ background: 'transparent', border: 'none', color: 'var(--danger-color)', cursor: 'pointer' }}>✕</button>
                   </div>
                 ))}
               </div>
@@ -446,7 +446,7 @@ const FinanceEntriesView: React.FC<FinanceEntriesViewProps> = ({
             <button
               onClick={handleSubmitForm}
               disabled={!formCategory || !formAmount}
-              style={{ marginTop: '4px', padding: '10px', background: (!formCategory || !formAmount) ? 'rgba(16,185,129,0.3)' : '#10b981', border: 'none', borderRadius: '6px', color: '#fff', fontWeight: 'bold', fontSize: '13px', cursor: (!formCategory || !formAmount) ? 'not-allowed' : 'pointer' }}
+              style={{ marginTop: '4px', padding: '10px', background: (!formCategory || !formAmount) ? 'rgba(var(--success-rgb), 0.3)' : 'var(--success-color)', border: 'none', borderRadius: '6px', color: 'var(--on-accent)', fontWeight: 'bold', fontSize: '13px', cursor: (!formCategory || !formAmount) ? 'not-allowed' : 'pointer' }}
             >
               Kaydet
             </button>

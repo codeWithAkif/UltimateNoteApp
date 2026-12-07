@@ -332,7 +332,7 @@ export default function DashboardView({
         return (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', height: '100%' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Sun size={16} style={{ color: '#f59e0b' }} />
+              <Sun size={16} style={{ color: 'var(--warning-color)' }} />
               <span style={{ fontSize: '13px', fontWeight: 600 }}>Bugün</span>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', flex: 1, overflowY: 'auto', maxHeight: '220px' }}>
@@ -344,26 +344,26 @@ export default function DashboardView({
                     <div
                       key={`o-${idx}`}
                       onClick={() => onSelectNote(t.path)}
-                      style={{ display: 'flex', flexDirection: 'column', gap: '2px', cursor: 'pointer', padding: '6px 8px', borderRadius: '6px', background: 'rgba(239, 68, 68, 0.06)' }}
+                      style={{ display: 'flex', flexDirection: 'column', gap: '2px', cursor: 'pointer', padding: '6px 8px', borderRadius: '6px', background: 'rgba(var(--danger-rgb), 0.06)' }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <AlertTriangle size={11} style={{ color: '#ef4444', flexShrink: 0 }} />
+                        <AlertTriangle size={11} style={{ color: 'var(--danger-color)', flexShrink: 0 }} />
                         <span style={{ fontSize: '12px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.text || '(başlıksız görev)'}</span>
                       </div>
-                      <span style={{ fontSize: '10px', color: '#ef4444', marginLeft: '17px' }}>{t.dueDate} · {t.noteName}</span>
+                      <span style={{ fontSize: '10px', color: 'var(--danger-color)', marginLeft: '17px' }}>{t.dueDate} · {t.noteName}</span>
                     </div>
                   ))}
                   {dueToday.map((t, idx) => (
                     <div
                       key={`t-${idx}`}
                       onClick={() => onSelectNote(t.path)}
-                      style={{ display: 'flex', flexDirection: 'column', gap: '2px', cursor: 'pointer', padding: '6px 8px', borderRadius: '6px', background: 'rgba(245, 158, 11, 0.06)' }}
+                      style={{ display: 'flex', flexDirection: 'column', gap: '2px', cursor: 'pointer', padding: '6px 8px', borderRadius: '6px', background: 'rgba(var(--warning-rgb), 0.06)' }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <Sun size={11} style={{ color: '#f59e0b', flexShrink: 0 }} />
+                        <Sun size={11} style={{ color: 'var(--warning-color)', flexShrink: 0 }} />
                         <span style={{ fontSize: '12px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.text || '(başlıksız görev)'}</span>
                       </div>
-                      <span style={{ fontSize: '10px', color: '#f59e0b', marginLeft: '17px' }}>{t.noteName}</span>
+                      <span style={{ fontSize: '10px', color: 'var(--warning-color)', marginLeft: '17px' }}>{t.noteName}</span>
                     </div>
                   ))}
                 </>
@@ -379,7 +379,7 @@ export default function DashboardView({
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', height: '100%' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Sparkles size={16} style={{ color: '#c084fc' }} />
+                <Sparkles size={16} style={{ color: 'var(--purple-soft)' }} />
                 <span style={{ fontSize: '13px', fontWeight: 600 }}>Haftalık Özet</span>
               </div>
               {weeklySummaryText && (
@@ -397,7 +397,7 @@ export default function DashboardView({
             {weeklyDigest.recentlyEdited.length === 0 ? (
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', textAlign: 'center', padding: '12px 0' }}>Bu hafta henüz düzenlenen not yok.</div>
             ) : weeklySummaryError ? (
-              <div style={{ fontSize: '11.5px', color: '#ef4444' }}>{weeklySummaryError}</div>
+              <div style={{ fontSize: '11.5px', color: 'var(--danger-color)' }}>{weeklySummaryError}</div>
             ) : weeklySummaryText ? (
               <p style={{ margin: 0, fontSize: '12.5px', lineHeight: 1.6, color: 'var(--text-primary)' }}>{weeklySummaryText}</p>
             ) : (
@@ -474,7 +474,7 @@ export default function DashboardView({
         return (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', height: '100%' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <FileText size={16} style={{ color: '#f59e0b' }} />
+              <FileText size={16} style={{ color: 'var(--warning-color)' }} />
               <span style={{ fontSize: '13px', fontWeight: 600 }}>Son Düzenlenen Notlar</span>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -488,8 +488,8 @@ export default function DashboardView({
                     justifyContent: 'space-between',
                     padding: '8px 10px',
                     borderRadius: '6px',
-                    background: 'rgba(255,255,255,0.02)',
-                    border: '1px solid rgba(255,255,255,0.04)',
+                    background: 'rgba(var(--ov-rgb), 0.02)',
+                    border: '1px solid rgba(var(--ov-rgb), 0.04)',
                     cursor: 'pointer',
                     fontSize: '12px',
                     transition: 'all 0.2s ease'
@@ -510,7 +510,7 @@ export default function DashboardView({
         return (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', height: '100%' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <CheckSquare size={16} style={{ color: '#10b981' }} />
+              <CheckSquare size={16} style={{ color: 'var(--success-color)' }} />
               <span style={{ fontSize: '13px', fontWeight: 600 }}>Gelen Kutusu Görevleri</span>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', flex: 1 }}>
@@ -518,8 +518,8 @@ export default function DashboardView({
                 <div style={{ fontSize: '12px', color: 'var(--text-muted)', textAlign: 'center', padding: '12px 0' }}>Planlanmış görev yok</div>
               ) : (
                 pendingInboxTasks.map((task, idx) => (
-                  <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', padding: '6px 8px', borderRadius: '4px', background: 'rgba(255,255,255,0.01)' }}>
-                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#10b981' }} />
+                  <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', padding: '6px 8px', borderRadius: '4px', background: 'rgba(var(--ov-rgb), 0.01)' }}>
+                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--success-color)' }} />
                     <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{task}</span>
                   </div>
                 ))
@@ -566,7 +566,7 @@ export default function DashboardView({
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', height: '100%' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <BarChart2 size={16} style={{ color: '#8b5cf6' }} />
+                <BarChart2 size={16} style={{ color: 'var(--violet)' }} />
                 <span style={{ fontSize: '13px', fontWeight: 600 }}>Verimlilik Özet</span>
               </div>
               <button
@@ -604,34 +604,34 @@ export default function DashboardView({
               </button>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-              <div style={{ background: 'rgba(255,255,255,0.02)', padding: '10px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.04)' }}>
+              <div style={{ background: 'rgba(var(--ov-rgb), 0.02)', padding: '10px', borderRadius: '6px', border: '1px solid rgba(var(--ov-rgb), 0.04)' }}>
                 <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>TOPLAM GÖREV</div>
                 <div style={{ fontSize: '18px', fontWeight: 700, marginTop: '2px' }}>{stats.completed + stats.pending}</div>
               </div>
-              <div style={{ background: 'rgba(255,255,255,0.02)', padding: '10px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.04)' }}>
+              <div style={{ background: 'rgba(var(--ov-rgb), 0.02)', padding: '10px', borderRadius: '6px', border: '1px solid rgba(var(--ov-rgb), 0.04)' }}>
                 <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>TAMAMLANAN</div>
-                <div style={{ fontSize: '18px', fontWeight: 700, marginTop: '2px', color: '#10b981' }}>{stats.completed}</div>
+                <div style={{ fontSize: '18px', fontWeight: 700, marginTop: '2px', color: 'var(--success-color)' }}>{stats.completed}</div>
               </div>
-              <div style={{ background: 'rgba(255,255,255,0.02)', padding: '10px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.04)' }}>
+              <div style={{ background: 'rgba(var(--ov-rgb), 0.02)', padding: '10px', borderRadius: '6px', border: '1px solid rgba(var(--ov-rgb), 0.04)' }}>
                 <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>TOPLAM KELİME</div>
                 <div style={{ fontSize: '18px', fontWeight: 700, marginTop: '2px' }}>{stats.totalWords.toLocaleString()}</div>
               </div>
-              <div style={{ background: 'rgba(255,255,255,0.02)', padding: '10px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.04)' }}>
+              <div style={{ background: 'rgba(var(--ov-rgb), 0.02)', padding: '10px', borderRadius: '6px', border: '1px solid rgba(var(--ov-rgb), 0.04)' }}>
                 <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>TOPLAM NOT</div>
-                <div style={{ fontSize: '18px', fontWeight: 700, marginTop: '2px', color: '#8b5cf6' }}>{stats.totalNotes}</div>
+                <div style={{ fontSize: '18px', fontWeight: 700, marginTop: '2px', color: 'var(--violet)' }}>{stats.totalNotes}</div>
               </div>
               
               {/* Projede yazılan kodun ne için gerekli olduğunu açıklayan Türkçe yorum satırı (Kural 5):
                   Dinamik yazma hızı istatistikleri (En Yüksek WPM ve Ortalama WPM). */}
-              <div style={{ background: 'rgba(255,255,255,0.02)', padding: '10px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.04)' }}>
+              <div style={{ background: 'rgba(var(--ov-rgb), 0.02)', padding: '10px', borderRadius: '6px', border: '1px solid rgba(var(--ov-rgb), 0.04)' }}>
                 <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>EN YÜKSEK HIZ</div>
-                <div style={{ fontSize: '18px', fontWeight: 700, marginTop: '2px', color: '#f59e0b' }}>
+                <div style={{ fontSize: '18px', fontWeight: 700, marginTop: '2px', color: 'var(--warning-color)' }}>
                   {localStorage.getItem('typing_max_wpm') || '0'} WPM
                 </div>
               </div>
-              <div style={{ background: 'rgba(255,255,255,0.02)', padding: '10px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.04)' }}>
+              <div style={{ background: 'rgba(var(--ov-rgb), 0.02)', padding: '10px', borderRadius: '6px', border: '1px solid rgba(var(--ov-rgb), 0.04)' }}>
                 <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>ORTALAMA HIZ</div>
-                <div style={{ fontSize: '18px', fontWeight: 700, marginTop: '2px', color: '#3b82f6' }}>
+                <div style={{ fontSize: '18px', fontWeight: 700, marginTop: '2px', color: 'var(--blue)' }}>
                   {(() => {
                     const totalChars = Number(localStorage.getItem('typing_total_chars') || '0');
                     const totalTimeMs = Number(localStorage.getItem('typing_total_time_ms') || '0');
@@ -651,12 +651,12 @@ export default function DashboardView({
               <span style={{ fontSize: '13px', fontWeight: 600 }}>Müzik Oynatıcı</span>
             </div>
             {currentTrack ? (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', alignItems: 'center', background: 'rgba(0,0,0,0.15)', padding: '12px', borderRadius: '8px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', alignItems: 'center', background: 'rgba(var(--sh-rgb), 0.15)', padding: '12px', borderRadius: '8px' }}>
                 <div style={{ fontSize: '11px', fontWeight: 500, maxWidth: '240px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   🎵 {currentTrack.name}
                 </div>
                 <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-                  <button onClick={onPrev} style={{ background: 'transparent', border: 'none', color: '#e1e1e6', cursor: 'pointer' }}><SkipBack size={14} /></button>
+                  <button onClick={onPrev} style={{ background: 'transparent', border: 'none', color: 'var(--text-body)', cursor: 'pointer' }}><SkipBack size={14} /></button>
                   <button
                     onClick={onPlayPause}
                     style={{
@@ -674,7 +674,7 @@ export default function DashboardView({
                   >
                     {isPlaying ? <Pause size={12} fill="white" /> : <Play size={12} fill="white" style={{ marginLeft: '1px' }} />}
                   </button>
-                  <button onClick={onNext} style={{ background: 'transparent', border: 'none', color: '#e1e1e6', cursor: 'pointer' }}><SkipForward size={14} /></button>
+                  <button onClick={onNext} style={{ background: 'transparent', border: 'none', color: 'var(--text-body)', cursor: 'pointer' }}><SkipForward size={14} /></button>
                 </div>
               </div>
             ) : (
@@ -718,7 +718,7 @@ export default function DashboardView({
               onDrop={(e) => handleDrop(e, id)}
               style={{
                 background: 'var(--bg-sidebar)',
-                border: isOver ? '1px dashed var(--accent)' : '1px solid rgba(255, 255, 255, 0.05)',
+                border: isOver ? '1px dashed var(--accent)' : '1px solid rgba(var(--ov-rgb), 0.05)',
                 borderRadius: '12px',
                 padding: '16px 20px 20px 20px',
                 minHeight: '180px',
@@ -727,7 +727,7 @@ export default function DashboardView({
                 position: 'relative',
                 transform: isOver ? 'scale(0.98)' : 'scale(1)',
                 transition: 'all 0.2s ease',
-                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)'
+                boxShadow: '0 4px 6px -1px rgba(var(--sh-rgb), 0.1), 0 2px 4px -1px rgba(var(--sh-rgb), 0.06)'
               }}
             >
               {/* Drag Handle Top Bar */}

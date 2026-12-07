@@ -626,7 +626,7 @@ export default function InboxView({
               fontSize: '12px',
               fontWeight: '600',
               background: filterType === 'all' ? 'var(--accent-color)' : 'transparent',
-              color: filterType === 'all' ? '#fff' : 'var(--text-secondary)',
+              color: filterType === 'all' ? 'var(--on-accent)' : 'var(--text-secondary)',
               border: 'none'
             }}
           >
@@ -641,7 +641,7 @@ export default function InboxView({
               fontSize: '12px',
               fontWeight: '600',
               background: filterType === 'notes' ? 'var(--accent-color)' : 'transparent',
-              color: filterType === 'notes' ? '#fff' : 'var(--text-secondary)',
+              color: filterType === 'notes' ? 'var(--on-accent)' : 'var(--text-secondary)',
               border: 'none'
             }}
           >
@@ -656,7 +656,7 @@ export default function InboxView({
               fontSize: '12px',
               fontWeight: '600',
               background: filterType === 'todos' ? 'var(--accent-color)' : 'transparent',
-              color: filterType === 'todos' ? '#fff' : 'var(--text-secondary)',
+              color: filterType === 'todos' ? 'var(--on-accent)' : 'var(--text-secondary)',
               border: 'none'
             }}
           >
@@ -696,8 +696,8 @@ export default function InboxView({
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
-              background: 'rgba(99, 102, 241, 0.1)',
-              border: '1px solid rgba(99, 102, 241, 0.3)',
+              background: 'rgba(var(--accent-rgb), 0.1)',
+              border: '1px solid rgba(var(--accent-rgb), 0.3)',
               borderRadius: '8px',
               padding: '10px 16px',
               marginBottom: '16px'
@@ -718,9 +718,9 @@ export default function InboxView({
                   }
                 }}
                 style={{
-                  background: 'rgba(20,20,25,0.8)',
+                  background: 'rgba(var(--surface-deep-rgb), 0.8)',
                   color: 'var(--text-primary)',
-                  border: '1px solid rgba(99, 102, 241, 0.2)',
+                  border: '1px solid rgba(var(--accent-rgb), 0.2)',
                   padding: '4px 10px',
                   borderRadius: '6px',
                   fontSize: '12px',
@@ -741,9 +741,9 @@ export default function InboxView({
                   display: 'flex',
                   alignItems: 'center',
                   gap: '4px',
-                  background: 'rgba(239, 68, 68, 0.15)',
-                  color: '#f87171',
-                  border: '1px solid rgba(239, 68, 68, 0.3)',
+                  background: 'rgba(var(--danger-rgb), 0.15)',
+                  color: 'var(--danger-soft)',
+                  border: '1px solid rgba(var(--danger-rgb), 0.3)',
                   padding: '6px 12px',
                   borderRadius: '6px',
                   fontSize: '12px',
@@ -776,7 +776,7 @@ export default function InboxView({
       <div className="triage-content-scroller" style={{ flex: 1, overflowY: 'auto', paddingRight: '4px' }}>
         {isLoading ? (
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '200px', color: 'var(--text-muted)' }}>
-            <div className="spinner" style={{ border: '2px solid rgba(255,255,255,0.1)', borderTop: '2px solid var(--accent-color)', borderRadius: '50%', width: '24px', height: '24px', animation: 'spin 1s linear infinite', marginBottom: '12px' }}></div>
+            <div className="spinner" style={{ border: '2px solid rgba(var(--ov-rgb), 0.1)', borderTop: '2px solid var(--accent-color)', borderRadius: '50%', width: '24px', height: '24px', animation: 'spin 1s linear infinite', marginBottom: '12px' }}></div>
             <span>Gelen Kutusu analiz ediliyor...</span>
           </div>
         ) : filteredItems.length === 0 ? (
@@ -793,7 +793,7 @@ export default function InboxView({
                   marginTop: '16px',
                   padding: '8px 16px',
                   background: 'var(--accent-color)',
-                  color: '#fff',
+                  color: 'var(--on-accent)',
                   borderRadius: '6px',
                   fontSize: '12px',
                   fontWeight: '700',
@@ -834,7 +834,7 @@ export default function InboxView({
                     justifyContent: 'space-between',
                     position: 'relative',
                     transition: 'all 0.2s',
-                    boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
+                    boxShadow: '0 4px 12px rgba(var(--sh-rgb), 0.1)'
                   }}
                 >
                   
@@ -892,7 +892,7 @@ export default function InboxView({
                           style={{
                             width: '100%',
                             minHeight: '60px',
-                            background: 'rgba(0,0,0,0.3)',
+                            background: 'rgba(var(--sh-rgb), 0.3)',
                             border: '1px solid var(--accent-color)',
                             borderRadius: '6px',
                             padding: '8px',
@@ -920,7 +920,7 @@ export default function InboxView({
                             style={{
                               background: 'var(--success-color)',
                               border: 'none',
-                              color: '#fff',
+                              color: 'var(--on-accent)',
                               borderRadius: '4px',
                               cursor: 'pointer',
                               padding: '4px 8px',
@@ -951,7 +951,7 @@ export default function InboxView({
 
                     {/* Render Subtasks list under parent content */}
                     {item.subtasks && item.subtasks.length > 0 && (
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginTop: '12px', padding: '10px 12px', borderRadius: '8px', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.04)' }}>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginTop: '12px', padding: '10px 12px', borderRadius: '8px', background: 'rgba(var(--ov-rgb), 0.02)', border: '1px solid rgba(var(--ov-rgb), 0.04)' }}>
                         <span style={{ fontSize: '10.5px', fontWeight: '700', color: 'var(--text-muted)', textTransform: 'uppercase', marginBottom: '2px', display: 'block' }}>Alt Görevler:</span>
                         {item.subtasks.map((sub, idx) => (
                           <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: 'var(--text-secondary)' }}>
@@ -970,9 +970,9 @@ export default function InboxView({
                             key={t}
                             style={{
                               fontSize: '9.5px',
-                              background: 'rgba(16, 185, 129, 0.1)',
+                              background: 'rgba(var(--success-rgb), 0.1)',
                               color: 'var(--success-color)',
-                              border: '1px solid rgba(16, 185, 129, 0.15)',
+                              border: '1px solid rgba(var(--success-rgb), 0.15)',
                               padding: '1px 5px',
                               borderRadius: '4px'
                             }}
@@ -985,7 +985,7 @@ export default function InboxView({
                   </div>
 
                   {/* Actions Bar */}
-                  <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid rgba(255,255,255,0.05)', paddingTop: '10px', marginTop: '10px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid rgba(var(--ov-rgb), 0.05)', paddingTop: '10px', marginTop: '10px' }}>
                     
                     {/* Left: Quick Actions */}
                     <div style={{ display: 'flex', gap: '6px' }}>
@@ -1002,8 +1002,8 @@ export default function InboxView({
                           width: '28px',
                           height: '28px',
                           borderRadius: '6px',
-                          background: 'rgba(255,255,255,0.03)',
-                          border: '1px solid rgba(255,255,255,0.05)',
+                          background: 'rgba(var(--ov-rgb), 0.03)',
+                          border: '1px solid rgba(var(--ov-rgb), 0.05)',
                           cursor: 'pointer',
                           color: 'var(--text-secondary)'
                         }}
@@ -1023,8 +1023,8 @@ export default function InboxView({
                           width: '28px',
                           height: '28px',
                           borderRadius: '6px',
-                          background: 'rgba(255,255,255,0.03)',
-                          border: '1px solid rgba(255,255,255,0.05)',
+                          background: 'rgba(var(--ov-rgb), 0.03)',
+                          border: '1px solid rgba(var(--ov-rgb), 0.05)',
                           cursor: 'pointer',
                           color: 'var(--text-secondary)'
                         }}
@@ -1044,8 +1044,8 @@ export default function InboxView({
                           width: '28px',
                           height: '28px',
                           borderRadius: '6px',
-                          background: 'rgba(255,255,255,0.03)',
-                          border: '1px solid rgba(255,255,255,0.05)',
+                          background: 'rgba(var(--ov-rgb), 0.03)',
+                          border: '1px solid rgba(var(--ov-rgb), 0.05)',
                           cursor: 'pointer',
                           color: 'var(--text-secondary)'
                         }}
@@ -1065,8 +1065,8 @@ export default function InboxView({
                           width: '28px',
                           height: '28px',
                           borderRadius: '6px',
-                          background: 'rgba(255,255,255,0.03)',
-                          border: '1px solid rgba(255,255,255,0.05)',
+                          background: 'rgba(var(--ov-rgb), 0.03)',
+                          border: '1px solid rgba(var(--ov-rgb), 0.05)',
                           cursor: 'pointer',
                           color: 'var(--text-secondary)'
                         }}
@@ -1087,10 +1087,10 @@ export default function InboxView({
                         width: '28px',
                         height: '28px',
                         borderRadius: '6px',
-                        background: 'rgba(239, 68, 68, 0.05)',
-                        border: '1px solid rgba(239, 68, 68, 0.1)',
+                        background: 'rgba(var(--danger-rgb), 0.05)',
+                        border: '1px solid rgba(var(--danger-rgb), 0.1)',
                         cursor: 'pointer',
-                        color: '#f87171'
+                        color: 'var(--danger-soft)'
                       }}
                     >
                       <Trash2 size={13} />
@@ -1147,7 +1147,7 @@ export default function InboxView({
                 </select>
               </div>
 
-              <div style={{ background: 'rgba(99, 102, 241, 0.05)', padding: '10px', borderRadius: '6px', border: '1px solid rgba(99, 102, 241, 0.1)' }}>
+              <div style={{ background: 'rgba(var(--accent-rgb), 0.05)', padding: '10px', borderRadius: '6px', border: '1px solid rgba(var(--accent-rgb), 0.1)' }}>
                 <span style={{ fontSize: '11px', fontWeight: '600', color: 'var(--text-muted)' }}>Öğe Metni:</span>
                 <p style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '4px', fontStyle: 'italic' }}>{movingItem.content}</p>
               </div>
@@ -1200,7 +1200,7 @@ export default function InboxView({
                 />
               </div>
 
-              <div style={{ background: 'rgba(99, 102, 241, 0.05)', padding: '10px', borderRadius: '6px', border: '1px solid rgba(99, 102, 241, 0.1)' }}>
+              <div style={{ background: 'rgba(var(--accent-rgb), 0.05)', padding: '10px', borderRadius: '6px', border: '1px solid rgba(var(--accent-rgb), 0.1)' }}>
                 <span style={{ fontSize: '11px', fontWeight: '600', color: 'var(--text-muted)' }}>İçerik Aktarımı:</span>
                 <p style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '4px', fontStyle: 'italic' }}>{convertingItem.content}</p>
               </div>
@@ -1246,7 +1246,7 @@ export default function InboxView({
                 />
               </div>
 
-              <div style={{ background: 'rgba(99, 102, 241, 0.05)', padding: '10px', borderRadius: '6px', border: '1px solid rgba(99, 102, 241, 0.1)' }}>
+              <div style={{ background: 'rgba(var(--accent-rgb), 0.05)', padding: '10px', borderRadius: '6px', border: '1px solid rgba(var(--accent-rgb), 0.1)' }}>
                 <span style={{ fontSize: '11px', fontWeight: '600', color: 'var(--text-muted)' }}>Öğe:</span>
                 <p style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '4px', fontStyle: 'italic' }}>{snoozingItem.content}</p>
               </div>

@@ -79,7 +79,7 @@ export default function TaskExtractorPanel({ fileContents, onSaveNote }: {
         style={inputStyle}
       />
       <datalist id="gorev-cikar-notlar">{paths.map(p => <option key={p} value={p} />)}</datalist>
-      {notePath && !noteKnown && <div style={{ fontSize: '11px', color: '#eab308', marginTop: '4px' }}>Bu yolda not bulunamadı.</div>}
+      {notePath && !noteKnown && <div style={{ fontSize: '11px', color: 'var(--yellow)', marginTop: '4px' }}>Bu yolda not bulunamadı.</div>}
 
       <div style={label}>Ya da metin yapıştırın</div>
       <textarea
@@ -94,14 +94,14 @@ export default function TaskExtractorPanel({ fileContents, onSaveNote }: {
       </div>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '12px', alignItems: 'center' }}>
-        <button type="button" disabled={!canRun} onClick={run} style={{ ...btn, background: 'var(--accent-color)', color: '#fff', border: 'none', opacity: canRun ? 1 : 0.5 }}>
+        <button type="button" disabled={!canRun} onClick={run} style={{ ...btn, background: 'var(--accent-color)', color: 'var(--on-accent)', border: 'none', opacity: canRun ? 1 : 0.5 }}>
           <Sparkles size={13} /> {state === 'loading' ? 'Okunuyor…' : 'Görevleri çıkar'}
         </button>
       </div>
 
       {state === 'loading' && <AiWorking text="Metin okunuyor, görevler çıkarılıyor…" />}
-      {state === 'error' && <div style={{ marginTop: '12px', fontSize: '12.5px', color: '#ef4444', overflowWrap: 'anywhere' }}>{error}</div>}
-      {state === 'saved' && <div style={{ marginTop: '12px', fontSize: '12.5px', color: '#22c55e', overflowWrap: 'anywhere' }}>{chosen.length} görev eklendi: {target}</div>}
+      {state === 'error' && <div style={{ marginTop: '12px', fontSize: '12.5px', color: 'var(--danger-color)', overflowWrap: 'anywhere' }}>{error}</div>}
+      {state === 'saved' && <div style={{ marginTop: '12px', fontSize: '12.5px', color: 'var(--green)', overflowWrap: 'anywhere' }}>{chosen.length} görev eklendi: {target}</div>}
       {state === 'ready' && (
         items.length === 0 ? (
           <div style={{ marginTop: '12px', fontSize: '12.5px', color: 'var(--text-muted)' }}>Yeni görev bulunamadı (zaten notta olanlar atlanır).</div>

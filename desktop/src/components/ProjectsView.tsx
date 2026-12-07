@@ -71,7 +71,7 @@ interface ProjectsViewProps {
 // kullanım anında (CSS rengi olarak) eklenir.
 const CLIENT_COLOR_REGEX = /\[renk:#?([0-9a-fA-F]{3,8})\]/;
 const CLIENT_ICON_REGEX = /\[icon:([^\]]+)\]/;
-const DEFAULT_CLIENT_COLOR = '#6366f1';
+const DEFAULT_CLIENT_COLOR = 'var(--accent-color)';
 const DEFAULT_CLIENT_ICON = '👤';
 const CLIENT_PALETTE = ['#6366f1', '#22c55e', '#f97316', '#3b82f6', '#a855f7', '#eab308', '#ef4444', '#ec4899', '#06b6d4', '#84cc16'];
 const CLIENT_ICON_CHOICES = ['👤', '🏢', '🏭', '🏦', '🛒', '🎯', '💼', '⚙️', '🚀', '🎨', '📦', '🔧'];
@@ -165,7 +165,7 @@ function ProjectTaskAdder({ onAdd, projectName }: { onAdd: (text: string) => Pro
         disabled={busy || !text.trim()}
         style={{
           display: 'flex', alignItems: 'center', gap: '4px', flexShrink: 0, whiteSpace: 'nowrap',
-          background: 'var(--accent-color)', color: '#fff', border: 'none', borderRadius: '6px',
+          background: 'var(--accent-color)', color: 'var(--on-accent)', border: 'none', borderRadius: '6px',
           padding: '6px 12px', fontSize: '12px', fontWeight: 700, cursor: 'pointer',
           opacity: busy || !text.trim() ? 0.5 : 1
         }}
@@ -187,7 +187,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
     <div role="group" aria-label="Proje görünümü" style={{ display: 'inline-flex', border: '1px solid var(--border-color)', borderRadius: '9px', overflow: 'hidden', margin: '6px 0 4px' }}>
       {([[false, 'Genel Bakış'], [true, 'Plan']] as [boolean, string][]).map(([v, label]) => (
         <button key={label} type="button" onClick={() => choosePlan(v)} aria-pressed={showPlan === v}
-          style={{ padding: '6px 14px', fontSize: '13px', fontWeight: 600, cursor: 'pointer', border: 'none', background: showPlan === v ? 'var(--accent-color)' : 'var(--bg-secondary)', color: showPlan === v ? '#fff' : 'var(--text-primary)' }}>{label}</button>
+          style={{ padding: '6px 14px', fontSize: '13px', fontWeight: 600, cursor: 'pointer', border: 'none', background: showPlan === v ? 'var(--accent-color)' : 'var(--bg-secondary)', color: showPlan === v ? 'var(--on-accent)' : 'var(--text-primary)' }}>{label}</button>
       ))}
     </div>
   );
@@ -1104,7 +1104,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
             style={{
               padding: '8px 16px', borderRadius: '6px', cursor: 'pointer',
               background: activeTab === 'dashboard' ? 'var(--accent-color)' : 'var(--bg-secondary)',
-              color: activeTab === 'dashboard' ? '#fff' : 'var(--text-primary)',
+              color: activeTab === 'dashboard' ? 'var(--on-accent)' : 'var(--text-primary)',
               border: 'none', display: 'flex', alignItems: 'center', gap: '6px'
             }}
           >
@@ -1115,7 +1115,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
             style={{
               padding: '8px 16px', borderRadius: '6px', cursor: 'pointer',
               background: activeTab === 'kanban' ? 'var(--accent-color)' : 'var(--bg-secondary)',
-              color: activeTab === 'kanban' ? '#fff' : 'var(--text-primary)',
+              color: activeTab === 'kanban' ? 'var(--on-accent)' : 'var(--text-primary)',
               border: 'none', display: 'flex', alignItems: 'center', gap: '6px'
             }}
           >
@@ -1126,7 +1126,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
             style={{
               padding: '8px 16px', borderRadius: '6px', cursor: 'pointer',
               background: activeTab === 'clients' ? 'var(--accent-color)' : 'var(--bg-secondary)',
-              color: activeTab === 'clients' ? '#fff' : 'var(--text-primary)',
+              color: activeTab === 'clients' ? 'var(--on-accent)' : 'var(--text-primary)',
               border: 'none', display: 'flex', alignItems: 'center', gap: '6px'
             }}
           >
@@ -1188,7 +1188,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
                     fontSize: '11px', padding: '3px 9px', borderRadius: '12px', cursor: 'pointer',
                     border: '1px solid var(--border-color)',
                     background: projectFilter === key ? 'var(--accent-color)' : 'var(--bg-tertiary)',
-                    color: projectFilter === key ? '#fff' : 'var(--text-secondary)'
+                    color: projectFilter === key ? 'var(--on-accent)' : 'var(--text-secondary)'
                   }}
                 >
                   {label} ({projectFilterCounts[key]})
@@ -1244,7 +1244,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
                         onClick={(e) => { e.stopPropagation(); toggleFavorite(note); }}
                         title={projectIsFav(note) ? 'Favorilerden çıkar' : 'Favorilere ekle'}
                         aria-label={projectIsFav(note) ? 'Favorilerden çıkar' : 'Favorilere ekle'}
-                        style={{ marginLeft: listStatus !== 'aktif' ? '4px' : 'auto', background: 'none', border: 'none', padding: '0 2px', cursor: 'pointer', fontSize: '15px', lineHeight: 1, color: projectIsFav(note) ? '#eab308' : 'var(--text-muted)', opacity: projectIsFav(note) ? 1 : 0.45 }}
+                        style={{ marginLeft: listStatus !== 'aktif' ? '4px' : 'auto', background: 'none', border: 'none', padding: '0 2px', cursor: 'pointer', fontSize: '15px', lineHeight: 1, color: projectIsFav(note) ? 'var(--yellow)' : 'var(--text-muted)', opacity: projectIsFav(note) ? 1 : 0.45 }}
                       >
                         {projectIsFav(note) ? '★' : '☆'}
                       </button>
@@ -1253,7 +1253,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
                   
                   {/* Progress bar mini */}
                   <div style={{ height: '4px', background: 'var(--border-color)', borderRadius: '2px', overflow: 'hidden' }}>
-                    <div style={{ height: '100%', background: percent === 100 ? '#4caf50' : 'var(--accent-color)', width: `${percent}%` }} />
+                    <div style={{ height: '100%', background: percent === 100 ? 'var(--green-alt)' : 'var(--accent-color)', width: `${percent}%` }} />
                   </div>
                 </div>
               );
@@ -1301,7 +1301,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
                               key={a}
                               type="button"
                               onClick={() => applyRadarAction(i, a)}
-                              style={{ fontSize: '11px', fontWeight: 700, padding: '4px 9px', borderRadius: '6px', cursor: 'pointer', whiteSpace: 'nowrap', background: 'var(--accent-glow)', color: 'var(--accent-color)', border: '1px solid rgba(168, 85, 247, 0.3)' }}
+                              style={{ fontSize: '11px', fontWeight: 700, padding: '4px 9px', borderRadius: '6px', cursor: 'pointer', whiteSpace: 'nowrap', background: 'var(--accent-glow)', color: 'var(--accent-color)', border: '1px solid rgba(var(--purple-rgb), 0.3)' }}
                             >
                               {RADAR_ACTION_LABELS[a]}
                             </button>
@@ -1350,7 +1350,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
                               type="button"
                               onClick={() => setProjectStatus(note, 'tamamlandi')}
                               title="Tüm görevler bitti — projeyi Tamamlandı olarak işaretle (varsayılan listeden gizlenir)"
-                              style={{ fontSize: '11px', fontWeight: 700, color: '#3b82f6', background: 'rgba(59,130,246,0.12)', border: 'none', padding: '3px 8px', borderRadius: '10px', cursor: 'pointer', whiteSpace: 'nowrap' }}
+                              style={{ fontSize: '11px', fontWeight: 700, color: 'var(--blue)', background: 'rgba(var(--blue-rgb), 0.12)', border: 'none', padding: '3px 8px', borderRadius: '10px', cursor: 'pointer', whiteSpace: 'nowrap' }}
                             >
                               ✓ Tamamlandı yap
                             </button>
@@ -1371,7 +1371,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
                             </select>
                           )}
                           {stats.blocked > 0 && (
-                            <span style={{ fontSize: '11px', fontWeight: 700, color: '#ef4444', background: 'rgba(239,68,68,0.12)', padding: '3px 8px', borderRadius: '10px', whiteSpace: 'nowrap' }}>
+                            <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--danger-color)', background: 'rgba(var(--danger-rgb), 0.12)', padding: '3px 8px', borderRadius: '10px', whiteSpace: 'nowrap' }}>
                               🔴 Bloklu: {stats.blocked}
                             </span>
                           )}
@@ -1410,7 +1410,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
                       </div>
 
                       <div style={{ height: '8px', background: 'var(--bg-hover)', borderRadius: '4px', overflow: 'hidden', marginBottom: changelogPreview.length > 0 ? '16px' : '0' }}>
-                        <div style={{ height: '100%', background: stats.percent === 100 ? '#4caf50' : 'var(--accent-color)', width: `${stats.percent}%`, transition: 'width 0.3s ease' }} />
+                        <div style={{ height: '100%', background: stats.percent === 100 ? 'var(--green-alt)' : 'var(--accent-color)', width: `${stats.percent}%`, transition: 'width 0.3s ease' }} />
                       </div>
 
                       {changelogPreview.length > 0 && (
@@ -1477,7 +1477,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
               />
             )}
             {claudeNotice && (
-              <div style={{ position: 'fixed', bottom: '24px', left: '50%', transform: 'translateX(-50%)', zIndex: 99999, maxWidth: 'min(520px, calc(100vw - 32px))', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '10px 16px', fontSize: '12.5px', color: 'var(--text-primary)', boxShadow: '0 8px 24px rgba(0,0,0,0.4)' }}>{claudeNotice}</div>
+              <div style={{ position: 'fixed', bottom: '24px', left: '50%', transform: 'translateX(-50%)', zIndex: 99999, maxWidth: 'min(520px, calc(100vw - 32px))', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '10px 16px', fontSize: '12.5px', color: 'var(--text-primary)', boxShadow: '0 8px 24px rgba(var(--sh-rgb), 0.4)' }}>{claudeNotice}</div>
             )}
             {attachTask && (
               <TaskAttachmentsModal
@@ -1502,7 +1502,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
                     onClick={() => { setCreateModalInput(''); setCreateModal({ type: 'client' }); }}
                     style={{
                       display: 'flex', alignItems: 'center', gap: '6px',
-                      background: 'var(--accent-color)', color: '#fff', border: 'none',
+                      background: 'var(--accent-color)', color: 'var(--on-accent)', border: 'none',
                       borderRadius: '8px', padding: '8px 14px', fontSize: '12.5px', fontWeight: 700, cursor: 'pointer'
                     }}
                   >
@@ -1614,7 +1614,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
                                   <span style={{ color: 'var(--text-muted)' }}>{stats.percent}%</span>
                                 </div>
                                 <div style={{ height: '4px', background: 'var(--border-color)', borderRadius: '2px', overflow: 'hidden' }}>
-                                  <div style={{ height: '100%', background: stats.percent === 100 ? '#4caf50' : 'var(--accent-color)', width: `${stats.percent}%` }} />
+                                  <div style={{ height: '100%', background: stats.percent === 100 ? 'var(--green-alt)' : 'var(--accent-color)', width: `${stats.percent}%` }} />
                                 </div>
                               </div>
                             );
@@ -1646,7 +1646,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
                               <span style={{ fontWeight: 600 }}>{pct}% ({totals.done}/{totals.total})</span>
                             </div>
                             <div style={{ height: '5px', background: 'var(--border-color)', borderRadius: '3px', overflow: 'hidden' }}>
-                              <div style={{ height: '100%', background: pct === 100 ? '#4caf50' : 'var(--accent-color)', width: `${pct}%` }} />
+                              <div style={{ height: '100%', background: pct === 100 ? 'var(--green-alt)' : 'var(--accent-color)', width: `${pct}%` }} />
                             </div>
                           </div>
                         );
@@ -1669,7 +1669,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
         <div
           style={{
             position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-            background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(8px)', zIndex: 2100,
+            background: 'rgba(var(--sh-rgb), 0.6)', backdropFilter: 'blur(8px)', zIndex: 2100,
             display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px'
           }}
           onClick={() => setPlannerProject(null)}
@@ -1679,7 +1679,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
             style={{
               width: '640px', maxWidth: '100%', maxHeight: '90vh', overflowY: 'auto',
               background: 'var(--bg-secondary)', border: '1px solid var(--border-color)',
-              borderRadius: '12px', padding: '22px', boxShadow: '0 20px 40px rgba(0,0,0,0.5)', color: 'var(--text-primary)'
+              borderRadius: '12px', padding: '22px', boxShadow: '0 20px 40px rgba(var(--sh-rgb), 0.5)', color: 'var(--text-primary)'
             }}
           >
             <h3 style={{ margin: '0 0 4px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -1736,7 +1736,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
                           setPlannerSubtasks(updated);
                           rewriteWorkItemChildren(updated);
                         }}
-                        style={{ background: 'transparent', border: 'none', color: s.isChecked ? '#4caf50' : 'var(--text-muted)', cursor: 'pointer', display: 'flex', flexShrink: 0 }}
+                        style={{ background: 'transparent', border: 'none', color: s.isChecked ? 'var(--green-alt)' : 'var(--text-muted)', cursor: 'pointer', display: 'flex', flexShrink: 0 }}
                       >
                         {s.isChecked ? <CheckCircle2 size={16} /> : <Circle size={16} />}
                       </button>
@@ -1746,7 +1746,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
                           burada sadece kaç tane planlandığını ve ilkinin tarihini özetliyoruz. */}
                       {s.sessions.length > 0 && (
                         <>
-                          <span title={s.sessions.map(sess => `${sess.dateStr} ${sess.startTime}-${sess.endTime}`).join(' + ')} style={{ fontSize: '10px', color: '#4caf50', background: 'rgba(76,175,80,0.12)', padding: '2px 6px', borderRadius: '8px' }}>
+                          <span title={s.sessions.map(sess => `${sess.dateStr} ${sess.startTime}-${sess.endTime}`).join(' + ')} style={{ fontSize: '10px', color: 'var(--green-alt)', background: 'rgba(76,175,80,0.12)', padding: '2px 6px', borderRadius: '8px' }}>
                             📅 {s.sessions[0].dateStr.slice(5)}{s.sessions.length > 1 ? ` +${s.sessions.length - 1} seans` : ''}
                           </span>
                           <button
@@ -1817,7 +1817,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
                     setPlannerNewSubtaskName('');
                     setPlannerNewSubtaskHours('4');
                   }}
-                  style={{ background: 'var(--accent-color)', border: 'none', borderRadius: '8px', color: '#fff', padding: '8px 12px', fontSize: '12.5px', fontWeight: 700, cursor: plannerNewSubtaskName.trim() ? 'pointer' : 'not-allowed', opacity: plannerNewSubtaskName.trim() ? 1 : 0.5 }}
+                  style={{ background: 'var(--accent-color)', border: 'none', borderRadius: '8px', color: 'var(--on-accent)', padding: '8px 12px', fontSize: '12.5px', fontWeight: 700, cursor: plannerNewSubtaskName.trim() ? 'pointer' : 'not-allowed', opacity: plannerNewSubtaskName.trim() ? 1 : 0.5 }}
                 >
                   <Plus size={14} />
                 </button>
@@ -1832,7 +1832,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
                 style={{
                   display: 'flex', alignItems: 'center', gap: '6px', width: '100%', justifyContent: 'center',
                   background: plannerShowSchedule ? 'var(--accent-color)' : 'var(--bg-tertiary)',
-                  color: plannerShowSchedule ? '#fff' : 'var(--text-secondary)',
+                  color: plannerShowSchedule ? 'var(--on-accent)' : 'var(--text-secondary)',
                   border: '1px solid var(--border-color)', borderRadius: '8px', padding: '10px', marginBottom: '14px',
                   fontSize: '13px', fontWeight: 700, cursor: 'pointer'
                 }}>
@@ -1890,7 +1890,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
                   style={{
                     flex: 1, padding: '10px', borderRadius: '8px', fontSize: '12.5px', fontWeight: 600, cursor: 'pointer',
                     background: plannerMode === 'skip-days' ? 'var(--accent-color)' : 'var(--bg-tertiary)',
-                    color: plannerMode === 'skip-days' ? '#fff' : 'var(--text-secondary)', border: '1px solid var(--border-color)'
+                    color: plannerMode === 'skip-days' ? 'var(--on-accent)' : 'var(--text-secondary)', border: '1px solid var(--border-color)'
                   }}>
                   📅 Haftada gün atla<br /><span style={{ fontSize: '10.5px', fontWeight: 400, opacity: 0.85 }}>Kullanılan günler tam 09-18</span>
                 </button>
@@ -1898,7 +1898,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
                   style={{
                     flex: 1, padding: '10px', borderRadius: '8px', fontSize: '12.5px', fontWeight: 600, cursor: 'pointer',
                     background: plannerMode === 'shorten-hours' ? 'var(--accent-color)' : 'var(--bg-tertiary)',
-                    color: plannerMode === 'shorten-hours' ? '#fff' : 'var(--text-secondary)', border: '1px solid var(--border-color)'
+                    color: plannerMode === 'shorten-hours' ? 'var(--on-accent)' : 'var(--text-secondary)', border: '1px solid var(--border-color)'
                   }}>
                   ⏱️ Her gün saati kısalt<br /><span style={{ fontSize: '10.5px', fontWeight: 400, opacity: 0.85 }}>Hiçbir gün tamamen boş kalmaz</span>
                 </button>
@@ -1913,7 +1913,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
               ) : plannerSubtasks.length === 0 ? (
                 <div style={{ fontSize: '12.5px', color: 'var(--text-muted)', fontStyle: 'italic' }}>Henüz alt görev eklenmedi.</div>
               ) : plannerSchedule.usedDays.length === 0 ? (
-                <div style={{ fontSize: '12.5px', color: '#ef4444' }}>Bu tarih aralığında kullanılabilir hafta içi gün yok.</div>
+                <div style={{ fontSize: '12.5px', color: 'var(--danger-color)' }}>Bu tarih aralığında kullanılabilir hafta içi gün yok.</div>
               ) : (
                 <div style={{ overflowX: 'auto' }}>
                   <div style={{ display: 'grid', gridTemplateColumns: `140px repeat(${plannerSchedule.usedDays.length}, 34px)`, gap: '2px', minWidth: 'max-content' }}>
@@ -1955,7 +1955,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
                 </div>
               )}
               {plannerSubtasks.length > 0 && plannerDeadline && (
-                <div style={{ marginTop: '10px', fontSize: '12px', color: plannerSchedule.fits ? 'var(--text-secondary)' : '#ef4444' }}>
+                <div style={{ marginTop: '10px', fontSize: '12px', color: plannerSchedule.fits ? 'var(--text-secondary)' : 'var(--danger-color)' }}>
                   Gerekli: {plannerSchedule.totalRequiredHours}sa · Kullanılabilir: {Math.round(plannerSchedule.totalAvailableHours * 10) / 10}sa
                   {!plannerSchedule.fits && ` — bu tempoyla ${Math.round(plannerSchedule.shortfallHours * 10) / 10} saat sığmıyor, son tarihi ilerlet veya dedike %'ni artır.`}
                 </div>
@@ -1975,7 +1975,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
                   disabled={!plannerTaskName.trim() || !plannerDeadline || plannerSubtasks.length === 0}
                   onClick={handleApplyPlanner}
                   style={{
-                    flex: 1, background: 'var(--accent-color)', border: 'none', borderRadius: '8px', color: '#fff',
+                    flex: 1, background: 'var(--accent-color)', border: 'none', borderRadius: '8px', color: 'var(--on-accent)',
                     padding: '10px', fontSize: '13px', fontWeight: 700, cursor: 'pointer',
                     opacity: (!plannerTaskName.trim() || !plannerDeadline || plannerSubtasks.length === 0) ? 0.5 : 1
                   }}
@@ -1992,7 +1992,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
         <div
           style={{
             position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-            background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(8px)', zIndex: 2000,
+            background: 'rgba(var(--sh-rgb), 0.6)', backdropFilter: 'blur(8px)', zIndex: 2000,
             display: 'flex', alignItems: 'center', justifyContent: 'center'
           }}
           onClick={() => setCreateModal(null)}
@@ -2000,7 +2000,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
           <div
             style={{
               width: '340px', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)',
-              borderRadius: '12px', padding: '20px', boxShadow: '0 20px 40px rgba(0,0,0,0.5)', color: '#fff'
+              borderRadius: '12px', padding: '20px', boxShadow: '0 20px 40px rgba(var(--sh-rgb), 0.5)', color: 'var(--text-strong)'
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -2059,7 +2059,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
                   disabled={!createModalInput.trim()}
                   style={{
                     flex: 1, background: 'var(--accent-color)', border: 'none', borderRadius: '8px',
-                    color: '#fff', padding: '10px', fontSize: '13px', fontWeight: 600,
+                    color: 'var(--on-accent)', padding: '10px', fontSize: '13px', fontWeight: 600,
                     cursor: createModalInput.trim() ? 'pointer' : 'not-allowed', opacity: createModalInput.trim() ? 1 : 0.5
                   }}
                 >

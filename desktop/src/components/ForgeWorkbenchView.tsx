@@ -291,7 +291,7 @@ export default function ForgeWorkbenchView({
                   height: `${bubble.size}px`,
                   borderRadius: '50%',
                   background: 'rgba(234, 88, 12, 0.8)',
-                  boxShadow: '0 0 8px #f97316, 0 0 16px #ff6b35',
+                  boxShadow: '0 0 8px var(--orange), 0 0 16px var(--orange-hot)',
                   left: `${bubble.x}px`,
                   bottom: '30px',
                   opacity: 0,
@@ -345,14 +345,14 @@ export default function ForgeWorkbenchView({
             margin: '20px 0 8px 0',
             fontSize: '18px',
             color: 'var(--text-primary)',
-            textShadow: '0 0 10px rgba(249, 115, 22, 0.6)',
+            textShadow: '0 0 10px rgba(var(--orange-rgb), 0.6)',
             letterSpacing: '1px',
             animation: 'pulseText 1.5s ease-in-out infinite',
             display: 'flex',
             alignItems: 'center',
             gap: '8px'
           }}>
-            <FlaskConical style={{ color: '#f97316' }} /> Fikirler Sentezleniyor...
+            <FlaskConical style={{ color: 'var(--orange)' }} /> Fikirler Sentezleniyor...
           </h2>
           <p style={{ margin: 0, fontSize: '12px', color: 'var(--text-muted)' }}>Çalışma tezgahındaki notlar reaksiyona giriyor, birleştiriliyor.</p>
         </div>
@@ -487,11 +487,11 @@ export default function ForgeWorkbenchView({
                   height: '380px',
                   background: 'var(--bg-secondary)',
                   backdropFilter: 'blur(16px)',
-                  border: isThisPotSelected ? '2px solid #ea580c' : '1px solid var(--border-color)',
+                  border: isThisPotSelected ? '2px solid var(--orange-deep)' : '1px solid var(--border-color)',
                   borderRadius: '12px',
                   display: 'flex',
                   flexDirection: 'column',
-                  boxShadow: '0 10px 30px rgba(0,0,0,0.15)',
+                  boxShadow: '0 10px 30px rgba(var(--sh-rgb), 0.15)',
                   pointerEvents: 'auto',
                   transition: 'border-color 0.2s',
                   boxSizing: 'border-box'
@@ -512,7 +512,7 @@ export default function ForgeWorkbenchView({
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', overflow: 'hidden' }}>
-                    <FileText size={13} style={{ color: '#ea580c', flexShrink: 0 }} />
+                    <FileText size={13} style={{ color: 'var(--orange-deep)', flexShrink: 0 }} />
                     <strong style={{ fontSize: '13px', color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '230px' }} title={pot.name}>
                       {pot.name}
                     </strong>
@@ -568,10 +568,10 @@ export default function ForgeWorkbenchView({
                       onClick={() => rivetSelectionToAnvil(selectedText, pot.name)}
                       style={{
                         width: '100%',
-                        background: '#ea580c',
+                        background: 'var(--orange-deep)',
                         border: 'none',
                         borderRadius: '6px',
-                        color: '#fff',
+                        color: 'var(--on-accent)',
                         padding: '6px 12px',
                         fontSize: '11px',
                         fontWeight: 'bold',
@@ -629,12 +629,12 @@ export default function ForgeWorkbenchView({
         flexDirection: 'column',
         gap: '16px',
         zIndex: 10,
-        boxShadow: '-8px 0 24px rgba(0,0,0,0.05)'
+        boxShadow: '-8px 0 24px rgba(var(--sh-rgb), 0.05)'
       }}>
         
         {/* Title header */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid var(--border-color)', paddingBottom: '12px' }}>
-          <FlaskConical style={{ color: '#f97316' }} />
+          <FlaskConical style={{ color: 'var(--orange)' }} />
           <h2 style={{ margin: 0, fontSize: '15px', fontWeight: 'bold', color: 'var(--text-primary)' }}>
             🧪 Sentez Tezgahı
           </h2>
@@ -645,7 +645,7 @@ export default function ForgeWorkbenchView({
           
           {/* New note title */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <label style={{ fontSize: '11px', color: '#ff6b35', textTransform: 'uppercase', fontWeight: 'bold', letterSpacing: '0.5px' }}>
+            <label style={{ fontSize: '11px', color: 'var(--orange-hot)', textTransform: 'uppercase', fontWeight: 'bold', letterSpacing: '0.5px' }}>
               YENİ NOT BAŞLIĞI
             </label>
             <input
@@ -668,7 +668,7 @@ export default function ForgeWorkbenchView({
 
           {/* Anvil text editor */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', flex: 1 }}>
-            <label style={{ fontSize: '11px', color: '#ff6b35', textTransform: 'uppercase', fontWeight: 'bold', letterSpacing: '0.5px' }}>
+            <label style={{ fontSize: '11px', color: 'var(--orange-hot)', textTransform: 'uppercase', fontWeight: 'bold', letterSpacing: '0.5px' }}>
               SENTEZLENEN NOT İÇERİĞİ (MARKDOWN)
             </label>
             <textarea
@@ -697,7 +697,7 @@ export default function ForgeWorkbenchView({
               style={{
                 background: 'transparent',
                 border: 'none',
-                color: '#f87171',
+                color: 'var(--danger-soft)',
                 fontSize: '11px',
                 cursor: 'pointer',
                 padding: '4px'
@@ -715,10 +715,10 @@ export default function ForgeWorkbenchView({
           <button
             onClick={handleForgeNote}
             style={{
-              background: 'linear-gradient(90deg, #ea580c 0%, #f97316 100%)',
+              background: 'linear-gradient(90deg, var(--orange-deep) 0%, var(--orange) 100%)',
               border: 'none',
               borderRadius: '8px',
-              color: '#fff',
+              color: 'var(--on-accent)',
               padding: '12px',
               fontSize: '13px',
               fontWeight: 'bold',
@@ -745,7 +745,7 @@ export default function ForgeWorkbenchView({
           position: 'fixed',
           top: 0, left: 0,
           width: '100vw', height: '100vh',
-          background: 'rgba(0, 0, 0, 0.4)',
+          background: 'rgba(var(--sh-rgb), 0.4)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -759,7 +759,7 @@ export default function ForgeWorkbenchView({
             padding: '24px',
             width: '320px',
             textAlign: 'center',
-            boxShadow: '0 4px 20px rgba(0,0,0,0.1)'
+            boxShadow: '0 4px 20px rgba(var(--sh-rgb), 0.1)'
           }}>
             <div style={{ fontSize: '32px', marginBottom: '12px' }}>⚠️</div>
             <p style={{ margin: '0 0 20px 0', fontSize: '13px', color: 'var(--text-primary)', lineHeight: '1.5' }}>
@@ -773,10 +773,10 @@ export default function ForgeWorkbenchView({
                 }, 50);
               }}
               style={{
-                background: 'linear-gradient(90deg, #ea580c 0%, #f97316 100%)',
+                background: 'linear-gradient(90deg, var(--orange-deep) 0%, var(--orange) 100%)',
                 border: 'none',
                 borderRadius: '6px',
-                color: '#fff',
+                color: 'var(--on-accent)',
                 padding: '8px 24px',
                 fontSize: '12.5px',
                 fontWeight: 'bold',

@@ -912,7 +912,7 @@ export default function FlashcardView({
         </div>
 
         {/* Tab Navigation */}
-        <div style={{ display: 'flex', background: 'rgba(255,255,255,0.02)', padding: '4px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
+        <div style={{ display: 'flex', background: 'rgba(var(--ov-rgb), 0.02)', padding: '4px', borderRadius: '8px', border: '1px solid rgba(var(--ov-rgb), 0.05)' }}>
           <button 
             className={`srs-subtab-btn ${activeSubTab === 'review' ? 'active' : ''}`}
             onClick={() => setActiveSubTab('review')}
@@ -962,7 +962,7 @@ export default function FlashcardView({
               </div>
 
               {/* Progress Bar */}
-              <div style={{ width: '100%', height: '4px', background: 'rgba(255,255,255,0.05)', borderRadius: '99px', marginBottom: '24px', overflow: 'hidden' }}>
+              <div style={{ width: '100%', height: '4px', background: 'rgba(var(--ov-rgb), 0.05)', borderRadius: '99px', marginBottom: '24px', overflow: 'hidden' }}>
                 <div style={{ 
                   width: `${initialQueueSize > 0 ? (completedCount / initialQueueSize) * 100 : 0}%`, 
                   height: '100%', 
@@ -988,11 +988,11 @@ export default function FlashcardView({
 
                   {/* Back Side: Answer */}
                   <div className="srs-card-face srs-card-back">
-                    <span style={{ fontSize: '11px', color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '16px' }}>Cevap</span>
-                    <div style={{ fontSize: '18px', fontWeight: 500, textAlign: 'center', lineHeight: 1.5, overflowY: 'auto', maxHeight: '180px', width: '100%', color: '#818cf8' }}>
+                    <span style={{ fontSize: '11px', color: 'rgba(var(--ov-rgb), 0.4)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '16px' }}>Cevap</span>
+                    <div style={{ fontSize: '18px', fontWeight: 500, textAlign: 'center', lineHeight: 1.5, overflowY: 'auto', maxHeight: '180px', width: '100%', color: 'var(--accent-soft)' }}>
                       {reviewQueue[currentQueueIndex].answer}
                     </div>
-                    <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.4)', marginTop: '24px' }}>Gizlemek için Tıkla</span>
+                    <span style={{ fontSize: '12px', color: 'rgba(var(--ov-rgb), 0.4)', marginTop: '24px' }}>Gizlemek için Tıkla</span>
                   </div>
                 </div>
               </div>
@@ -1007,20 +1007,20 @@ export default function FlashcardView({
                     gap: '8px',
                     padding: '12px 28px',
                     borderRadius: '99px',
-                    border: '1px solid rgba(239, 68, 68, 0.2)',
-                    background: 'rgba(239, 68, 68, 0.1)',
-                    color: '#f87171',
+                    border: '1px solid rgba(var(--danger-rgb), 0.2)',
+                    background: 'rgba(var(--danger-rgb), 0.1)',
+                    color: 'var(--danger-soft)',
                     fontSize: '14px',
                     fontWeight: 500,
                     cursor: 'pointer',
                     transition: 'all 0.2s'
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.background = 'rgba(239, 68, 68, 0.2)';
-                    e.currentTarget.style.boxShadow = '0 0 15px rgba(239, 68, 68, 0.1)';
+                    e.currentTarget.style.background = 'rgba(var(--danger-rgb), 0.2)';
+                    e.currentTarget.style.boxShadow = '0 0 15px rgba(var(--danger-rgb), 0.1)';
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.background = 'rgba(239, 68, 68, 0.1)';
+                    e.currentTarget.style.background = 'rgba(var(--danger-rgb), 0.1)';
                     e.currentTarget.style.boxShadow = 'none';
                   }}
                 >
@@ -1034,20 +1034,20 @@ export default function FlashcardView({
                     gap: '8px',
                     padding: '12px 28px',
                     borderRadius: '99px',
-                    border: '1px solid rgba(16, 185, 129, 0.2)',
-                    background: 'rgba(16, 185, 129, 0.15)',
-                    color: '#34d399',
+                    border: '1px solid rgba(var(--success-rgb), 0.2)',
+                    background: 'rgba(var(--success-rgb), 0.15)',
+                    color: 'var(--success-soft)',
                     fontSize: '14px',
                     fontWeight: 500,
                     cursor: 'pointer',
                     transition: 'all 0.2s'
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.background = 'rgba(16, 185, 129, 0.25)';
-                    e.currentTarget.style.boxShadow = '0 0 15px rgba(16, 185, 129, 0.15)';
+                    e.currentTarget.style.background = 'rgba(var(--success-rgb), 0.25)';
+                    e.currentTarget.style.boxShadow = '0 0 15px rgba(var(--success-rgb), 0.15)';
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.background = 'rgba(16, 185, 129, 0.15)';
+                    e.currentTarget.style.background = 'rgba(var(--success-rgb), 0.15)';
                     e.currentTarget.style.boxShadow = 'none';
                   }}
                 >
@@ -1056,8 +1056,8 @@ export default function FlashcardView({
               </div>
             </div>
           ) : (
-            <div style={{ textAlign: 'center', padding: '48px', background: 'rgba(255,255,255,0.01)', border: '1px dashed rgba(255,255,255,0.05)', borderRadius: '16px', maxWidth: '400px' }}>
-              <Star size={48} style={{ color: '#fbbf24', marginBottom: '16px', filter: 'drop-shadow(0 0 8px rgba(251,191,36,0.3))' }} />
+            <div style={{ textAlign: 'center', padding: '48px', background: 'rgba(var(--ov-rgb), 0.01)', border: '1px dashed rgba(var(--ov-rgb), 0.05)', borderRadius: '16px', maxWidth: '400px' }}>
+              <Star size={48} style={{ color: 'var(--amber)', marginBottom: '16px', filter: 'drop-shadow(0 0 8px rgba(var(--amber-rgb), 0.3))' }} />
               <h3 style={{ margin: '0 0 8px 0', fontSize: '18px', fontWeight: 600, color: 'var(--text-main)' }}>Harika! Bugünlük Bitti</h3>
               <p style={{ margin: 0, fontSize: '14px', color: 'var(--text-muted)', lineHeight: 1.5 }}>
                 Bugün tekrar etmeniz gereken tüm ezber kartlarını başarıyla bitirdiniz. Yeni kartlar eklendikçe veya süreleri doldukça burada belirecektir.
@@ -1082,8 +1082,8 @@ export default function FlashcardView({
                 width: '100%',
                 padding: '10px 12px 10px 38px',
                 borderRadius: '8px',
-                border: '1px solid rgba(255,255,255,0.08)',
-                background: 'rgba(255,255,255,0.03)',
+                border: '1px solid rgba(var(--ov-rgb), 0.08)',
+                background: 'rgba(var(--ov-rgb), 0.03)',
                 color: 'var(--text-main)',
                 fontSize: '13px',
                 outline: 'none',
@@ -1099,8 +1099,8 @@ export default function FlashcardView({
                 <div 
                   key={idx} 
                   style={{
-                    background: 'rgba(255,255,255,0.02)',
-                    border: '1px solid rgba(255,255,255,0.05)',
+                    background: 'rgba(var(--ov-rgb), 0.02)',
+                    border: '1px solid rgba(var(--ov-rgb), 0.05)',
                     borderRadius: '12px',
                     padding: '16px',
                     display: 'flex',
@@ -1110,12 +1110,12 @@ export default function FlashcardView({
                     transition: 'all 0.2s'
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)';
-                    e.currentTarget.style.background = 'rgba(255,255,255,0.03)';
+                    e.currentTarget.style.borderColor = 'rgba(var(--ov-rgb), 0.1)';
+                    e.currentTarget.style.background = 'rgba(var(--ov-rgb), 0.03)';
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = 'rgba(255,255,255,0.05)';
-                    e.currentTarget.style.background = 'rgba(255,255,255,0.02)';
+                    e.currentTarget.style.borderColor = 'rgba(var(--ov-rgb), 0.05)';
+                    e.currentTarget.style.background = 'rgba(var(--ov-rgb), 0.02)';
                   }}
                 >
                   <div>
@@ -1134,7 +1134,7 @@ export default function FlashcardView({
                       <div style={{ fontSize: '14px', fontWeight: 500, color: 'var(--text-main)' }}>
                         <strong>S:</strong> {card.question}
                       </div>
-                      <div style={{ fontSize: '13px', color: '#818cf8', borderTop: '1px dashed rgba(255,255,255,0.04)', paddingTop: '6px', marginTop: '2px' }}>
+                      <div style={{ fontSize: '13px', color: 'var(--accent-soft)', borderTop: '1px dashed rgba(var(--ov-rgb), 0.04)', paddingTop: '6px', marginTop: '2px' }}>
                         <strong>C:</strong> {card.answer}
                       </div>
                     </div>
@@ -1142,15 +1142,15 @@ export default function FlashcardView({
 
                   {/* Projede yazılan kodun ne için gerekli olduğunu açıklayan Türkçe yorum satırı (Kural 5):
                       Kartı Akıl Sarayında istenen Locus (mekansal konum) nesnesine atamayı sağlayan seçici. */}
-                  <div style={{ margin: '0 16px 12px 16px', display: 'flex', alignItems: 'center', gap: '6px', borderTop: '1px dashed rgba(255,255,255,0.03)', paddingTop: '8px' }}>
+                  <div style={{ margin: '0 16px 12px 16px', display: 'flex', alignItems: 'center', gap: '6px', borderTop: '1px dashed rgba(var(--ov-rgb), 0.03)', paddingTop: '8px' }}>
                     <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>📍 Saray Konumu:</span>
                     <select
                       value={manualLoci[`${card.filePath}:${card.lineIdx}`] || getDeterministicLocus(card.question)}
                       onChange={(e) => saveManualLocus(`${card.filePath}:${card.lineIdx}`, e.target.value)}
                       style={{
-                        background: 'rgba(0, 0, 0, 0.3)',
-                        border: '1px solid rgba(255,255,255,0.08)',
-                        color: '#fff',
+                        background: 'rgba(var(--sh-rgb), 0.3)',
+                        border: '1px solid rgba(var(--ov-rgb), 0.08)',
+                        color: 'var(--text-strong)',
                         fontSize: '11px',
                         borderRadius: '4px',
                         padding: '2px 4px',
@@ -1170,7 +1170,7 @@ export default function FlashcardView({
                   </div>
 
                   {/* Note link footer */}
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid rgba(255,255,255,0.03)', paddingTop: '8px', fontSize: '11px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid rgba(var(--ov-rgb), 0.03)', paddingTop: '8px', fontSize: '11px' }}>
                     <span style={{ color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '4px', maxWidth: '180px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       <FileText size={11} /> {card.filePath.split('/').pop()}
                     </span>
@@ -1212,8 +1212,8 @@ export default function FlashcardView({
             style={{
               width: '100%',
               maxWidth: '500px',
-              background: 'rgba(255,255,255,0.01)',
-              border: '1px solid rgba(255,255,255,0.04)',
+              background: 'rgba(var(--ov-rgb), 0.01)',
+              border: '1px solid rgba(var(--ov-rgb), 0.04)',
               borderRadius: '16px',
               padding: '24px',
               boxSizing: 'border-box',
@@ -1234,7 +1234,7 @@ export default function FlashcardView({
                 style={{
                   padding: '10px',
                   borderRadius: '8px',
-                  border: '1px solid rgba(255,255,255,0.08)',
+                  border: '1px solid rgba(var(--ov-rgb), 0.08)',
                   background: 'var(--bg-main)',
                   color: 'var(--text-main)',
                   outline: 'none',
@@ -1261,8 +1261,8 @@ export default function FlashcardView({
                 style={{
                   padding: '10px',
                   borderRadius: '8px',
-                  border: '1px solid rgba(255,255,255,0.08)',
-                  background: 'rgba(255,255,255,0.03)',
+                  border: '1px solid rgba(var(--ov-rgb), 0.08)',
+                  background: 'rgba(var(--ov-rgb), 0.03)',
                   color: 'var(--text-main)',
                   outline: 'none',
                   fontSize: '13px',
@@ -1284,8 +1284,8 @@ export default function FlashcardView({
                 style={{
                   padding: '10px',
                   borderRadius: '8px',
-                  border: '1px solid rgba(255,255,255,0.08)',
-                  background: 'rgba(255,255,255,0.03)',
+                  border: '1px solid rgba(var(--ov-rgb), 0.08)',
+                  background: 'rgba(var(--ov-rgb), 0.03)',
                   color: 'var(--text-main)',
                   outline: 'none',
                   fontSize: '13px',
@@ -1301,9 +1301,9 @@ export default function FlashcardView({
                 padding: '10px',
                 borderRadius: '8px',
                 fontSize: '13px',
-                background: createMessage.type === 'success' ? 'rgba(16, 185, 129, 0.1)' : 'rgba(239, 68, 68, 0.1)',
-                color: createMessage.type === 'success' ? '#34d399' : '#f87171',
-                border: createMessage.type === 'success' ? '1px solid rgba(16, 185, 129, 0.2)' : '1px solid rgba(239, 68, 68, 0.2)'
+                background: createMessage.type === 'success' ? 'rgba(var(--success-rgb), 0.1)' : 'rgba(var(--danger-rgb), 0.1)',
+                color: createMessage.type === 'success' ? 'var(--success-soft)' : 'var(--danger-soft)',
+                border: createMessage.type === 'success' ? '1px solid rgba(var(--success-rgb), 0.2)' : '1px solid rgba(var(--danger-rgb), 0.2)'
               }}>
                 {createMessage.text}
               </div>
@@ -1339,11 +1339,11 @@ export default function FlashcardView({
           {/* Canvas Sol Kolon */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <div style={{ 
-              background: 'rgba(15, 23, 42, 0.4)', 
+              background: 'rgba(var(--ink-rgb), 0.4)', 
               borderRadius: '16px', 
-              border: '1px solid rgba(255, 255, 255, 0.06)', 
+              border: '1px solid rgba(var(--ov-rgb), 0.06)', 
               overflow: 'hidden',
-              boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.25)'
+              boxShadow: '0 8px 32px 0 rgba(var(--sh-rgb), 0.25)'
             }}>
               <canvas
                 ref={canvasRef}
@@ -1391,8 +1391,8 @@ export default function FlashcardView({
                 position: 'absolute',
                 top: '16px',
                 right: '16px',
-                background: 'rgba(99, 102, 241, 0.1)',
-                border: '1px solid rgba(99, 102, 241, 0.2)',
+                background: 'rgba(var(--accent-rgb), 0.1)',
+                border: '1px solid rgba(var(--accent-rgb), 0.2)',
                 color: 'var(--accent)',
                 borderRadius: '6px',
                 padding: '4px 8px',
@@ -1423,7 +1423,7 @@ export default function FlashcardView({
                   {hoveredLocus.description}
                 </p>
                 
-                <div style={{ borderTop: '1px dashed rgba(255,255,255,0.06)', paddingTop: '10px', marginTop: '4px' }}>
+                <div style={{ borderTop: '1px dashed rgba(var(--ov-rgb), 0.06)', paddingTop: '10px', marginTop: '4px' }}>
                   <strong style={{ fontSize: '11px', color: 'var(--text-muted)', display: 'block', marginBottom: '8px', textTransform: 'uppercase' }}>
                     Bu Konumdaki Kartlar ({getCardsForLocus(hoveredLocus.id).length}):
                   </strong>
@@ -1436,7 +1436,7 @@ export default function FlashcardView({
                           <div key={i} style={{ 
                             padding: '8px', 
                             borderRadius: '6px', 
-                            background: isDue ? 'rgba(239, 68, 68, 0.08)' : 'var(--bg-tertiary)', 
+                            background: isDue ? 'rgba(var(--danger-rgb), 0.08)' : 'var(--bg-tertiary)', 
                             border: `1px solid ${isDue ? 'rgba(239,68,68,0.15)' : 'var(--border-color)'}`,
                             fontSize: '11.5px',
                             color: 'var(--text-primary)',
@@ -1447,7 +1447,7 @@ export default function FlashcardView({
                             <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '200px' }}>
                               {c.question}
                             </span>
-                            <span style={{ fontSize: '9px', color: isDue ? '#f87171' : 'var(--text-muted)' }}>
+                            <span style={{ fontSize: '9px', color: isDue ? 'var(--danger-soft)' : 'var(--text-muted)' }}>
                               {isDue ? '⚠️ Bekliyor' : '✓ Zinde'}
                             </span>
                           </div>
@@ -1488,7 +1488,7 @@ export default function FlashcardView({
                   </div>
                   <div style={{ padding: '10px', background: 'var(--bg-tertiary)', border: '1px solid var(--border-color)', borderRadius: '8px' }}>
                     <span style={{ fontSize: '10px', color: 'var(--text-muted)', display: 'block', textTransform: 'uppercase' }}>Tekrarı Gelen</span>
-                    <strong style={{ fontSize: '18px', color: '#f87171' }}>
+                    <strong style={{ fontSize: '18px', color: 'var(--danger-soft)' }}>
                       {allCards.filter(c => c.dueDate <= getTodayStr()).length}
                     </strong>
                   </div>
@@ -1504,7 +1504,7 @@ export default function FlashcardView({
         <div style={{
           position: 'fixed',
           top: 0, left: 0, right: 0, bottom: 0,
-          background: 'rgba(0,0,0,0.7)',
+          background: 'rgba(var(--sh-rgb), 0.7)',
           backdropFilter: 'blur(8px)',
           display: 'flex',
           alignItems: 'center',
@@ -1512,13 +1512,13 @@ export default function FlashcardView({
           zIndex: 3000
         }}>
           <div style={{
-            background: 'linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98))',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            background: 'linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(var(--ink-rgb), 0.98))',
+            border: '1px solid rgba(var(--ov-rgb), 0.08)',
             borderRadius: '16px',
             width: '90%',
             maxWidth: '500px',
             padding: '24px',
-            boxShadow: '0 20px 50px rgba(0,0,0,0.5)',
+            boxShadow: '0 20px 50px rgba(var(--sh-rgb), 0.5)',
             display: 'flex',
             flexDirection: 'column',
             gap: '16px',
@@ -1542,10 +1542,10 @@ export default function FlashcardView({
             </button>
             
             {/* Header */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(255,255,255,0.06)', paddingBottom: '10px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(var(--ov-rgb), 0.06)', paddingBottom: '10px' }}>
               <span style={{ fontSize: '24px' }}>{selectedLocus.emoji}</span>
               <div>
-                <strong style={{ fontSize: '15px', color: '#fff' }}>{selectedLocus.name}</strong>
+                <strong style={{ fontSize: '15px', color: 'var(--text-strong)' }}>{selectedLocus.name}</strong>
                 <span style={{ fontSize: '11px', color: 'var(--text-muted)', display: 'block' }}>
                   Lokasyon Ezber Çalışması • {locusReviewIndex + 1} / {locusReviewQueue.length} Kart
                 </span>
@@ -1554,8 +1554,8 @@ export default function FlashcardView({
             
             {/* Card Body */}
             <div style={{
-              background: 'rgba(0, 0, 0, 0.2)',
-              border: '1px solid rgba(255,255,255,0.04)',
+              background: 'rgba(var(--sh-rgb), 0.2)',
+              border: '1px solid rgba(var(--ov-rgb), 0.04)',
               borderRadius: '12px',
               padding: '24px',
               minHeight: '160px',
@@ -1569,14 +1569,14 @@ export default function FlashcardView({
               {!locusReviewFlipped ? (
                 <>
                   <span style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>SORU (ÖN YÜZ)</span>
-                  <div style={{ fontSize: '16px', fontWeight: '500', color: '#fff', lineHeight: 1.4 }}>
+                  <div style={{ fontSize: '16px', fontWeight: '500', color: 'var(--text-strong)', lineHeight: 1.4 }}>
                     {locusReviewQueue[locusReviewIndex].question}
                   </div>
                   <button
                     onClick={() => setLocusReviewFlipped(true)}
                     style={{
                       marginTop: '16px',
-                      background: 'rgba(99, 102, 241, 0.15)',
+                      background: 'rgba(var(--accent-rgb), 0.15)',
                       border: '1px solid var(--accent)',
                       color: 'var(--accent)',
                       padding: '8px 16px',
@@ -1591,8 +1591,8 @@ export default function FlashcardView({
                 </>
               ) : (
                 <>
-                  <span style={{ fontSize: '11px', color: 'rgba(99,102,241,0.6)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>CEVAP (ARKA YÜZ)</span>
-                  <div style={{ fontSize: '15px', color: '#cbd5e1', lineHeight: 1.4 }}>
+                  <span style={{ fontSize: '11px', color: 'rgba(var(--accent-rgb), 0.6)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>CEVAP (ARKA YÜZ)</span>
+                  <div style={{ fontSize: '15px', color: 'var(--text-faint)', lineHeight: 1.4 }}>
                     {locusReviewQueue[locusReviewIndex].answer}
                   </div>
                   
@@ -1602,9 +1602,9 @@ export default function FlashcardView({
                       onClick={() => handleLocusRating(false)}
                       style={{
                         flex: 1,
-                        background: 'rgba(239,68,68,0.15)',
-                        border: '1px solid rgba(239,68,68,0.3)',
-                        color: '#f87171',
+                        background: 'rgba(var(--danger-rgb), 0.15)',
+                        border: '1px solid rgba(var(--danger-rgb), 0.3)',
+                        color: 'var(--danger-soft)',
                         padding: '10px',
                         borderRadius: '6px',
                         fontSize: '12.5px',
@@ -1618,9 +1618,9 @@ export default function FlashcardView({
                       onClick={() => handleLocusRating(true)}
                       style={{
                         flex: 1,
-                        background: 'rgba(16,185,129,0.15)',
-                        border: '1px solid rgba(16,185,129,0.3)',
-                        color: '#34d399',
+                        background: 'rgba(var(--success-rgb), 0.15)',
+                        border: '1px solid rgba(var(--success-rgb), 0.3)',
+                        color: 'var(--success-soft)',
                         padding: '10px',
                         borderRadius: '6px',
                         fontSize: '12.5px',
@@ -1643,7 +1643,7 @@ export default function FlashcardView({
         <div style={{
           position: 'fixed',
           top: 0, left: 0, right: 0, bottom: 0,
-          background: 'rgba(0,0,0,0.7)',
+          background: 'rgba(var(--sh-rgb), 0.7)',
           backdropFilter: 'blur(8px)',
           display: 'flex',
           alignItems: 'center',
@@ -1651,13 +1651,13 @@ export default function FlashcardView({
           zIndex: 3100
         }}>
           <div style={{
-            background: 'linear-gradient(135deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.98))',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
+            background: 'linear-gradient(135deg, rgba(30, 41, 59, 0.96), rgba(var(--ink-rgb), 0.98))',
+            border: '1px solid rgba(var(--ov-rgb), 0.1)',
             borderRadius: '16px',
             width: '90%',
             maxWidth: '550px',
             padding: '24px',
-            boxShadow: '0 20px 50px rgba(0,0,0,0.6)',
+            boxShadow: '0 20px 50px rgba(var(--sh-rgb), 0.6)',
             display: 'flex',
             flexDirection: 'column',
             gap: '16px',
@@ -1681,10 +1681,10 @@ export default function FlashcardView({
             </button>
             
             {/* Başlık */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(255,255,255,0.06)', paddingBottom: '10px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(var(--ov-rgb), 0.06)', paddingBottom: '10px' }}>
               <span style={{ fontSize: '24px' }}>🏛️</span>
               <div>
-                <strong style={{ fontSize: '15px', color: '#fff' }}>Akıl Sarayı ve Hafıza Teknikleri Kılavuzu</strong>
+                <strong style={{ fontSize: '15px', color: 'var(--text-strong)' }}>Akıl Sarayı ve Hafıza Teknikleri Kılavuzu</strong>
                 <span style={{ fontSize: '11px', color: 'var(--text-muted)', display: 'block' }}>Mekansal Bellek (Loci) ve Zincirleme Teknikleri</span>
               </div>
             </div>
@@ -1707,28 +1707,28 @@ export default function FlashcardView({
               </p>
               
               <div style={{ borderLeft: '3px solid var(--accent)', paddingLeft: '10px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                <strong style={{ color: '#fff' }}>📍 1. Kartları Dağıtın (Önerilen)</strong>
+                <strong style={{ color: 'var(--text-strong)' }}>📍 1. Kartları Dağıtın (Önerilen)</strong>
                 <span>
                   Tek bir nesneye (örneğin çalışma masasına) 20 kart birden yığarsanız zihniniz karışabilir. Sarayımızda 16 farklı nesne (Çalışma Masası, Sakura Ağacı, Koi Havuzu vb.) bulunmaktadır. Deste (Browse) ekranında kartların altındaki <strong>Saray Konumu</strong> seçeneğini kullanarak kartları odalara dağıtın.
                 </span>
               </div>
 
-              <div style={{ borderLeft: '3px solid #10b981', paddingLeft: '10px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                <strong style={{ color: '#fff' }}>🛋️ 2. Mikro-Loci (Nesneleri Parçalara Bölün)</strong>
+              <div style={{ borderLeft: '3px solid var(--success-color)', paddingLeft: '10px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                <strong style={{ color: 'var(--text-strong)' }}>🛋️ 2. Mikro-Loci (Nesneleri Parçalara Bölün)</strong>
                 <span>
                   Bir nesneye (örneğin Çalışma Masası'na) birden fazla kart koymanız gerekiyorsa, masayı zihninizde daha küçük parçalara bölün: masanın üstündeki <em>Lamba</em>, köşedeki <em>Kahve Kupası</em> veya masanın altındaki <em>Çekmece</em> gibi alt odaklar tanımlayın.
                 </span>
               </div>
 
-              <div style={{ borderLeft: '3px solid #f59e0b', paddingLeft: '10px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                <strong style={{ color: '#fff' }}>🔗 3. Absürt Öyküleme (Zincirleme)</strong>
+              <div style={{ borderLeft: '3px solid var(--warning-color)', paddingLeft: '10px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                <strong style={{ color: 'var(--text-strong)' }}>🔗 3. Absürt Öyküleme (Zincirleme)</strong>
                 <span>
                   Tekrar edeceğiniz 3-4 kartı zihninizde absürt, hareketli ve komik bir hikaye ile birbirine bağlayın. Zihin sıradan olayları unutur ancak absürt, mantıksız ve hareketli sahneleri asla unutmaz. Çalışma nesnesini hikayenizin başlangıç noktası yapın.
                 </span>
               </div>
 
-              <div style={{ borderLeft: '3px solid #8b5cf6', paddingLeft: '10px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                <strong style={{ color: '#fff' }}>🧠 4. Nasıl Eşleştirme Yapılır?</strong>
+              <div style={{ borderLeft: '3px solid var(--violet)', paddingLeft: '10px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                <strong style={{ color: 'var(--text-strong)' }}>🧠 4. Nasıl Eşleştirme Yapılır?</strong>
                 <span>
                   Soruyu okuduğunuzda, o an tıkladığınız eşyayı (örneğin Çalışma Masası'nı) hayal edin. Bilgiyi o eşyanın rengiyle, dokusuyla veya sesiyle bütünleştirin. Zamanla, o eşyayı her düşündüğünüzde bilginin kendiliğinden zihninize geldiğini fark edeceksiniz!
                 </span>
@@ -1736,13 +1736,13 @@ export default function FlashcardView({
             </div>
             
             {/* Kapat Butonu Alt */}
-            <div style={{ display: 'flex', justifyContent: 'flex-end', borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: '12px', marginTop: '6px' }}>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', borderTop: '1px solid rgba(var(--ov-rgb), 0.06)', paddingTop: '12px', marginTop: '6px' }}>
               <button 
                 onClick={() => setIsPalaceHelpOpen(false)}
                 style={{
                   background: 'var(--accent)',
                   border: 'none',
-                  color: '#fff',
+                  color: 'var(--on-accent)',
                   padding: '8px 16px',
                   borderRadius: '6px',
                   fontSize: '12.5px',

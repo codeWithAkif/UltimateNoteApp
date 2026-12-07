@@ -154,7 +154,7 @@ export default function KanbanBoard({
         marginBottom: '10px',
         border: '1px solid var(--border-color)',
         cursor: 'grab',
-        boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+        boxShadow: '0 2px 4px rgba(var(--sh-rgb), 0.1)'
       }}
       onClick={() => onOpenNote?.(task)}
       onDragOver={(e) => { if (onAttachFiles && e.dataTransfer.types.includes('Files')) { e.preventDefault(); e.stopPropagation(); } }}
@@ -201,7 +201,7 @@ export default function KanbanBoard({
           <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
             {colKey === 'review' ? <span className="kb-eye"><Eye size={12} /></span>
               : colKey === 'blocked' ? <span className="kb-lock"><Lock size={12} /></span>
-              : colKey === 'done' ? <span className="kb-check" style={{ display: 'inline-flex', color: '#4caf50' }}><Check size={12} /></span>
+              : colKey === 'done' ? <span className="kb-check" style={{ display: 'inline-flex', color: 'var(--green-alt)' }}><Check size={12} /></span>
               : <Clock size={12} />}
             <span>{task.dateStr}</span>
           </div>
@@ -325,7 +325,7 @@ export default function KanbanBoard({
             <button type="button" onClick={addColumn} style={{ ...smallBtn, gap: '4px', fontSize: '12px' }}><Plus size={13} /> Ekle</button>
           </div>
           <div style={{ display: 'flex', gap: '8px', marginTop: '6px' }}>
-            <button type="button" onClick={save} style={{ background: 'var(--accent-color)', color: '#fff', border: 'none', borderRadius: '8px', padding: '6px 14px', fontSize: '12.5px', fontWeight: 700, cursor: 'pointer' }}>Kaydet</button>
+            <button type="button" onClick={save} style={{ background: 'var(--accent-color)', color: 'var(--on-accent)', border: 'none', borderRadius: '8px', padding: '6px 14px', fontSize: '12.5px', fontWeight: 700, cursor: 'pointer' }}>Kaydet</button>
             <button type="button" onClick={() => setEditing(false)} style={{ ...smallBtn, gap: '4px', fontSize: '12.5px' }}><X size={13} /> İptal</button>
             <button type="button" onClick={() => setDraft(DEFAULT_KANBAN_COLUMNS.map(c => ({ ...c })))} style={{ ...smallBtn, fontSize: '12px' }}>Varsayılan sütunları yükle</button>
             {isCustomized && onResetColumns && (

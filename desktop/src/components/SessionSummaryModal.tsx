@@ -273,7 +273,7 @@ export default function SessionSummaryModal({ session, remaining, projectNames, 
               {dayBlocks.map((b, i) => {
                 const hit = overlaps.includes(b);
                 return (
-                  <span key={i} style={{ fontSize: '11px', padding: '2px 8px', borderRadius: '10px', border: `1px solid ${hit ? '#f59e0b' : 'var(--border-color)'}`, color: hit ? '#f59e0b' : 'var(--text-secondary)', background: 'var(--bg-tertiary)' }}>
+                  <span key={i} style={{ fontSize: '11px', padding: '2px 8px', borderRadius: '10px', border: `1px solid ${hit ? '#f59e0b' : 'var(--border-color)'}`, color: hit ? 'var(--warning-color)' : 'var(--text-secondary)', background: 'var(--bg-tertiary)' }}>
                     {hm(b.start)}–{hm(b.end)} {b.title}{b.source === 'bekleyen' ? ' (bekliyor)' : b.source === 'toplanti' ? ' (toplantı)' : ''}
                   </span>
                 );
@@ -282,7 +282,7 @@ export default function SessionSummaryModal({ session, remaining, projectNames, 
           </div>
         )}
         {overlaps.length > 0 && (
-          <div style={{ marginTop: '8px', display: 'flex', gap: '6px', alignItems: 'flex-start', fontSize: '12px', color: '#f59e0b' }}>
+          <div style={{ marginTop: '8px', display: 'flex', gap: '6px', alignItems: 'flex-start', fontSize: '12px', color: 'var(--warning-color)' }}>
             <AlertTriangle size={14} style={{ flexShrink: 0, marginTop: '1px' }} />
             <span>Bu saat aralığı şu bloklarla çakışıyor: {overlaps.map(b => `${b.title} (${hm(b.start)}–${hm(b.end)})`).join(', ')}. Saati düzeltebilir ya da yine de işleyebilirsiniz.</span>
           </div>
@@ -328,10 +328,10 @@ export default function SessionSummaryModal({ session, remaining, projectNames, 
           placeholder="Her satır bir madde olur; iki boşlukla başlayan satır üstündeki maddenin altına girer"
         />
 
-        {error && <div style={{ marginTop: '10px', fontSize: '12.5px', color: '#ef4444', overflowWrap: 'anywhere' }}>{error}</div>}
+        {error && <div style={{ marginTop: '10px', fontSize: '12.5px', color: 'var(--danger-color)', overflowWrap: 'anywhere' }}>{error}</div>}
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '14px', alignItems: 'center' }}>
-          <button type="button" onClick={process} disabled={busy} style={{ ...btn, background: 'var(--accent-color)', color: '#fff', border: 'none', opacity: busy ? 0.6 : 1 }}>
+          <button type="button" onClick={process} disabled={busy} style={{ ...btn, background: 'var(--accent-color)', color: 'var(--on-accent)', border: 'none', opacity: busy ? 0.6 : 1 }}>
             <CalendarPlus size={14} /> {busy ? 'İşleniyor…' : 'Takvime işle'}
           </button>
           <button type="button" onClick={skip} disabled={busy} style={{ ...btn, opacity: busy ? 0.6 : 1 }} title="Takvime yazmadan yalnızca oturum kaydına geçirir">Atla</button>

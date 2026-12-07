@@ -292,7 +292,7 @@ export default function BrowserView({
           border: '1px solid var(--border-color)',
           borderRadius: '16px',
           padding: '32px 24px',
-          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4)',
+          boxShadow: '0 8px 32px rgba(var(--sh-rgb), 0.4)',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -303,8 +303,8 @@ export default function BrowserView({
             width: '64px',
             height: '64px',
             borderRadius: '14px',
-            background: 'rgba(99, 102, 241, 0.15)',
-            color: '#6366f1',
+            background: 'rgba(var(--accent-rgb), 0.15)',
+            color: 'var(--accent-color)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -361,8 +361,8 @@ export default function BrowserView({
               width: '100%',
               height: '42px',
               borderRadius: '8px',
-              background: '#6366f1',
-              color: '#ffffff',
+              background: 'var(--accent-color)',
+              color: 'var(--on-accent)',
               border: 'none',
               fontWeight: '600',
               fontSize: '13px',
@@ -379,8 +379,8 @@ export default function BrowserView({
           </button>
 
           <div style={{
-            background: 'rgba(255, 255, 255, 0.02)',
-            border: '1px solid rgba(255, 255, 255, 0.04)',
+            background: 'rgba(var(--ov-rgb), 0.02)',
+            border: '1px solid rgba(var(--ov-rgb), 0.04)',
             borderRadius: '12px',
             padding: '16px',
             textAlign: 'left',
@@ -430,8 +430,8 @@ export default function BrowserView({
               alignItems: 'center',
               justifyContent: 'center',
               color: 'var(--text-secondary)',
-              background: 'rgba(255, 255, 255, 0.02)',
-              border: '1px solid rgba(255, 255, 255, 0.04)'
+              background: 'rgba(var(--ov-rgb), 0.02)',
+              border: '1px solid rgba(var(--ov-rgb), 0.04)'
             }}
             title="Geri"
           >
@@ -449,8 +449,8 @@ export default function BrowserView({
               alignItems: 'center',
               justifyContent: 'center',
               color: 'var(--text-secondary)',
-              background: 'rgba(255, 255, 255, 0.02)',
-              border: '1px solid rgba(255, 255, 255, 0.04)'
+              background: 'rgba(var(--ov-rgb), 0.02)',
+              border: '1px solid rgba(var(--ov-rgb), 0.04)'
             }}
             title="İleri"
           >
@@ -468,8 +468,8 @@ export default function BrowserView({
               alignItems: 'center',
               justifyContent: 'center',
               color: 'var(--text-secondary)',
-              background: 'rgba(255, 255, 255, 0.02)',
-              border: '1px solid rgba(255, 255, 255, 0.04)'
+              background: 'rgba(var(--ov-rgb), 0.02)',
+              border: '1px solid rgba(var(--ov-rgb), 0.04)'
             }}
             title="Yenile"
           >
@@ -510,7 +510,7 @@ export default function BrowserView({
         </div>
 
         {embedded && onClose && (
-          <button onClick={onClose} className="nav-btn" title="Bölmeyi kapat" style={{ width: '32px', height: '32px', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-secondary)', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.04)', cursor: 'pointer', fontSize: '16px', lineHeight: 1 }}>×</button>
+          <button onClick={onClose} className="nav-btn" title="Bölmeyi kapat" style={{ width: '32px', height: '32px', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-secondary)', background: 'rgba(var(--ov-rgb), 0.02)', border: '1px solid rgba(var(--ov-rgb), 0.04)', cursor: 'pointer', fontSize: '16px', lineHeight: 1 }}>×</button>
         )}
 
         {/* Note Target Dropdown */}
@@ -572,7 +572,7 @@ export default function BrowserView({
           display: 'flex',
           alignItems: 'center',
           gap: '16px',
-          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.5)',
+          boxShadow: '0 8px 32px rgba(var(--sh-rgb), 0.5)',
           maxWidth: '85%',
           zIndex: 100
         }}>
@@ -597,7 +597,7 @@ export default function BrowserView({
               onClick={handlePasteToNote}
               style={{
                 background: 'var(--accent-color)',
-                color: '#fff',
+                color: 'var(--on-accent)',
                 padding: '6px 14px',
                 borderRadius: '6px',
                 fontSize: '12px',
@@ -616,12 +616,12 @@ export default function BrowserView({
             <button
               onClick={() => setSelectedText('')}
               style={{
-                background: 'rgba(255, 255, 255, 0.05)',
+                background: 'rgba(var(--ov-rgb), 0.05)',
                 color: 'var(--text-secondary)',
                 padding: '6px 12px',
                 borderRadius: '6px',
                 fontSize: '12px',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
+                border: '1px solid rgba(var(--ov-rgb), 0.08)',
                 cursor: 'pointer'
               }}
             >
@@ -637,9 +637,9 @@ export default function BrowserView({
           position: 'absolute',
           top: '64px',
           right: '24px',
-          background: 'rgba(16, 185, 129, 0.95)',
+          background: 'rgba(var(--success-rgb), 0.95)',
           backdropFilter: 'blur(8px)',
-          color: '#fff',
+          color: 'var(--on-accent)',
           padding: '10px 16px',
           borderRadius: '8px',
           fontSize: '12px',
@@ -647,7 +647,7 @@ export default function BrowserView({
           display: 'flex',
           alignItems: 'center',
           gap: '8px',
-          boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',
+          boxShadow: '0 4px 12px rgba(var(--sh-rgb), 0.15)',
           zIndex: 1000
         }}>
           <Check size={16} />

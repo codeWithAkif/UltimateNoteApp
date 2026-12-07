@@ -409,14 +409,14 @@ export default function BudgetView({ fileContents, onSaveNote, onOpenNote }: {
         )}
         {msgs.map(m => (
           <div key={m.id} style={{ alignSelf: m.role === 'user' ? 'flex-end' : 'stretch', maxWidth: m.role === 'user' ? '90%' : '100%' }}>
-            <div style={{ background: m.role === 'user' ? 'var(--accent-color)' : 'var(--bg-tertiary)', color: m.role === 'user' ? '#fff' : 'var(--text-primary)', borderRadius: '10px', padding: '8px 11px', fontSize: '12.5px', lineHeight: 1.55, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{m.text}</div>
+            <div style={{ background: m.role === 'user' ? 'var(--accent-color)' : 'var(--bg-tertiary)', color: m.role === 'user' ? 'var(--on-accent)' : 'var(--text-primary)', borderRadius: '10px', padding: '8px 11px', fontSize: '12.5px', lineHeight: 1.55, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{m.text}</div>
             {m.analiz && (
-              <div style={{ marginTop: '6px', fontSize: '12px', background: 'rgba(249,115,22,0.10)', border: '1px solid rgba(249,115,22,0.35)', borderRadius: '8px', padding: '7px 10px', lineHeight: 1.6 }}>
+              <div style={{ marginTop: '6px', fontSize: '12px', background: 'rgba(var(--orange-rgb), 0.1)', border: '1px solid rgba(var(--orange-rgb), 0.35)', borderRadius: '8px', padding: '7px 10px', lineHeight: 1.6 }}>
                 <b>Harcama dağılımı ({m.analiz.kart}):</b>{' '}
                 {byCat(m.analiz.rows).slice(0, 7).map(([k, v]) => `${k} ${fmtTL(v)}`).join(' · ')}{byCat(m.analiz.rows).length > 7 ? ' …' : ''}
                 <div style={{ color: 'var(--text-muted)', fontSize: '11.5px' }}>{m.analiz.rows.length} harcama{(() => { const s = m.analiz.rows.reduce((x, r) => x + r.tutar, 0); return m.analiz.toplam && Math.abs(s - m.analiz.toplam) > Math.max(5, m.analiz.toplam * 0.01) ? ` · toplamı ${fmtTL(s)} (ekstre borcu ${fmtTL(m.analiz.toplam)}; fark önceki dönemden devreden olabilir)` : ` · toplamı ${fmtTL(s)}`; })()}</div>
                 <div style={{ marginTop: '4px', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', fontSize: '11.5px', flexWrap: 'wrap' }}>
-                  {m.analiz.saved ? <span style={{ color: '#22c55e', fontWeight: 600 }}>✓ kaydedildi</span>
+                  {m.analiz.saved ? <span style={{ color: 'var(--green)', fontWeight: 600 }}>✓ kaydedildi</span>
                     : <><span>Kart kalemini onaylayınca birlikte kaydedilir.</span><button type="button" style={{ ...btn, padding: '3px 8px', fontSize: '11.5px' }} onClick={() => saveAnaliz(m.id)}>Yalnızca dağılımı kaydet</button></>}
                 </div>
               </div>
@@ -429,8 +429,8 @@ export default function BudgetView({ fileContents, onSaveNote, onOpenNote }: {
             {m.acts && m.acts.length > 0 && (
               <div style={{ marginTop: '6px', display: 'flex', flexDirection: 'column', gap: '5px' }}>
                 {m.senaryo && (
-                  <div style={{ fontSize: '12px', background: 'rgba(168,85,247,0.12)', border: '1px solid rgba(168,85,247,0.35)', borderRadius: '8px', padding: '7px 10px', lineHeight: 1.55 }}>
-                    <b>Senaryo (kayıt değil):</b> kalan {fmtTL(m.senaryo.kalanOnce)} → <b style={{ color: m.senaryo.kalanSonra >= m.senaryo.kalanOnce ? '#22c55e' : '#ef4444' }}>{fmtTL(m.senaryo.kalanSonra)}</b>
+                  <div style={{ fontSize: '12px', background: 'rgba(var(--purple-rgb), 0.12)', border: '1px solid rgba(var(--purple-rgb), 0.35)', borderRadius: '8px', padding: '7px 10px', lineHeight: 1.55 }}>
+                    <b>Senaryo (kayıt değil):</b> kalan {fmtTL(m.senaryo.kalanOnce)} → <b style={{ color: m.senaryo.kalanSonra >= m.senaryo.kalanOnce ? 'var(--green)' : 'var(--danger-color)' }}>{fmtTL(m.senaryo.kalanSonra)}</b>
                     {m.senaryo.ayOnce !== m.senaryo.aySonra && <> · kartsız geçiş: {m.senaryo.ayOnce === null ? 'mümkün değil' : `${m.senaryo.ayOnce} ay`} → {m.senaryo.aySonra === null ? 'mümkün değil' : `${m.senaryo.aySonra} ay`}</>}
                   </div>
                 )}
@@ -438,7 +438,7 @@ export default function BudgetView({ fileContents, onSaveNote, onOpenNote }: {
                   <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'var(--bg-tertiary)', border: `1px solid ${a.state === 'hata' ? 'rgba(239,68,68,0.4)' : 'var(--border-color)'}`, borderRadius: '8px', padding: '6px 9px', fontSize: '12px' }}>
                     <div style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere', opacity: a.state === 'atlandi' ? 0.5 : 1, textDecoration: a.state === 'atlandi' ? 'line-through' : 'none' }}>
                       {a.check.label}
-                      {a.state === 'hata' && <div style={{ color: '#ef4444', fontSize: '11px' }}>{a.note || 'Uygulanamaz'}</div>}
+                      {a.state === 'hata' && <div style={{ color: 'var(--danger-color)', fontSize: '11px' }}>{a.note || 'Uygulanamaz'}</div>}
                       {a.check.action.neden && a.state === 'bekliyor' && <div style={{ color: 'var(--text-muted)', fontSize: '11px' }}>{a.check.action.neden}</div>}
                     </div>
                     {a.state === 'bekliyor' && (
@@ -447,7 +447,7 @@ export default function BudgetView({ fileContents, onSaveNote, onOpenNote }: {
                         <button type="button" style={{ ...btn, padding: '4px 7px' }} onClick={() => setAct(m.id, i, { state: 'atlandi' })} title="Atla" aria-label="Atla"><X size={13} /></button>
                       </>
                     )}
-                    {a.state === 'eklendi' && <span style={{ color: '#22c55e', fontSize: '11.5px', fontWeight: 600 }}>✓ uygulandı</span>}
+                    {a.state === 'eklendi' && <span style={{ color: 'var(--green)', fontSize: '11.5px', fontWeight: 600 }}>✓ uygulandı</span>}
                   </div>
                 ))}
                 {m.acts.filter(a => a.state === 'bekliyor').length > 1 && (
@@ -461,8 +461,8 @@ export default function BudgetView({ fileContents, onSaveNote, onOpenNote }: {
         <div ref={chatEnd} />
       </div>
       <div style={{ padding: '10px 12px', borderTop: '1px solid var(--border-color)' }}>
-        {err && <div style={{ fontSize: '12px', color: '#ef4444', marginBottom: '6px', overflowWrap: 'anywhere' }}>{err}</div>}
-        {!aiReady && <div style={{ fontSize: '11.5px', color: '#f59e0b', marginBottom: '6px' }}>Yapay zekâ ayarlı değil (Ayarlar &gt; AI Mentor). Kalemleri Kalemler sekmesinden elle girebilirsiniz.</div>}
+        {err && <div style={{ fontSize: '12px', color: 'var(--danger-color)', marginBottom: '6px', overflowWrap: 'anywhere' }}>{err}</div>}
+        {!aiReady && <div style={{ fontSize: '11.5px', color: 'var(--warning-color)', marginBottom: '6px' }}>Yapay zekâ ayarlı değil (Ayarlar &gt; AI Mentor). Kalemleri Kalemler sekmesinden elle girebilirsiniz.</div>}
         {(stmt || reading) && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px', fontSize: '12px', color: 'var(--text-secondary)', flexWrap: 'wrap' }}>
             <FileText size={13} />
@@ -502,7 +502,7 @@ export default function BudgetView({ fileContents, onSaveNote, onOpenNote }: {
         <button type="button" style={{ ...btn, opacity: undo.length ? 1 : 0.5 }} disabled={undo.length === 0} onClick={doUndo} title="Son değişikliği geri al"><Undo2 size={14} /> Geri al</button>
         <button type="button" style={{ ...btn, borderColor: chatOpen ? 'var(--accent-color)' : undefined, color: chatOpen ? 'var(--accent-color)' : undefined }} onClick={() => setChatPanel(!chatOpen)} aria-label="Finans uzmanı sohbetini aç veya kapat" aria-pressed={chatOpen}>
           <MessageCircle size={14} /> Finans uzmanı
-          {pendingCount > 0 && <span style={{ background: 'var(--accent-color)', color: '#fff', borderRadius: '10px', padding: '0 7px', fontSize: '11.5px' }}>{pendingCount}</span>}
+          {pendingCount > 0 && <span style={{ background: 'var(--accent-color)', color: 'var(--on-accent)', borderRadius: '10px', padding: '0 7px', fontSize: '11.5px' }}>{pendingCount}</span>}
         </button>
       </div>
 
@@ -515,7 +515,7 @@ export default function BudgetView({ fileContents, onSaveNote, onOpenNote }: {
           </div>
           <div style={{ ...lab, marginLeft: 'auto', paddingBottom: '4px' }}>
             Gelir <b style={{ fontWeight: 500, color: 'var(--text-primary)' }}>{fmtTL(T.gelir)}</b>
-            {allowance !== null && <> · günlük harcama payı <b style={{ fontWeight: 500, color: T.kalan > 0 ? 'var(--text-primary)' : '#ef4444' }}>{T.kalan > 0 ? `~${fmtTL(allowance)}` : 'yok, bu ay açık veriyor'}</b></>}
+            {allowance !== null && <> · günlük harcama payı <b style={{ fontWeight: 500, color: T.kalan > 0 ? 'var(--text-primary)' : 'var(--danger-color)' }}>{T.kalan > 0 ? `~${fmtTL(allowance)}` : 'yok, bu ay açık veriyor'}</b></>}
           </div>
         </div>
         {seg.length > 0 ? (
@@ -528,7 +528,7 @@ export default function BudgetView({ fileContents, onSaveNote, onOpenNote }: {
             </div>
           </>
         ) : <div style={{ ...lab, marginTop: '8px' }}>Gelir ve giderler eklenince dağılım burada görünür.</div>}
-        {rolled && <div style={{ marginTop: '8px', fontSize: '12px', color: '#f59e0b' }}>Önceki aydan gelir ve sabit giderler devredildi (taksitler 1 azaldı). Bir değişiklik yaptığınızda bu ay kaydedilir.</div>}
+        {rolled && <div style={{ marginTop: '8px', fontSize: '12px', color: 'var(--warning-color)' }}>Önceki aydan gelir ve sabit giderler devredildi (taksitler 1 azaldı). Bir değişiklik yaptığınızda bu ay kaydedilir.</div>}
       </div>
 
       {/* sekmeler */}
@@ -548,7 +548,7 @@ export default function BudgetView({ fileContents, onSaveNote, onOpenNote }: {
                   <div style={{ ...lab, marginBottom: '6px' }}>Ay içi nakit takvimi</div>
                   {budget.items.length === 0 ? <div style={{ fontSize: '12.5px', color: 'var(--text-muted)', padding: '20px 0', textAlign: 'center' }}>Kalemler eklenince burada gün gün bakiyeniz görünür.</div> : <CashChart cf={CF} />}
                   {CF.negativeDays.length > 0 && (
-                    <div style={{ display: 'flex', gap: '6px', fontSize: '12.5px', color: '#ef4444', marginTop: '6px', lineHeight: 1.5 }}>
+                    <div style={{ display: 'flex', gap: '6px', fontSize: '12.5px', color: 'var(--danger-color)', marginTop: '6px', lineHeight: 1.5 }}>
                       <AlertTriangle size={14} style={{ flexShrink: 0, marginTop: '2px' }} />
                       <span>Bakiye ayın {CF.negativeDays[0]}. gününden {CF.negativeDays[CF.negativeDays.length - 1]}. gününe kadar eksiye düşüyor (en düşük {fmtTL(CF.min.balance)}). Maaş günü ile ödeme günleri arasındaki boşluğa dikkat.</span>
                     </div>
@@ -602,7 +602,7 @@ export default function BudgetView({ fileContents, onSaveNote, onOpenNote }: {
               <div style={card}>
                 <div style={{ ...lab, marginBottom: '8px' }}>Ekstre harcama dağılımı</div>
                 <SpendBars b={budget} onRecat={recat} />
-                {recatMsg && <div style={{ fontSize: '11.5px', color: '#22c55e', marginTop: '6px' }}>{recatMsg}</div>}
+                {recatMsg && <div style={{ fontSize: '11.5px', color: 'var(--green)', marginTop: '6px' }}>{recatMsg}</div>}
               </div>
             ) : (
               <div style={{ ...card, textAlign: 'center', padding: '32px 16px' }}>
@@ -622,7 +622,7 @@ export default function BudgetView({ fileContents, onSaveNote, onOpenNote }: {
                 {kSec === 'yol' && (
                   <>
                     <div style={{ display: 'flex', alignItems: 'flex-end', gap: '16px', flexWrap: 'wrap', marginBottom: '12px' }}>
-                      <div><div style={lab}>Kartsız yaşama</div><div style={{ fontSize: '30px', fontWeight: 500, lineHeight: 1.1, color: plan.bitis === null ? '#ef4444' : 'var(--accent-color)' }}>{monthsText(plan)}</div></div>
+                      <div><div style={lab}>Kartsız yaşama</div><div style={{ fontSize: '30px', fontWeight: 500, lineHeight: 1.1, color: plan.bitis === null ? 'var(--danger-color)' : 'var(--accent-color)' }}>{monthsText(plan)}</div></div>
                       <div style={{ ...lab, flex: 1, minWidth: '200px', lineHeight: 1.55, paddingBottom: '4px' }}>
                         Kaydırılabilir kart borcu <b style={{ fontWeight: 500, color: 'var(--text-primary)' }}>{fmtTL(trNow.shiftable)}</b>.
                         {trNow.sabitKartYuku > 0 && <> Taksitli <b style={{ fontWeight: 500, color: 'var(--text-primary)' }}>{fmtTL(trNow.sabitKartYuku)}</b> taksit bitince kendiliğinden düşer.</>}
@@ -642,11 +642,11 @@ export default function BudgetView({ fileContents, onSaveNote, onOpenNote }: {
                       {([['Mevcut kalanla', trNow, true], ['Tamponla', trTampon, tNum > 0], ['Kısıntıyla', trKisinti, kNum > 0], ['İkisi birlikte', trBoth, tNum > 0 && kNum > 0]] as [string, ReturnType<typeof transition>, boolean][]).map(([t, r, on]) => (
                         <div key={t} style={{ ...card, padding: '10px 12px', opacity: on ? 1 : 0.5 }}>
                           <div style={lab}>{t}</div>
-                          <div style={{ fontSize: '17px', fontWeight: 500, color: !on ? 'var(--text-muted)' : r.bitis === null ? '#ef4444' : '#22c55e' }}>{on ? monthsText(r) : '—'}</div>
+                          <div style={{ fontSize: '17px', fontWeight: 500, color: !on ? 'var(--text-muted)' : r.bitis === null ? 'var(--danger-color)' : 'var(--green)' }}>{on ? monthsText(r) : '—'}</div>
                         </div>
                       ))}
                     </div>
-                    {plan.neden && <div style={{ fontSize: '12px', color: '#f59e0b', marginBottom: '10px' }}>{plan.neden}</div>}
+                    {plan.neden && <div style={{ fontSize: '12px', color: 'var(--warning-color)', marginBottom: '10px' }}>{plan.neden}</div>}
                     {plan.kapanis.length > 0 && (
                       <div style={card}>
                         <div style={{ ...lab, marginBottom: '6px' }}>Kartlar hangi ay kapanır</div>
@@ -695,24 +695,24 @@ export default function BudgetView({ fileContents, onSaveNote, onOpenNote }: {
                     {advice.a.oneriler.map((o, i) => (
                       <div key={i} style={{ background: 'var(--bg-tertiary)', borderRadius: '10px', padding: '10px 12px' }}>
                         <div style={{ fontWeight: 500 }}>{o.baslik}</div>
-                        <div style={{ color: '#22c55e', margin: '2px 0 4px' }}>−{fmtTL(o.aylikTasarruf)}/ay</div>
+                        <div style={{ color: 'var(--green)', margin: '2px 0 4px' }}>−{fmtTL(o.aylikTasarruf)}/ay</div>
                         <div style={{ fontSize: '12px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{o.aciklama}</div>
                         <div style={{ marginTop: '6px', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                           <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{o.kaynak === 'ekstre' ? 'Ekstre kategorisi' : 'Kalem'}: {o.kalem}</span>
                           {o.kaynak === 'ekstre' ? <span style={{ color: 'var(--text-muted)', fontSize: '11px' }} title="Karttaki harcama: sonraki ekstrede bu kadar az çıkması hedeflenir">hedef · sonraki ekstre</span>
-                            : advice.applied.includes(i) ? <span style={{ color: '#22c55e', fontSize: '11.5px', fontWeight: 600 }}>✓ uygulandı</span>
+                            : advice.applied.includes(i) ? <span style={{ color: 'var(--green)', fontSize: '11.5px', fontWeight: 600 }}>✓ uygulandı</span>
                             : <button type="button" style={{ ...btn, padding: '3px 8px', fontSize: '11.5px' }} onClick={() => applyAdvice(i)} title={`"${o.kalem}" kaleminin tutarını düşürür`}>Limit olarak uygula</button>}
                         </div>
                       </div>
                     ))}
                   </div>
                   {advice.a.kenaraAtma.aylik > 0 && (
-                    <div style={{ background: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.35)', borderRadius: '8px', padding: '8px 10px', fontSize: '12.5px', lineHeight: 1.55 }}>
+                    <div style={{ background: 'rgba(var(--green-rgb), 0.1)', border: '1px solid rgba(var(--green-rgb), 0.35)', borderRadius: '8px', padding: '8px 10px', fontSize: '12.5px', lineHeight: 1.55 }}>
                       <b style={{ fontWeight: 500 }}>Kenara atma:</b> ayda ~{fmtTL(advice.a.kenaraAtma.aylik)}. {advice.a.kenaraAtma.aciklama}
                     </div>
                   )}
                   {advice.a.uyarilar.map((u, i) => (
-                    <div key={i} style={{ display: 'flex', gap: '6px', fontSize: '12px', color: '#f59e0b' }}><AlertTriangle size={14} style={{ flexShrink: 0, marginTop: '1px' }} /> <span>{u}</span></div>
+                    <div key={i} style={{ display: 'flex', gap: '6px', fontSize: '12px', color: 'var(--warning-color)' }}><AlertTriangle size={14} style={{ flexShrink: 0, marginTop: '1px' }} /> <span>{u}</span></div>
                   ))}
                 </div>
               )}

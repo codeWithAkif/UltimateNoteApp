@@ -818,7 +818,7 @@ export default function FinanceView({
               fontWeight: '500',
               cursor: 'pointer',
               background: activeSubTab === 'summary' ? 'var(--accent-color)' : 'transparent',
-              color: activeSubTab === 'summary' ? '#fff' : 'var(--text-secondary)',
+              color: activeSubTab === 'summary' ? 'var(--on-accent)' : 'var(--text-secondary)',
               flexShrink: 0
             }}
           >
@@ -834,7 +834,7 @@ export default function FinanceView({
               fontWeight: '500',
               cursor: 'pointer',
               background: activeSubTab === 'compare' ? 'var(--accent-color)' : 'transparent',
-              color: activeSubTab === 'compare' ? '#fff' : 'var(--text-secondary)',
+              color: activeSubTab === 'compare' ? 'var(--on-accent)' : 'var(--text-secondary)',
               flexShrink: 0
             }}
           >
@@ -850,7 +850,7 @@ export default function FinanceView({
               fontWeight: '500',
               cursor: 'pointer',
               background: activeSubTab === 'resources' ? 'var(--accent-color)' : 'transparent',
-              color: activeSubTab === 'resources' ? '#fff' : 'var(--text-secondary)',
+              color: activeSubTab === 'resources' ? 'var(--on-accent)' : 'var(--text-secondary)',
               flexShrink: 0
             }}
           >
@@ -866,7 +866,7 @@ export default function FinanceView({
               fontWeight: '500',
               cursor: 'pointer',
               background: activeSubTab === 'assets' ? 'var(--accent-color)' : 'transparent',
-              color: activeSubTab === 'assets' ? '#fff' : 'var(--text-secondary)',
+              color: activeSubTab === 'assets' ? 'var(--on-accent)' : 'var(--text-secondary)',
               flexShrink: 0
             }}
           >
@@ -882,7 +882,7 @@ export default function FinanceView({
               fontWeight: '500',
               cursor: 'pointer',
               background: activeSubTab === 'ledger' ? 'var(--accent-color)' : 'transparent',
-              color: activeSubTab === 'ledger' ? '#fff' : 'var(--text-secondary)',
+              color: activeSubTab === 'ledger' ? 'var(--on-accent)' : 'var(--text-secondary)',
               flexShrink: 0
             }}
           >
@@ -898,7 +898,7 @@ export default function FinanceView({
               fontWeight: '500',
               cursor: 'pointer',
               background: activeSubTab === 'records' ? 'var(--accent-color)' : 'transparent',
-              color: activeSubTab === 'records' ? '#fff' : 'var(--text-secondary)',
+              color: activeSubTab === 'records' ? 'var(--on-accent)' : 'var(--text-secondary)',
               flexShrink: 0
             }}
           >
@@ -914,7 +914,7 @@ export default function FinanceView({
             {/* KPI Cards */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px' }}>
               <div style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '16px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <div style={{ padding: '8px', borderRadius: '6px', background: 'rgba(16, 185, 129, 0.1)', color: '#10b981' }}>
+                <div style={{ padding: '8px', borderRadius: '6px', background: 'rgba(var(--success-rgb), 0.1)', color: 'var(--success-color)' }}>
                   <TrendingUp size={20} />
                 </div>
                 <div>
@@ -923,7 +923,7 @@ export default function FinanceView({
                 </div>
               </div>
               <div style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '16px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <div style={{ padding: '8px', borderRadius: '6px', background: 'rgba(239, 68, 68, 0.1)', color: '#ef4444' }}>
+                <div style={{ padding: '8px', borderRadius: '6px', background: 'rgba(var(--danger-rgb), 0.1)', color: 'var(--danger-color)' }}>
                   <TrendingDown size={20} />
                 </div>
                 <div>
@@ -932,7 +932,7 @@ export default function FinanceView({
                 </div>
               </div>
               <div style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '16px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <div style={{ padding: '8px', borderRadius: '6px', background: 'rgba(245, 158, 11, 0.1)', color: '#f59e0b' }}>
+                <div style={{ padding: '8px', borderRadius: '6px', background: 'rgba(var(--warning-rgb), 0.1)', color: 'var(--warning-color)' }}>
                   <DollarSign size={20} />
                 </div>
                 <div>
@@ -941,7 +941,7 @@ export default function FinanceView({
                 </div>
               </div>
               <div style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '16px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <div style={{ padding: '8px', borderRadius: '6px', background: 'rgba(168, 85, 247, 0.1)', color: '#a855f7' }}>
+                <div style={{ padding: '8px', borderRadius: '6px', background: 'rgba(var(--purple-rgb), 0.1)', color: 'var(--purple)' }}>
                   <PiggyBank size={20} />
                 </div>
                 <div>
@@ -965,13 +965,13 @@ export default function FinanceView({
                         type="number" 
                         value={tempBudget}
                         onChange={(e) => setTempBudget(e.target.value)}
-                        style={{ width: '80px', padding: '4px 8px', fontSize: '12px', background: '#1c1c24', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '4px', color: '#fff' }}
+                        style={{ width: '80px', padding: '4px 8px', fontSize: '12px', background: 'var(--surface-input)', border: '1px solid rgba(var(--ov-rgb), 0.1)', borderRadius: '4px', color: 'var(--text-strong)' }}
                       />
-                      <button onClick={handleSaveBudget} style={{ background: '#10b981', border: 'none', borderRadius: '4px', color: '#fff', padding: '4px', cursor: 'pointer' }}><Check size={14} /></button>
+                      <button onClick={handleSaveBudget} style={{ background: 'var(--success-color)', border: 'none', borderRadius: '4px', color: 'var(--on-accent)', padding: '4px', cursor: 'pointer' }}><Check size={14} /></button>
                     </div>
                   ) : (
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <span style={{ fontSize: '14px', fontWeight: 'bold', color: '#fff' }}>{budgetLimit.toLocaleString('tr-TR')} TL</span>
+                      <span style={{ fontSize: '14px', fontWeight: 'bold', color: 'var(--text-strong)' }}>{budgetLimit.toLocaleString('tr-TR')} TL</span>
                       <button onClick={() => { setTempBudget(budgetLimit.toString()); setIsEditingBudget(true); }} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}><Edit2 size={12} /></button>
                     </div>
                   )}
@@ -979,7 +979,7 @@ export default function FinanceView({
               </div>
 
               {/* Progress bar */}
-              <div style={{ width: '100%', height: '8px', background: 'rgba(255,255,255,0.05)', borderRadius: '999px', overflow: 'hidden', marginBottom: '8px' }}>
+              <div style={{ width: '100%', height: '8px', background: 'rgba(var(--ov-rgb), 0.05)', borderRadius: '999px', overflow: 'hidden', marginBottom: '8px' }}>
                 <div style={{ width: `${budgetPercent}%`, height: '100%', background: budgetColor, transition: 'width 0.4s ease', borderRadius: '999px' }} />
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: 'var(--text-muted)' }}>
@@ -1026,7 +1026,7 @@ export default function FinanceView({
                           </span>
                           <span style={{ fontWeight: '600', color: 'var(--text-primary)' }}>{data.total.toLocaleString('tr-TR')} TL</span>
                         </div>
-                        <div style={{ width: '100%', height: '4px', background: 'rgba(255,255,255,0.04)', borderRadius: '999px', overflow: 'hidden' }}>
+                        <div style={{ width: '100%', height: '4px', background: 'rgba(var(--ov-rgb), 0.04)', borderRadius: '999px', overflow: 'hidden' }}>
                           <div style={{ width: `${percent}%`, height: '100%', background: 'var(--accent-color)' }} />
                         </div>
                       </div>
@@ -1065,7 +1065,7 @@ export default function FinanceView({
                           <span style={{ color: 'var(--text-primary)' }}>🏷️ {kategori}</span>
                           <span style={{ fontWeight: '600', color: 'var(--text-primary)' }}>{total.toLocaleString('tr-TR')} TL</span>
                         </div>
-                        <div style={{ width: '100%', height: '4px', background: 'rgba(255,255,255,0.04)', borderRadius: '999px', overflow: 'hidden' }}>
+                        <div style={{ width: '100%', height: '4px', background: 'rgba(var(--ov-rgb), 0.04)', borderRadius: '999px', overflow: 'hidden' }}>
                           <div style={{ width: `${percent}%`, height: '100%', background: 'var(--accent-color)' }} />
                         </div>
                       </div>
@@ -1096,8 +1096,8 @@ export default function FinanceView({
                   const minPrice = sortedRecs[0].price;
 
                   return (
-                    <div key={prodName} style={{ background: 'rgba(0,0,0,0.15)', border: '1px solid rgba(255,255,255,0.03)', borderRadius: '6px', padding: '12px 16px' }}>
-                      <div style={{ fontSize: '13px', fontWeight: 'bold', color: '#fff', textTransform: 'capitalize', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <div key={prodName} style={{ background: 'rgba(var(--sh-rgb), 0.15)', border: '1px solid rgba(var(--ov-rgb), 0.03)', borderRadius: '6px', padding: '12px 16px' }}>
+                      <div style={{ fontSize: '13px', fontWeight: 'bold', color: 'var(--text-strong)', textTransform: 'capitalize', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <ShoppingCart size={13} className="accent-text" />
                         <span>{prodName}</span>
                       </div>
@@ -1108,8 +1108,8 @@ export default function FinanceView({
                             <div 
                               key={rIdx} 
                               style={{ 
-                                background: isCheapest ? 'rgba(16, 185, 129, 0.04)' : 'rgba(255,255,255,0.01)', 
-                                border: isCheapest ? '1px solid rgba(16, 185, 129, 0.15)' : '1px solid rgba(255,255,255,0.03)', 
+                                background: isCheapest ? 'rgba(var(--success-rgb), 0.04)' : 'rgba(var(--ov-rgb), 0.01)', 
+                                border: isCheapest ? '1px solid rgba(var(--success-rgb), 0.15)' : '1px solid rgba(var(--ov-rgb), 0.03)', 
                                 borderRadius: '4px', 
                                 padding: '8px 12px',
                                 display: 'flex',
@@ -1125,10 +1125,10 @@ export default function FinanceView({
                                 <div style={{ fontSize: '9px', color: 'var(--text-muted)' }}>{rec.date}</div>
                               </div>
                               <div style={{ textAlign: 'right' }}>
-                                <div style={{ fontSize: '13px', fontWeight: 'bold', color: isCheapest ? '#10b981' : '#fff' }}>
+                                <div style={{ fontSize: '13px', fontWeight: 'bold', color: isCheapest ? 'var(--success-color)' : 'var(--text-strong)' }}>
                                   {rec.price.toFixed(1)} TL
                                 </div>
-                                {isCheapest && <span style={{ fontSize: '9px', color: '#10b981', fontWeight: '600' }}>En Ucuz 🟢</span>}
+                                {isCheapest && <span style={{ fontSize: '9px', color: 'var(--success-color)', fontWeight: '600' }}>En Ucuz 🟢</span>}
                               </div>
                             </div>
                           );
@@ -1181,7 +1181,7 @@ export default function FinanceView({
                       background: 'var(--accent-color)', 
                       border: 'none', 
                       borderRadius: '4px', 
-                      color: '#fff', 
+                      color: 'var(--on-accent)', 
                       fontSize: '12px', 
                       fontWeight: '600', 
                       cursor: 'pointer' 
@@ -1198,9 +1198,9 @@ export default function FinanceView({
 
             {/* Borç Ödeme Formu */}
             {payingCard && (
-              <div style={{ background: 'rgba(16, 185, 129, 0.05)', border: '1px solid rgba(16, 185, 129, 0.2)', borderRadius: '8px', padding: '20px', marginBottom: '16px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(16, 185, 129, 0.1)', paddingBottom: '8px', marginBottom: '12px' }}>
-                  <h4 style={{ fontSize: '13px', fontWeight: '600', color: '#fff', margin: 0 }}>
+              <div style={{ background: 'rgba(var(--success-rgb), 0.05)', border: '1px solid rgba(var(--success-rgb), 0.2)', borderRadius: '8px', padding: '20px', marginBottom: '16px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(var(--success-rgb), 0.1)', paddingBottom: '8px', marginBottom: '12px' }}>
+                  <h4 style={{ fontSize: '13px', fontWeight: '600', color: 'var(--text-strong)', margin: 0 }}>
                     💳 {payingCard.name} Borç Ödeme
                   </h4>
                   <button 
@@ -1217,7 +1217,7 @@ export default function FinanceView({
                       value={paymentSource}
                       onChange={(e) => setPaymentSource(e.target.value)}
                       required
-                      style={{ padding: '6px 12px', fontSize: '12px', background: '#1c1c24', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '4px', color: '#fff', width: '180px' }}
+                      style={{ padding: '6px 12px', fontSize: '12px', background: 'var(--surface-input)', border: '1px solid rgba(var(--ov-rgb), 0.08)', borderRadius: '4px', color: 'var(--text-strong)', width: '180px' }}
                     >
                       <option value="">Kaynak Seçin</option>
                       {financeData.resources
@@ -1236,7 +1236,7 @@ export default function FinanceView({
                       value={paymentAmount}
                       onChange={(e) => setPaymentAmount(e.target.value)}
                       required
-                      style={{ padding: '6px 12px', fontSize: '12px', background: '#1c1c24', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '4px', color: '#fff', width: '120px' }}
+                      style={{ padding: '6px 12px', fontSize: '12px', background: 'var(--surface-input)', border: '1px solid rgba(var(--ov-rgb), 0.08)', borderRadius: '4px', color: 'var(--text-strong)', width: '120px' }}
                     />
                   </div>
                   
@@ -1244,10 +1244,10 @@ export default function FinanceView({
                     type="submit" 
                     style={{ 
                       padding: '7px 16px', 
-                      background: '#10b981', 
+                      background: 'var(--success-color)', 
                       border: 'none', 
                       borderRadius: '4px', 
-                      color: '#fff', 
+                      color: 'var(--on-accent)', 
                       fontSize: '12px', 
                       fontWeight: '600', 
                       cursor: 'pointer' 
@@ -1314,7 +1314,7 @@ export default function FinanceView({
 
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginTop: '4px' }}>
                       <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{isCreditCard ? 'Kullanılabilir Limit' : 'Güncel Bakiye'}</span>
-                      <span style={{ fontSize: '18px', fontWeight: 'bold', color: res.currentBalance >= 0 ? '#10b981' : '#ef4444' }}>
+                      <span style={{ fontSize: '18px', fontWeight: 'bold', color: res.currentBalance >= 0 ? 'var(--success-color)' : 'var(--danger-color)' }}>
                         {res.currentBalance.toLocaleString('tr-TR')} TL
                       </span>
                     </div>
@@ -1323,7 +1323,7 @@ export default function FinanceView({
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11.5px', background: 'var(--bg-tertiary)', padding: '6px 10px', borderRadius: '4px', marginTop: '4px' }}>
                         <div>
                           <span style={{ color: 'var(--text-muted)' }}>Borç: </span>
-                          <span style={{ color: '#ef4444', fontWeight: 'bold' }}>{(res.expense - res.income).toLocaleString('tr-TR')} TL</span>
+                          <span style={{ color: 'var(--danger-color)', fontWeight: 'bold' }}>{(res.expense - res.income).toLocaleString('tr-TR')} TL</span>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                           <button 
@@ -1351,9 +1351,9 @@ export default function FinanceView({
                                 setPaymentSource(defaultSrc ? defaultSrc.name : '');
                               }}
                               style={{
-                                background: '#10b981',
+                                background: 'var(--success-color)',
                                 border: 'none',
-                                color: '#fff',
+                                color: 'var(--on-accent)',
                                 padding: '2px 8px',
                                 borderRadius: '4px',
                                 fontSize: '10px',
@@ -1370,8 +1370,8 @@ export default function FinanceView({
 
                     {isCreditCard && res.initialLimit > 0 && (
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                        <div style={{ width: '100%', height: '4px', background: 'rgba(255,255,255,0.04)', borderRadius: '999px', overflow: 'hidden' }}>
-                          <div style={{ width: `${usagePercent}%`, height: '100%', background: usagePercent > 80 ? '#ef4444' : usagePercent > 50 ? '#f59e0b' : 'var(--accent-color)' }} />
+                        <div style={{ width: '100%', height: '4px', background: 'rgba(var(--ov-rgb), 0.04)', borderRadius: '999px', overflow: 'hidden' }}>
+                          <div style={{ width: `${usagePercent}%`, height: '100%', background: usagePercent > 80 ? 'var(--danger-color)' : usagePercent > 50 ? 'var(--warning-color)' : 'var(--accent-color)' }} />
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '9px', color: 'var(--text-muted)' }}>
                           <span>Limit: {res.initialLimit.toLocaleString('tr-TR')} TL</span>
@@ -1380,14 +1380,14 @@ export default function FinanceView({
                       </div>
                     )}
 
-                    <div style={{ gridTemplateColumns: '1fr 1fr', display: 'grid', gap: '8px', borderTop: '1px solid rgba(255,255,255,0.03)', paddingTop: '10px', fontSize: '11px' }}>
+                    <div style={{ gridTemplateColumns: '1fr 1fr', display: 'grid', gap: '8px', borderTop: '1px solid rgba(var(--ov-rgb), 0.03)', paddingTop: '10px', fontSize: '11px' }}>
                       <div>
                         <div style={{ color: 'var(--text-muted)' }}>Girişler</div>
-                        <div style={{ color: '#10b981', fontWeight: '500', marginTop: '2px' }}>+{res.income.toLocaleString('tr-TR')} TL</div>
+                        <div style={{ color: 'var(--success-color)', fontWeight: '500', marginTop: '2px' }}>+{res.income.toLocaleString('tr-TR')} TL</div>
                       </div>
                       <div>
                         <div style={{ color: 'var(--text-muted)' }}>Çıkışlar</div>
-                        <div style={{ color: '#ef4444', fontWeight: '500', marginTop: '2px' }}>-{res.expense.toLocaleString('tr-TR')} TL</div>
+                        <div style={{ color: 'var(--danger-color)', fontWeight: '500', marginTop: '2px' }}>-{res.expense.toLocaleString('tr-TR')} TL</div>
                       </div>
                     </div>
                   </div>
@@ -1414,7 +1414,7 @@ export default function FinanceView({
 
               <div style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '20px' }}>
                 <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginBottom: '4px' }}>Aylık Düzenli Pasif Akış</div>
-                <div style={{ fontSize: '22px', fontWeight: 'bold', color: assetMetrics.netRecurringFlow >= 0 ? '#10b981' : '#ef4444' }}>
+                <div style={{ fontSize: '22px', fontWeight: 'bold', color: assetMetrics.netRecurringFlow >= 0 ? 'var(--success-color)' : 'var(--danger-color)' }}>
                   {assetMetrics.netRecurringFlow >= 0 ? '+' : ''}{assetMetrics.netRecurringFlow.toLocaleString('tr-TR')} TL / Ay
                 </div>
                 <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '8px', display: 'flex', flexDirection: 'column', gap: '2px' }}>
@@ -1502,7 +1502,7 @@ export default function FinanceView({
                       />
                       <button 
                         type="submit" 
-                        style={{ padding: '7px 16px', background: 'var(--accent-color)', border: 'none', borderRadius: '4px', color: '#fff', fontSize: '12px', fontWeight: '600', cursor: 'pointer' }}
+                        style={{ padding: '7px 16px', background: 'var(--accent-color)', border: 'none', borderRadius: '4px', color: 'var(--on-accent)', fontSize: '12px', fontWeight: '600', cursor: 'pointer' }}
                       >
                         Varlık Notu Oluştur
                       </button>
@@ -1516,8 +1516,8 @@ export default function FinanceView({
 
               {/* Recurring schedule Section */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                <div style={{ borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '8px' }}>
-                  <h3 style={{ fontSize: '14px', fontWeight: 'bold', color: '#fff', margin: 0 }}>Düzenli Gelir & Ödemeler</h3>
+                <div style={{ borderBottom: '1px solid rgba(var(--ov-rgb), 0.05)', paddingBottom: '8px' }}>
+                  <h3 style={{ fontSize: '14px', fontWeight: 'bold', color: 'var(--text-strong)', margin: 0 }}>Düzenli Gelir & Ödemeler</h3>
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -1543,7 +1543,7 @@ export default function FinanceView({
 
                     return sortedRecurring.map(item => {
                       const isGelir = item.type === 'gelir';
-                      const badgeBg = isGelir ? 'rgba(16, 185, 129, 0.05)' : 'rgba(239, 68, 68, 0.05)';
+                      const badgeBg = isGelir ? 'rgba(var(--success-rgb), 0.05)' : 'rgba(var(--danger-rgb), 0.05)';
                       const badgeBorder = isGelir ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)';
                       const badgeText = isGelir ? '#10b981' : '#ef4444';
 
@@ -1576,8 +1576,8 @@ export default function FinanceView({
                         >
                           <div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                              <span style={{ fontSize: '12px', fontWeight: 'bold', color: '#fff' }}>{item.description}</span>
-                              <span style={{ fontSize: '9px', background: 'rgba(255,255,255,0.03)', padding: '2px 6px', borderRadius: '4px', color: 'var(--text-muted)' }}>
+                              <span style={{ fontSize: '12px', fontWeight: 'bold', color: 'var(--text-strong)' }}>{item.description}</span>
+                              <span style={{ fontSize: '9px', background: 'rgba(var(--ov-rgb), 0.03)', padding: '2px 6px', borderRadius: '4px', color: 'var(--text-muted)' }}>
                                 Her ayın {item.day}'i
                               </span>
                             </div>
@@ -1675,7 +1675,7 @@ export default function FinanceView({
                 <div style={{ fontSize: '12px', color: 'var(--text-muted)', textAlign: 'center', padding: '32px 0' }}>Hiç işlem kaydı bulunamadı.</div>
               ) : (
                 filteredTransactions.map(t => {
-                  const typeColor = t.type === 'gelir' ? '#10b981' : t.type === 'gider' ? '#ef4444' : t.type === 'yatirim' ? '#f59e0b' : '#a855f7';
+                  const typeColor = t.type === 'gelir' ? 'var(--success-color)' : t.type === 'gider' ? 'var(--danger-color)' : t.type === 'yatirim' ? 'var(--warning-color)' : 'var(--purple)';
                   const typeLabel = t.type === 'gelir' ? '📥 Gelir' : t.type === 'gider' ? '💸 Harcama' : t.type === 'yatirim' ? '📈 Yatırım' : '🏦 Tasarruf';
 
                   return (
@@ -1699,7 +1699,7 @@ export default function FinanceView({
                             )}
                             {t.type === 'gider' && (
                               t.kategori ? (
-                                <span style={{ background: 'rgba(99, 102, 241, 0.12)', color: 'var(--accent-color)', padding: '1px 6px', borderRadius: '4px', fontSize: '9.5px', fontWeight: 600 }}>
+                                <span style={{ background: 'rgba(var(--accent-rgb), 0.12)', color: 'var(--accent-color)', padding: '1px 6px', borderRadius: '4px', fontSize: '9.5px', fontWeight: 600 }}>
                                   🏷️ {t.kategori}
                                 </span>
                               ) : onSaveNote && isGeminiConfigured() && (

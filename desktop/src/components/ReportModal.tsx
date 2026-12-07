@@ -133,7 +133,7 @@ export default function ReportModal({ records, ai, onClose }: { records: BlockRe
         <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '6px' }}>
           {ai.configured ? 'Yapay zekâya yalnızca görev başlıkları, olay türleri ve süreler gider (not içeriği ve yazdığınız metinler gitmez). Taslak yalnızca gösterilir, hiçbir yere gönderilmez.' : 'Yapay zekâ anahtarı ayarlı değil (Ayarlar > AI Mentor).'}
         </div>
-        {error && <div style={{ marginTop: '10px', fontSize: '12.5px', color: '#ef4444', overflowWrap: 'anywhere' }}>{error}</div>}
+        {error && <div style={{ marginTop: '10px', fontSize: '12.5px', color: 'var(--danger-color)', overflowWrap: 'anywhere' }}>{error}</div>}
 
         {result && (
           <>

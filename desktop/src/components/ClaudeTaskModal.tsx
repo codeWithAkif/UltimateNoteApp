@@ -118,7 +118,7 @@ export default function ClaudeTaskModal({ taskTitle, project, folderName, branch
               </label>
             </div>
             <div style={{ marginTop: '14px', display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-              <button type="button" onClick={start} style={{ ...btn, background: 'var(--accent-color)', color: '#fff', border: 'none' }}><Sparkles size={14} /> Önce plan çıkar</button>
+              <button type="button" onClick={start} style={{ ...btn, background: 'var(--accent-color)', color: 'var(--on-accent)', border: 'none' }}><Sparkles size={14} /> Önce plan çıkar</button>
               <button type="button" onClick={() => void apply(false)} style={btn} title="Ayrı dalda, ayrı klasörde yapar; ana klasöre dokunmaz"><Play size={14} /> Doğrudan uygula</button>
               <button type="button" onClick={() => { if (never) onNeverAsk(); onClose(); }} style={btn}>Hayır</button>
             </div>
@@ -137,9 +137,9 @@ export default function ClaudeTaskModal({ taskTitle, project, folderName, branch
 
         {stage === 'error' && (
           <>
-            <div style={{ marginTop: '12px', fontSize: '12.5px', color: '#ef4444', overflowWrap: 'anywhere' }}>{error}</div>
+            <div style={{ marginTop: '12px', fontSize: '12.5px', color: 'var(--danger-color)', overflowWrap: 'anywhere' }}>{error}</div>
             <div style={{ marginTop: '12px', display: 'flex', gap: '10px' }}>
-              <button type="button" onClick={start} style={{ ...btn, background: 'var(--accent-color)', color: '#fff', border: 'none' }}>Tekrar dene</button>
+              <button type="button" onClick={start} style={{ ...btn, background: 'var(--accent-color)', color: 'var(--on-accent)', border: 'none' }}>Tekrar dene</button>
               <button type="button" onClick={onClose} style={btn}>Kapat</button>
             </div>
           </>
@@ -150,7 +150,7 @@ export default function ClaudeTaskModal({ taskTitle, project, folderName, branch
             <div style={{ marginTop: '12px', background: 'var(--bg-tertiary)', borderRadius: '8px', padding: '12px 14px', fontSize: '13px', lineHeight: 1.6, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', maxHeight: '48vh', overflowY: 'auto' }}>{plan}</div>
             <div style={{ marginTop: '10px', fontSize: '11.5px', color: 'var(--text-muted)' }}>Hiçbir dosya değiştirilmedi. Planı beğendiyseniz kopyalayıp Claude Code'a verebilirsiniz.</div>
             <div style={{ marginTop: '12px', display: 'flex', gap: '10px' }}>
-              <button type="button" onClick={() => void apply(true)} style={{ ...btn, background: 'var(--accent-color)', color: '#fff', border: 'none' }} title="Bu planla, ayrı dalda uygular; ana klasöre dokunmaz"><Play size={13} /> Bu planla uygula</button>
+              <button type="button" onClick={() => void apply(true)} style={{ ...btn, background: 'var(--accent-color)', color: 'var(--on-accent)', border: 'none' }} title="Bu planla, ayrı dalda uygular; ana klasöre dokunmaz"><Play size={13} /> Bu planla uygula</button>
               <button type="button" onClick={copy} style={btn}><Copy size={13} /> {copied === 'plan' ? 'Kopyalandı' : 'Planı kopyala'}</button>
               <button type="button" onClick={onClose} style={btn}>Kapat</button>
             </div>
@@ -176,17 +176,17 @@ export default function ClaudeTaskModal({ taskTitle, project, folderName, branch
             ) : (
               <div style={{ marginTop: '12px', fontSize: '12.5px', color: 'var(--text-secondary)' }}>{work.text && work.text.startsWith('Çalışma kopyası') ? work.text : 'Claude hiçbir dosyayı değiştirmedi (aşağıdaki yanıta bakın).'}</div>
             )}
-            {work.changed && work.dirtyBase && <div style={{ marginTop: '8px', fontSize: '12px', color: '#f59e0b' }}>Ana klasörünüzde kaydedilmemiş değişiklikler vardı; Claude'un kopyası son commit'ten açıldığı için onları görmedi.</div>}
-            {work.partial && <div style={{ marginTop: '8px', fontSize: '12px', color: '#f59e0b' }}>{work.error || 'Çalışma yarıda kaldı; o ana kadarki değişiklikler dalda korundu.'}</div>}
+            {work.changed && work.dirtyBase && <div style={{ marginTop: '8px', fontSize: '12px', color: 'var(--warning-color)' }}>Ana klasörünüzde kaydedilmemiş değişiklikler vardı; Claude'un kopyası son commit'ten açıldığı için onları görmedi.</div>}
+            {work.partial && <div style={{ marginTop: '8px', fontSize: '12px', color: 'var(--warning-color)' }}>{work.error || 'Çalışma yarıda kaldı; o ana kadarki değişiklikler dalda korundu.'}</div>}
             {work.text && !(work.text.startsWith('Çalışma kopyası ve dal')) && (
               <div style={{ marginTop: '10px', background: 'var(--bg-tertiary)', borderRadius: '8px', padding: '12px 14px', fontSize: '13px', lineHeight: 1.6, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', maxHeight: '34vh', overflowY: 'auto' }}>{work.text}</div>
             )}
-            {workNote && <div style={{ marginTop: '8px', fontSize: '12px', color: '#ef4444' }}>{workNote}</div>}
+            {workNote && <div style={{ marginTop: '8px', fontSize: '12px', color: 'var(--danger-color)' }}>{workNote}</div>}
             <div style={{ marginTop: '12px', display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
               {work.changed && work.worktree && <button type="button" onClick={openFolder} style={btn}><FolderOpen size={13} /> Klasörü aç</button>}
               {work.changed && work.branch && <button type="button" onClick={() => copyText('diff', `git diff ${work.base || 'HEAD'}...${work.branch}`)} style={btn}><Copy size={13} /> {copied === 'diff' ? 'Kopyalandı' : 'Fark komutunu kopyala'}</button>}
               {work.changed && work.branch && <button type="button" onClick={() => copyText('merge', `git merge ${work.branch}`)} style={btn}><Copy size={13} /> {copied === 'merge' ? 'Kopyalandı' : 'Birleştirme komutunu kopyala'}</button>}
-              {work.changed && work.branch && <button type="button" onClick={discard} style={{ ...btn, color: confirmDiscard ? '#ef4444' : undefined }}><Trash2 size={13} /> {confirmDiscard ? 'Emin misiniz? Tekrar tıklayın' : 'Beğenmedim, sil'}</button>}
+              {work.changed && work.branch && <button type="button" onClick={discard} style={{ ...btn, color: confirmDiscard ? 'var(--danger-color)' : undefined }}><Trash2 size={13} /> {confirmDiscard ? 'Emin misiniz? Tekrar tıklayın' : 'Beğenmedim, sil'}</button>}
               <button type="button" onClick={onClose} style={btn}>Kapat</button>
             </div>
           </>

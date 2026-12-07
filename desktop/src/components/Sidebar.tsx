@@ -119,8 +119,8 @@ function DevPathsWidget({ isCollapsed, developmentPaths, onNavigateToPath, onOpe
         margin: '10px 14px',
         padding: '12px',
         borderRadius: '10px',
-        background: 'rgba(255, 255, 255, 0.02)',
-        border: '1px dashed rgba(255,255,255,0.08)',
+        background: 'rgba(var(--ov-rgb), 0.02)',
+        border: '1px dashed rgba(var(--ov-rgb), 0.08)',
         display: 'flex',
         flexDirection: 'column',
         gap: '4px'
@@ -177,7 +177,7 @@ function DevPathsWidget({ isCollapsed, developmentPaths, onNavigateToPath, onOpe
           : daysSince === 1
           ? 'Dün çalışıldı'
           : `Son çalışma: ${daysSince} gün önce`;
-        const activityColor = daysSince !== null && daysSince <= 1 ? '#22c55e' : daysSince !== null && daysSince >= 3 ? '#f59e0b' : 'var(--text-muted)';
+        const activityColor = daysSince !== null && daysSince <= 1 ? 'var(--green)' : daysSince !== null && daysSince >= 3 ? 'var(--warning-color)' : 'var(--text-muted)';
 
         return (
           <div
@@ -256,7 +256,7 @@ function QuestRpgWidget({ isCollapsed, punctuality, onOpen, fileContents }: Ques
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span style={{ fontSize: '10px', fontWeight: 'bold', color: 'var(--text-muted)' }}>🧭 DAKİKLİK PUSULASI</span>
         {todaySaved >= 1 && (
-          <span style={{ fontSize: '9.5px', fontWeight: 700, color: '#22c55e' }} title="Bugün kazanılan süre">
+          <span style={{ fontSize: '9.5px', fontWeight: 700, color: 'var(--green)' }} title="Bugün kazanılan süre">
             +{Math.round(todaySaved)} dk
           </span>
         )}
@@ -642,11 +642,11 @@ export default function Sidebar({
         {updateStatus && updateStatus.status === 'downloading' && (
           <div style={{
             padding: isCollapsed ? '6px' : '8px 10px',
-            background: 'rgba(99, 102, 241, 0.12)',
-            border: '1px solid rgba(99, 102, 241, 0.3)',
+            background: 'rgba(var(--accent-rgb), 0.12)',
+            border: '1px solid rgba(var(--accent-rgb), 0.3)',
             borderRadius: '8px',
             fontSize: '11px',
-            color: '#a5b4fc',
+            color: 'var(--accent-softer)',
             display: 'flex',
             flexDirection: 'column',
             gap: '6px'
@@ -657,7 +657,7 @@ export default function Sidebar({
                 <span>%{updateStatus.percent || 0}</span>
               </div>
             )}
-            <div style={{ width: '100%', height: '4px', background: 'rgba(255,255,255,0.1)', borderRadius: '2px', overflow: 'hidden' }}>
+            <div style={{ width: '100%', height: '4px', background: 'rgba(var(--ov-rgb), 0.1)', borderRadius: '2px', overflow: 'hidden' }}>
               <div style={{ width: `${updateStatus.percent || 0}%`, height: '100%', background: 'var(--accent-color)', transition: 'width 0.2s ease' }} />
             </div>
           </div>
@@ -668,8 +668,8 @@ export default function Sidebar({
             onClick={onRestartAndInstall}
             style={{
               padding: isCollapsed ? '6px' : '8px 12px',
-              background: 'linear-gradient(135deg, #10b981, #059669)',
-              color: '#ffffff',
+              background: 'linear-gradient(135deg, var(--success-color), var(--success-deep))',
+              color: 'var(--on-accent)',
               borderRadius: '8px',
               fontSize: '11px',
               fontWeight: 'bold',
@@ -677,7 +677,7 @@ export default function Sidebar({
               display: 'flex',
               alignItems: 'center',
               justifyContent: isCollapsed ? 'center' : 'space-between',
-              boxShadow: '0 4px 14px rgba(16, 185, 129, 0.4)'
+              boxShadow: '0 4px 14px rgba(var(--success-rgb), 0.4)'
             }}
             title="Tıklayarak uygulamayı yeniden başlatın ve güncellemeyi yükleyin"
           >
@@ -703,8 +703,8 @@ export default function Sidebar({
             gap: isCollapsed ? '0' : '8px',
             padding: isCollapsed ? '6px' : '6px 12px',
             borderRadius: '6px',
-            background: 'rgba(255, 255, 255, 0.02)',
-            border: '1px solid rgba(255, 255, 255, 0.04)',
+            background: 'rgba(var(--ov-rgb), 0.02)',
+            border: '1px solid rgba(var(--ov-rgb), 0.04)',
             fontSize: '11px',
             fontWeight: '600',
             color: 'var(--text-secondary)',
@@ -762,7 +762,7 @@ export default function Sidebar({
                 fontSize: '11px',
                 cursor: 'pointer',
                 borderColor: isMiniMode ? 'var(--accent)' : undefined,
-                background: isMiniMode ? 'rgba(99,102,241,0.15)' : undefined
+                background: isMiniMode ? 'rgba(var(--accent-rgb), 0.15)' : undefined
               }}
               title="Mini Widget Modu"
             >
@@ -825,7 +825,7 @@ export default function Sidebar({
                 justifyContent: 'center', 
                 padding: '0',
                 borderColor: isMiniMode ? 'var(--accent)' : undefined,
-                background: isMiniMode ? 'rgba(99,102,241,0.15)' : undefined
+                background: isMiniMode ? 'rgba(var(--accent-rgb), 0.15)' : undefined
               }}
               title="Mini Widget Modu"
             >

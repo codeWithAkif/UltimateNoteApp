@@ -197,12 +197,12 @@ export default function ErrandPlannerPanel({ tasks, fileContents, onSaveNote }: 
         </div>
       )}
 
-      <button type="button" onClick={run} disabled={!canPlan} style={{ ...btn, background: 'var(--accent-color)', color: '#fff', border: 'none', opacity: canPlan ? 1 : 0.5 }}>
+      <button type="button" onClick={run} disabled={!canPlan} style={{ ...btn, background: 'var(--accent-color)', color: 'var(--on-accent)', border: 'none', opacity: canPlan ? 1 : 0.5 }}>
         <Route size={14} /> {state === 'loading' ? 'Yerler aranıyor…' : 'Yerleri bul'}
       </button>
       {state === 'loading' && <AiWorking text="Yerler aranıyor, seçenekler karşılaştırılıyor…" />}
 
-      {state === 'error' && <div style={{ marginTop: '12px', fontSize: '12.5px', color: '#ef4444', overflowWrap: 'anywhere', whiteSpace: 'pre-wrap' }}>{error}</div>}
+      {state === 'error' && <div style={{ marginTop: '12px', fontSize: '12.5px', color: 'var(--danger-color)', overflowWrap: 'anywhere', whiteSpace: 'pre-wrap' }}>{error}</div>}
 
       {state === 'ready' && (
         <div style={{ marginTop: '16px' }}>
@@ -249,7 +249,7 @@ export default function ErrandPlannerPanel({ tasks, fileContents, onSaveNote }: 
               </ol>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '10px' }}>
                 {stops.length > 0 && (
-                  <a href={mapsRouteUrl(stops, location)} target="_blank" rel="noopener noreferrer" style={{ ...btn, background: 'var(--accent-glow)', color: 'var(--accent-color)', border: '1px solid rgba(168, 85, 247, 0.3)' }}>
+                  <a href={mapsRouteUrl(stops, location)} target="_blank" rel="noopener noreferrer" style={{ ...btn, background: 'var(--accent-glow)', color: 'var(--accent-color)', border: '1px solid rgba(var(--purple-rgb), 0.3)' }}>
                     <Route size={13} /> Tüm rotayı haritada aç
                   </a>
                 )}

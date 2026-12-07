@@ -95,7 +95,7 @@ export default function AssistantView({ fileContents, clientsFolder, onSaveNote,
               style={{
                 flex: '1 1 auto', padding: '8px 12px', fontSize: '12.5px', fontWeight: 700, cursor: 'pointer', borderRadius: '8px',
                 border: '1px solid var(--border-color)', whiteSpace: 'nowrap', fontFamily: 'inherit',
-                background: tab === t.key ? 'var(--accent-color)' : 'var(--bg-tertiary)', color: tab === t.key ? '#fff' : 'var(--text-secondary)'
+                background: tab === t.key ? 'var(--accent-color)' : 'var(--bg-tertiary)', color: tab === t.key ? 'var(--on-accent)' : 'var(--text-secondary)'
               }}
             >
               {t.label}

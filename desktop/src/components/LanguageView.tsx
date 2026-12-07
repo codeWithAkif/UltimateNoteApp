@@ -652,7 +652,7 @@ export default function LanguageView({ fileContents, onSaveNote, theme = 'dark',
     const goalDone = remaining === 0;
     if (dark) {
       return (
-        <div style={{ borderRadius: 28, padding: wide ? 28 : 20, background: P.hero, color: '#fff', display: 'flex', gap: wide ? 28 : 18, alignItems: 'center', flexWrap: 'wrap' }}>
+        <div style={{ borderRadius: 28, padding: wide ? 28 : 20, background: P.hero, color: 'var(--text-strong)', display: 'flex', gap: wide ? 28 : 18, alignItems: 'center', flexWrap: 'wrap' }}>
           {ring(wide ? 130 : 92, true)}
           <div style={{ flex: '1 1 180px', display: 'flex', flexDirection: 'column', gap: 6 }}>
             <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: '0.1em', opacity: 0.75 }}>BUGÜNKÜ HEDEF</div>
@@ -663,11 +663,11 @@ export default function LanguageView({ fileContents, onSaveNote, theme = 'dark',
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', flex: '1 1 100%' }}>
             {nextText && (
-              <button onClick={() => open(nextText.id)} style={{ minHeight: 52, padding: '0 24px', borderRadius: 26, border: 'none', background: '#fff', color: '#16204A', fontWeight: 900, fontSize: 16, cursor: 'pointer', fontFamily: P.body, boxShadow: '0 4px 0 rgba(0,0,0,0.25)', flex: '1 1 auto' }}>
+              <button onClick={() => open(nextText.id)} style={{ minHeight: 52, padding: '0 24px', borderRadius: 26, border: 'none', background: '#fff', color: '#16204A', fontWeight: 900, fontSize: 16, cursor: 'pointer', fontFamily: P.body, boxShadow: '0 4px 0 rgba(var(--sh-rgb), 0.25)', flex: '1 1 auto' }}>
                 Devam et · {trim(nextText.title, 22)}
               </button>
             )}
-            <button onClick={() => setShowGen(v => !v)} style={{ minHeight: 52, padding: '0 22px', borderRadius: 26, border: '2px solid rgba(255,255,255,0.5)', background: 'transparent', color: '#fff', fontWeight: 800, fontSize: 15, cursor: 'pointer', fontFamily: P.body }}>
+            <button onClick={() => setShowGen(v => !v)} style={{ minHeight: 52, padding: '0 22px', borderRadius: 26, border: '2px solid rgba(var(--ov-rgb), 0.5)', background: 'transparent', color: 'var(--text-strong)', fontWeight: 800, fontSize: 15, cursor: 'pointer', fontFamily: P.body }}>
               {showGen ? 'Kapat' : 'Yeni içerik'}
             </button>
           </div>
@@ -715,10 +715,10 @@ export default function LanguageView({ fileContents, onSaveNote, theme = 'dark',
       {dark ? (
         <div style={{ display: 'grid', gridTemplateColumns: wide ? 'repeat(auto-fill,minmax(260px,1fr))' : '1fr', gap: 12 }}>
           {state.series.map((sr, i) => (
-            <div key={sr.id} style={{ borderRadius: 24, padding: 18, background: TILES[i % TILES.length], color: '#fff', display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <div key={sr.id} style={{ borderRadius: 24, padding: 18, background: TILES[i % TILES.length], color: 'var(--text-strong)', display: 'flex', flexDirection: 'column', gap: 14 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <div style={{ fontSize: 40, fontWeight: 900, lineHeight: 1 }}>{sr.title.slice(0, 1).toUpperCase()}</div>
-                <button aria-label="Seriyi sil" onClick={() => deleteSeries(sr)} style={{ width: 44, height: 44, borderRadius: 22, border: 'none', background: 'rgba(255,255,255,0.2)', color: '#fff', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="trash" size={20} /></button>
+                <button aria-label="Seriyi sil" onClick={() => deleteSeries(sr)} style={{ width: 44, height: 44, borderRadius: 22, border: 'none', background: 'rgba(var(--ov-rgb), 0.2)', color: 'var(--text-strong)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="trash" size={20} /></button>
               </div>
               <div><div style={{ fontWeight: 900, fontSize: 18 }}>{sr.title}</div><div style={{ fontSize: 13, fontWeight: 700, opacity: 0.85 }}>{sr.episodes} bölüm · {sr.created}</div></div>
               <div>{seriesAction(sr)}</div>

@@ -365,7 +365,7 @@ export default function LibraryView({ notes, scannedContents, onOpenNote, onSave
             <div style={{
               borderRadius: '10px', padding: '24px 16px', minHeight: '140px', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end',
               background: `linear-gradient(150deg, ${meta.color} 0%, rgba(${rgb},0.55) 100%)`,
-              boxShadow: `0 10px 30px rgba(${rgb},0.35)`, color: '#fff'
+              boxShadow: `0 10px 30px rgba(${rgb},0.35)`, color: 'var(--on-accent)'
             }}>
               <div style={{ fontSize: '10px', opacity: 0.85, textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '6px' }}>📖 Kitap</div>
               <div style={{ fontSize: '16px', fontWeight: 800, lineHeight: 1.25 }}>{meta.title}</div>
@@ -385,7 +385,7 @@ export default function LibraryView({ notes, scannedContents, onOpenNote, onSave
                 <span>{meta.currentPage}/{meta.totalPages || '?'} sayfa · %{percent}</span>
               </div>
               <div style={{ height: '7px', background: 'var(--bg-hover)', borderRadius: '4px', overflow: 'hidden', marginBottom: '10px' }}>
-                <div style={{ height: '100%', width: `${percent}%`, background: percent >= 100 ? '#4caf50' : meta.color, transition: 'width 0.3s ease' }} />
+                <div style={{ height: '100%', width: `${percent}%`, background: percent >= 100 ? 'var(--green-alt)' : meta.color, transition: 'width 0.3s ease' }} />
               </div>
               <div style={{ display: 'flex', gap: '6px' }}>
                 <button type="button" onClick={() => handleUpdateCurrentPage(bookNote, content, meta.currentPage - 10)}
@@ -454,7 +454,7 @@ export default function LibraryView({ notes, scannedContents, onOpenNote, onSave
                         </button>
                       )}
                       {prog.total > 0 && (
-                        <span style={{ fontSize: '10px', color: prog.done === prog.total ? '#4caf50' : 'var(--text-muted)', flexShrink: 0 }}>
+                        <span style={{ fontSize: '10px', color: prog.done === prog.total ? 'var(--green-alt)' : 'var(--text-muted)', flexShrink: 0 }}>
                           {prog.done}/{prog.total}
                         </span>
                       )}
@@ -566,7 +566,7 @@ export default function LibraryView({ notes, scannedContents, onOpenNote, onSave
           <button
             type="button"
             onClick={() => { setFormTitle(''); setFormAuthor(''); setFormTotalPages(''); setFormColor(BOOK_PALETTE[Math.floor(Math.random() * BOOK_PALETTE.length)]); setCreateModal({ type: 'book' }); }}
-            style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'var(--accent-color)', color: '#fff', border: 'none', borderRadius: '8px', padding: '9px 16px', fontSize: '13px', fontWeight: 700, cursor: 'pointer' }}
+            style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'var(--accent-color)', color: 'var(--on-accent)', border: 'none', borderRadius: '8px', padding: '9px 16px', fontSize: '13px', fontWeight: 700, cursor: 'pointer' }}
           >
             <Plus size={15} /> Yeni Kitap
           </button>
@@ -584,11 +584,11 @@ export default function LibraryView({ notes, scannedContents, onOpenNote, onSave
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
               <input
                 type="search" value={libSearch} onChange={e => setLibSearch(e.target.value)} placeholder="Kitap veya yazar ara…"
-                style={{ flex: 1, minWidth: '160px', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '9px 12px', color: 'var(--text-primary, #fff)', fontSize: '13px', outline: 'none' }}
+                style={{ flex: 1, minWidth: '160px', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '9px 12px', color: 'var(--text-primary, var(--text-strong))', fontSize: '13px', outline: 'none' }}
               />
               <select
                 value={libSort} onChange={e => setLibSort(e.target.value as 'name' | 'progress' | 'author')}
-                style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '9px 10px', color: 'var(--text-primary, #fff)', fontSize: '12.5px' }}
+                style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '9px 10px', color: 'var(--text-primary, var(--text-strong))', fontSize: '12.5px' }}
               >
                 <option value="name">Ada göre</option>
                 <option value="progress">İlerlemeye göre</option>
@@ -598,7 +598,7 @@ export default function LibraryView({ notes, scannedContents, onOpenNote, onSave
                 {([['shelf', 'Kitaplık'], ['cards', 'Kapak kartları'], ['list', 'Liste']] as [LibraryViewMode, string][]).map(([m, label]) => (
                   <button
                     key={m} type="button" onClick={() => changeViewMode(m)}
-                    style={{ border: 'none', padding: '9px 13px', fontSize: '12.5px', cursor: 'pointer', background: viewMode === m ? 'var(--accent-color)' : 'var(--bg-secondary)', color: viewMode === m ? '#fff' : 'var(--text-muted)', fontWeight: viewMode === m ? 700 : 500 }}
+                    style={{ border: 'none', padding: '9px 13px', fontSize: '12.5px', cursor: 'pointer', background: viewMode === m ? 'var(--accent-color)' : 'var(--bg-secondary)', color: viewMode === m ? 'var(--on-accent)' : 'var(--text-muted)', fontWeight: viewMode === m ? 700 : 500 }}
                   >{label}</button>
                 ))}
               </div>
@@ -612,7 +612,7 @@ export default function LibraryView({ notes, scannedContents, onOpenNote, onSave
                 return (
                   <button
                     key={c} type="button" onClick={() => setLibCat(c)}
-                    style={{ display: 'flex', alignItems: 'center', gap: '6px', borderRadius: '999px', padding: '5px 11px', fontSize: '12px', cursor: 'pointer', background: active ? 'rgba(255,255,255,0.08)' : 'transparent', border: `1px solid ${active ? 'var(--accent-color)' : 'var(--border-color)'}`, color: active ? 'var(--text-primary, #fff)' : 'var(--text-muted)' }}
+                    style={{ display: 'flex', alignItems: 'center', gap: '6px', borderRadius: '999px', padding: '5px 11px', fontSize: '12px', cursor: 'pointer', background: active ? 'rgba(var(--ov-rgb), 0.08)' : 'transparent', border: `1px solid ${active ? 'var(--accent-color)' : 'var(--border-color)'}`, color: active ? 'var(--text-primary, var(--on-accent))' : 'var(--text-muted)' }}
                   >
                     <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: c === 'Tümü' ? '#8f8b84' : categoryColor(c) }} />
                     {c} <span style={{ opacity: 0.7 }}>{count}</span>
@@ -626,18 +626,18 @@ export default function LibraryView({ notes, scannedContents, onOpenNote, onSave
             ) : viewMode === 'shelf' ? (
               // ---- KİTAPLIK: siyah çerçeve, kategori başına bir bölme ----
               <div ref={shelfRef} style={{ width: '100%' }}>
-                <div style={{ display: 'grid', gap: '9px', background: '#0a0a0b', padding: '9px', borderRadius: '4px', boxShadow: '0 0 0 1px #000, 0 10px 30px rgba(0,0,0,0.5)', gridTemplateColumns: `repeat(${shelfCols}, minmax(0, 1fr))` }}>
+                <div style={{ display: 'grid', gap: '9px', background: '#0a0a0b', padding: '9px', borderRadius: '4px', boxShadow: '0 0 0 1px #000, 0 10px 30px rgba(var(--sh-rgb), 0.5)', gridTemplateColumns: `repeat(${shelfCols}, minmax(0, 1fr))` }}>
                   {catList.filter(c => shownBooks.some(b => b.cat === c)).map(c => {
                     const books: ShelfBook[] = shownBooks.filter(b => b.cat === c).map(b => ({ title: b.meta.title, author: b.meta.author, pct: b.pct, pages: b.meta.totalPages, color: b.color }));
                     const rows = packShelfRows(buildShelfItems(books), shelfCellW);
                     const tip = (b: ShelfBook) => `${b.title}${b.author ? ' — ' + b.author : ''}${b.pct ? ` · %${b.pct}` : ''}`;
                     return (
-                      <div key={c} style={{ background: '#17171a', backgroundImage: 'linear-gradient(180deg, rgba(0,0,0,0.35), transparent 40%)', display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+                      <div key={c} style={{ background: '#17171a', backgroundImage: 'linear-gradient(180deg, rgba(var(--sh-rgb), 0.35), transparent 40%)', display: 'flex', flexDirection: 'column', minWidth: 0 }}>
                         <div style={{ alignSelf: 'flex-start', margin: '8px 0 0 10px', fontSize: '10.5px', letterSpacing: '0.08em', textTransform: 'uppercase', color: '#cbbd9d', background: '#26231c', border: '1px solid #4a4332', borderRadius: '2px', padding: '2px 8px' }}>
                           {c}<span style={{ opacity: 0.6, marginLeft: '6px' }}>{books.length}</span>
                         </div>
                         {rows.map((row, ri) => (
-                          <div key={ri} style={{ display: 'flex', alignItems: 'flex-end', height: '262px', padding: '0 8px', borderBottom: '8px solid #2a2a30', boxShadow: '0 1px 0 rgba(255,255,255,0.05) inset' }}>
+                          <div key={ri} style={{ display: 'flex', alignItems: 'flex-end', height: '262px', padding: '0 8px', borderBottom: '8px solid #2a2a30', boxShadow: '0 1px 0 rgba(var(--ov-rgb), 0.05) inset' }}>
                             {row.map((it, ii) => {
                               if (it.type === 'stack') {
                                 return (
@@ -645,7 +645,7 @@ export default function LibraryView({ notes, scannedContents, onOpenNote, onSave
                                     {it.grp.slice().reverse().map(g => (
                                       <div
                                         key={g.b.title} className="library-book-spine" onClick={() => setSelectedBookName(g.b.title)} title={tip(g.b)}
-                                        style={{ height: `${g.h}px`, marginLeft: `${g.dx}px`, background: `linear-gradient(180deg, ${g.bg}, rgba(0,0,0,0.25)), ${g.bg}`, color: g.fg, borderRadius: '2px', cursor: 'pointer', display: 'flex', alignItems: 'center', padding: '0 10px', fontWeight: 700, fontSize: '11px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', textShadow: '0 1px 2px rgba(0,0,0,0.5)', boxShadow: 'inset 0 -2px 3px rgba(0,0,0,0.3), inset 0 1px 1px rgba(255,255,255,0.15), 0 1px 2px rgba(0,0,0,0.5)' }}
+                                        style={{ height: `${g.h}px`, marginLeft: `${g.dx}px`, background: `linear-gradient(180deg, ${g.bg}, rgba(var(--sh-rgb), 0.25)), ${g.bg}`, color: g.fg, borderRadius: '2px', cursor: 'pointer', display: 'flex', alignItems: 'center', padding: '0 10px', fontWeight: 700, fontSize: '11px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', textShadow: '0 1px 2px rgba(var(--sh-rgb), 0.5)', boxShadow: 'inset 0 -2px 3px rgba(var(--sh-rgb), 0.3), inset 0 1px 1px rgba(var(--ov-rgb), 0.15), 0 1px 2px rgba(var(--sh-rgb), 0.5)' }}
                                       >{g.b.title}</div>
                                     ))}
                                   </div>
@@ -657,17 +657,17 @@ export default function LibraryView({ notes, scannedContents, onOpenNote, onSave
                                   key={ii} className="library-book-spine" onClick={() => setSelectedBookName(it.b.title)} title={tip(it.b)}
                                   style={{
                                     position: 'relative', flexShrink: 0, width: `${it.w}px`, height: `${it.h}px`, marginRight: lean ? `${it.gap}px` : '2px',
-                                    background: `linear-gradient(90deg, ${it.bg}, ${it.bg} 60%, rgba(0,0,0,0.18))`, color: it.fg, borderRadius: '2px 2px 0 0', cursor: 'pointer',
+                                    background: `linear-gradient(90deg, ${it.bg}, ${it.bg} 60%, rgba(var(--sh-rgb), 0.18))`, color: it.fg, borderRadius: '2px 2px 0 0', cursor: 'pointer',
                                     display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between', padding: '9px 0',
-                                    boxShadow: 'inset -2px 0 3px rgba(0,0,0,0.35), inset 1px 0 1px rgba(255,255,255,0.12), 1px 0 2px rgba(0,0,0,0.5)',
+                                    boxShadow: 'inset -2px 0 3px rgba(var(--sh-rgb), 0.35), inset 1px 0 1px rgba(var(--ov-rgb), 0.12), 1px 0 2px rgba(var(--sh-rgb), 0.5)',
                                     ...(lean ? { transformOrigin: '100% 100%', transform: `rotate(${it.deg}deg)` } : {})
                                   }}
                                 >
-                                  <div style={{ width: '100%', height: '3px', background: 'rgba(255,255,255,0.3)' }} />
-                                  <div style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', fontWeight: 700, fontSize: '12px', lineHeight: 1.1, overflow: 'hidden', flex: 1, margin: '8px 0', textShadow: '0 1px 2px rgba(0,0,0,0.5)', maxHeight: '100%' }}>{it.b.title}</div>
-                                  <div style={{ width: '100%', height: '3px', background: 'rgba(255,255,255,0.3)' }} />
+                                  <div style={{ width: '100%', height: '3px', background: 'rgba(var(--ov-rgb), 0.3)' }} />
+                                  <div style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', fontWeight: 700, fontSize: '12px', lineHeight: 1.1, overflow: 'hidden', flex: 1, margin: '8px 0', textShadow: '0 1px 2px rgba(var(--sh-rgb), 0.5)', maxHeight: '100%' }}>{it.b.title}</div>
+                                  <div style={{ width: '100%', height: '3px', background: 'rgba(var(--ov-rgb), 0.3)' }} />
                                   {it.b.pct > 0 && (
-                                    <div style={{ position: 'absolute', left: '3px', right: '3px', bottom: '3px', height: '3px', background: 'rgba(255,255,255,0.25)', borderRadius: '2px', overflow: 'hidden' }}>
+                                    <div style={{ position: 'absolute', left: '3px', right: '3px', bottom: '3px', height: '3px', background: 'rgba(var(--ov-rgb), 0.25)', borderRadius: '2px', overflow: 'hidden' }}>
                                       <div style={{ height: '100%', width: `${it.b.pct}%`, background: '#fff' }} />
                                     </div>
                                   )}
@@ -689,8 +689,8 @@ export default function LibraryView({ notes, scannedContents, onOpenNote, onSave
                     key={b.path} onClick={() => setSelectedBookName(b.meta.title)}
                     style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '10px', overflow: 'hidden', cursor: 'pointer', display: 'flex', flexDirection: 'column' }}
                   >
-                    <div style={{ aspectRatio: '3 / 4', maxWidth: '100%', padding: '14px 12px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', color: '#fff', background: `linear-gradient(160deg, ${b.color}, ${b.color}77)` }}>
-                      <div style={{ fontWeight: 700, fontSize: '15px', lineHeight: 1.2, textShadow: '0 1px 3px rgba(0,0,0,0.4)' }}>{b.meta.title}</div>
+                    <div style={{ aspectRatio: '3 / 4', maxWidth: '100%', padding: '14px 12px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', color: 'var(--on-accent)', background: `linear-gradient(160deg, ${b.color}, ${b.color}77)` }}>
+                      <div style={{ fontWeight: 700, fontSize: '15px', lineHeight: 1.2, textShadow: '0 1px 3px rgba(var(--sh-rgb), 0.4)' }}>{b.meta.title}</div>
                       <div style={{ fontSize: '11px', opacity: 0.85 }}>{b.meta.author || '—'}</div>
                     </div>
                     <div style={{ padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: '6px', minWidth: 0 }}>
@@ -727,8 +727,8 @@ export default function LibraryView({ notes, scannedContents, onOpenNote, onSave
       </div>
 
       {createModal && createModal.type === 'book' && (
-        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(8px)', zIndex: 2000, display: 'flex', alignItems: 'center', justifyContent: 'center' }} onClick={() => setCreateModal(null)}>
-          <div style={{ width: '360px', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '12px', padding: '20px', boxShadow: '0 20px 40px rgba(0,0,0,0.5)', color: '#fff' }} onClick={(e) => e.stopPropagation()}>
+        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(var(--sh-rgb), 0.6)', backdropFilter: 'blur(8px)', zIndex: 2000, display: 'flex', alignItems: 'center', justifyContent: 'center' }} onClick={() => setCreateModal(null)}>
+          <div style={{ width: '360px', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '12px', padding: '20px', boxShadow: '0 20px 40px rgba(var(--sh-rgb), 0.5)', color: 'var(--text-strong)' }} onClick={(e) => e.stopPropagation()}>
             <h3 style={{ margin: '0 0 14px 0', fontSize: '15px', fontWeight: 700 }}>Yeni Kitap</h3>
             <form onSubmit={(e) => { e.preventDefault(); handleCreateBook(); }} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               <input type="text" autoFocus value={formTitle} onChange={(e) => setFormTitle(e.target.value)} placeholder="Kitap adı..." style={modalInputStyle} />
@@ -742,7 +742,7 @@ export default function LibraryView({ notes, scannedContents, onOpenNote, onSave
               </div>
               <div style={{ display: 'flex', gap: '10px', marginTop: '6px' }}>
                 <button type="button" onClick={() => setCreateModal(null)} style={{ flex: 1, background: 'var(--bg-hover)', border: '1px solid var(--border-color)', borderRadius: '8px', color: 'var(--text-secondary)', padding: '10px', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}>İptal</button>
-                <button type="submit" disabled={!formTitle.trim()} style={{ flex: 1, background: 'var(--accent-color)', border: 'none', borderRadius: '8px', color: '#fff', padding: '10px', fontSize: '13px', fontWeight: 600, cursor: formTitle.trim() ? 'pointer' : 'not-allowed', opacity: formTitle.trim() ? 1 : 0.5 }}>Oluştur</button>
+                <button type="submit" disabled={!formTitle.trim()} style={{ flex: 1, background: 'var(--accent-color)', border: 'none', borderRadius: '8px', color: 'var(--on-accent)', padding: '10px', fontSize: '13px', fontWeight: 600, cursor: formTitle.trim() ? 'pointer' : 'not-allowed', opacity: formTitle.trim() ? 1 : 0.5 }}>Oluştur</button>
               </div>
             </form>
           </div>
@@ -762,14 +762,14 @@ function CreateModal({ title, placeholder, value, onChange, onCancel, onSubmit }
   title: string; placeholder: string; value: string; onChange: (v: string) => void; onCancel: () => void; onSubmit: () => void;
 }) {
   return (
-    <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(8px)', zIndex: 2000, display: 'flex', alignItems: 'center', justifyContent: 'center' }} onClick={onCancel}>
-      <div style={{ width: '340px', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '12px', padding: '20px', boxShadow: '0 20px 40px rgba(0,0,0,0.5)', color: '#fff' }} onClick={(e) => e.stopPropagation()}>
+    <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(var(--sh-rgb), 0.6)', backdropFilter: 'blur(8px)', zIndex: 2000, display: 'flex', alignItems: 'center', justifyContent: 'center' }} onClick={onCancel}>
+      <div style={{ width: '340px', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '12px', padding: '20px', boxShadow: '0 20px 40px rgba(var(--sh-rgb), 0.5)', color: 'var(--text-strong)' }} onClick={(e) => e.stopPropagation()}>
         <h3 style={{ margin: '0 0 14px 0', fontSize: '15px', fontWeight: 700 }}>{title}</h3>
         <form onSubmit={(e) => { e.preventDefault(); if (value.trim()) onSubmit(); }}>
           <input type="text" autoFocus value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} style={{ ...modalInputStyle, marginBottom: '16px' }} />
           <div style={{ display: 'flex', gap: '10px' }}>
             <button type="button" onClick={onCancel} style={{ flex: 1, background: 'var(--bg-hover)', border: '1px solid var(--border-color)', borderRadius: '8px', color: 'var(--text-secondary)', padding: '10px', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}>İptal</button>
-            <button type="submit" disabled={!value.trim()} style={{ flex: 1, background: 'var(--accent-color)', border: 'none', borderRadius: '8px', color: '#fff', padding: '10px', fontSize: '13px', fontWeight: 600, cursor: value.trim() ? 'pointer' : 'not-allowed', opacity: value.trim() ? 1 : 0.5 }}>Oluştur</button>
+            <button type="submit" disabled={!value.trim()} style={{ flex: 1, background: 'var(--accent-color)', border: 'none', borderRadius: '8px', color: 'var(--on-accent)', padding: '10px', fontSize: '13px', fontWeight: 600, cursor: value.trim() ? 'pointer' : 'not-allowed', opacity: value.trim() ? 1 : 0.5 }}>Oluştur</button>
           </div>
         </form>
       </div>

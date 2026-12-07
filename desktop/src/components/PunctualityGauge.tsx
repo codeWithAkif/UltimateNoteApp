@@ -64,7 +64,7 @@ export const PunctualityGauge: React.FC<PunctualityGaugeProps> = ({ score, width
             borderRadius: '50%',
             background: '#fff',
             border: `2.5px solid ${color}`,
-            boxShadow: '0 1px 4px rgba(0,0,0,0.4)',
+            boxShadow: '0 1px 4px rgba(var(--sh-rgb), 0.4)',
             transition: 'left 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)'
           }}
         />

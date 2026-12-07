@@ -81,12 +81,12 @@ function GapRow({ ymd, gap, projectNames, onAdd, onLog, onIgnore }: {
           </select>
         )}
         <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={writes ? 'Başlık (örn. Betül ile Teams görüşmesi)' : 'Not (isteğe bağlı)'} style={{ ...field, flex: '2 1 200px' }} />
-        <button type="button" style={{ ...btn, background: writes ? 'var(--accent-color)' : 'var(--bg-hover)', color: writes ? '#fff' : undefined, border: writes ? 'none' : undefined, opacity: busy ? 0.6 : 1 }} disabled={busy} onClick={save}>
+        <button type="button" style={{ ...btn, background: writes ? 'var(--accent-color)' : 'var(--bg-hover)', color: writes ? 'var(--on-accent)' : undefined, border: writes ? 'none' : undefined, opacity: busy ? 0.6 : 1 }} disabled={busy} onClick={save}>
           {writes ? <><CalendarPlus size={14} /> Takvime işle</> : 'Kaydet'}
         </button>
         <button type="button" style={btn} disabled={busy} onClick={onIgnore} title="Bu aralığı bir daha sorma">Sorma</button>
       </div>
-      {err && <div style={{ marginTop: '6px', fontSize: '12px', color: '#ef4444' }}>{err}</div>}
+      {err && <div style={{ marginTop: '6px', fontSize: '12px', color: 'var(--danger-color)' }}>{err}</div>}
     </div>
   );
 }
@@ -119,7 +119,7 @@ function CallRow({ call, gaps, projectNames, defaultProject, onAdd, onSkip }: {
         <strong style={{ fontSize: '13px' }}>{call.person}</strong>
         <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>{call.ymd} · {call.direction} · {formatDuration(call.seconds)}</span>
         {fit ? <span style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>önerilen aralık: {hmOf(fit.start)}–{hmOf(fit.end)} boşluğuna uyuyor</span>
-          : <span style={{ fontSize: '11.5px', color: '#f59e0b' }}>o gün uygun boşluk bulunamadı, saati siz girin</span>}
+          : <span style={{ fontSize: '11.5px', color: 'var(--warning-color)' }}>o gün uygun boşluk bulunamadı, saati siz girin</span>}
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
         <input type="time" value={start} onChange={(e) => setStart(e.target.value)} style={field} aria-label="Başlangıç" />
@@ -130,10 +130,10 @@ function CallRow({ call, gaps, projectNames, defaultProject, onAdd, onSkip }: {
           {projectNames.map(p => <option key={p} value={p}>{p}</option>)}
         </select>
         <input value={title} onChange={(e) => setTitle(e.target.value)} style={{ ...field, flex: '2 1 200px' }} />
-        <button type="button" style={{ ...btn, background: 'var(--accent-color)', color: '#fff', border: 'none', opacity: busy ? 0.6 : 1 }} disabled={busy} onClick={save}><CalendarPlus size={14} /> Ekle</button>
+        <button type="button" style={{ ...btn, background: 'var(--accent-color)', color: 'var(--on-accent)', border: 'none', opacity: busy ? 0.6 : 1 }} disabled={busy} onClick={save}><CalendarPlus size={14} /> Ekle</button>
         <button type="button" style={btn} disabled={busy} onClick={onSkip}>Atla</button>
       </div>
-      {err && <div style={{ marginTop: '6px', fontSize: '12px', color: '#ef4444' }}>{err}</div>}
+      {err && <div style={{ marginTop: '6px', fontSize: '12px', color: 'var(--danger-color)' }}>{err}</div>}
     </div>
   );
 }

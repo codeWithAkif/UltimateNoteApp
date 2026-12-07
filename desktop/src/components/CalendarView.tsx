@@ -167,7 +167,7 @@ const TaskCountdown: React.FC<{ startTime?: Date; deadline: Date; size?: 'compac
         borderRadius: '6px',
         background,
         border: `1.5px solid ${borderColor}`,
-        boxShadow: isDanger ? '0 0 8px rgba(239,68,68,0.5)' : isNotStarted ? '0 1px 3px rgba(30,58,138,0.5)' : '0 1px 3px rgba(0,0,0,0.4)',
+        boxShadow: isDanger ? '0 0 8px rgba(var(--danger-rgb), 0.5)' : isNotStarted ? '0 1px 3px rgba(30,58,138,0.5)' : '0 1px 3px rgba(var(--sh-rgb), 0.4)',
         alignSelf: 'flex-start',
         position: 'relative',
         zIndex: 2
@@ -3420,7 +3420,7 @@ export default function CalendarView({
             left: 0,
             right: 0,
             bottom: 0,
-            background: 'rgba(0, 0, 0, 0.5)',
+            background: 'rgba(var(--sh-rgb), 0.5)',
             zIndex: 998,
             backdropFilter: 'blur(2px)'
           }}
@@ -3439,8 +3439,8 @@ export default function CalendarView({
               margin: '10px 12px 0 12px',
               padding: '9px 14px',
               borderRadius: '8px',
-              background: 'rgba(245, 158, 11, 0.1)',
-              border: '1px solid rgba(245, 158, 11, 0.4)',
+              background: 'rgba(var(--warning-rgb), 0.1)',
+              border: '1px solid rgba(var(--warning-rgb), 0.4)',
               display: 'flex',
               alignItems: 'center',
               gap: '8px'
@@ -3485,7 +3485,7 @@ export default function CalendarView({
               style={{
                 background: 'var(--accent-glow)',
                 color: 'var(--accent-color)',
-                border: '1px solid rgba(168, 85, 247, 0.3)',
+                border: '1px solid rgba(var(--purple-rgb), 0.3)',
                 borderRadius: '6px',
                 padding: '6px 10px',
                 fontSize: '11px',
@@ -3497,7 +3497,7 @@ export default function CalendarView({
               }}
             >
               <span>Planlanmamış</span>
-              <span style={{ background: 'var(--accent-color)', color: '#fff', borderRadius: '10px', padding: '1px 6px', fontSize: '9px', lineHeight: 1 }}>
+              <span style={{ background: 'var(--accent-color)', color: 'var(--on-accent)', borderRadius: '10px', padding: '1px 6px', fontSize: '9px', lineHeight: 1 }}>
                 {unscheduledTasks.length}
               </span>
             </button>}
@@ -3508,9 +3508,9 @@ export default function CalendarView({
             {!embedded && <button
               onClick={() => setIsSyncModalOpen(true)}
               style={{
-                background: 'rgba(99, 102, 241, 0.1)',
+                background: 'rgba(var(--accent-rgb), 0.1)',
                 color: 'var(--accent-color)',
-                border: '1px solid rgba(99, 102, 241, 0.2)',
+                border: '1px solid rgba(var(--accent-rgb), 0.2)',
                 borderRadius: '6px',
                 padding: '6px 12px',
                 fontSize: '11.5px',
@@ -3592,7 +3592,7 @@ export default function CalendarView({
                     borderRadius: '6px',
                     border: '1px solid var(--border-color)',
                     background: selectedClientFilters.length > 0 ? 'var(--accent-color)' : 'var(--bg-secondary)',
-                    color: selectedClientFilters.length > 0 ? '#fff' : 'var(--text-secondary)',
+                    color: selectedClientFilters.length > 0 ? 'var(--on-accent)' : 'var(--text-secondary)',
                     fontSize: '12px',
                     fontWeight: '500',
                     cursor: 'pointer',
@@ -3626,17 +3626,17 @@ export default function CalendarView({
                         minWidth: '220px',
                         maxWidth: '280px',
                         zIndex: 9999,
-                        background: '#18181b',
-                        border: '1px solid rgba(255, 255, 255, 0.12)',
+                        background: 'var(--bg-secondary)',
+                        border: '1px solid rgba(var(--ov-rgb), 0.12)',
                         borderRadius: '10px',
-                        boxShadow: '0 12px 32px rgba(0, 0, 0, 0.7)',
+                        boxShadow: '0 12px 32px rgba(var(--sh-rgb), 0.7)',
                         padding: '8px',
                         display: 'flex',
                         flexDirection: 'column',
                         gap: '6px'
                       }}
                     >
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '2px 4px 6px 4px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '2px 4px 6px 4px', borderBottom: '1px solid rgba(var(--ov-rgb), 0.08)' }}>
                         <span style={{ fontSize: '11px', fontWeight: '700', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                           Müşteriler
                         </span>
@@ -3644,11 +3644,11 @@ export default function CalendarView({
                           <button
                             type="button"
                             onClick={() => setSelectedClientFilters([...clientNames])}
-                            style={{ background: 'transparent', border: 'none', color: 'var(--accent-color, #60a5fa)', fontSize: '10px', cursor: 'pointer', fontWeight: '600' }}
+                            style={{ background: 'transparent', border: 'none', color: 'var(--accent-color, var(--blue-soft))', fontSize: '10px', cursor: 'pointer', fontWeight: '600' }}
                           >
                             Tümünü Seç
                           </button>
-                          <span style={{ color: 'rgba(255,255,255,0.2)', fontSize: '10px' }}>|</span>
+                          <span style={{ color: 'rgba(var(--ov-rgb), 0.2)', fontSize: '10px' }}>|</span>
                           <button
                             type="button"
                             onClick={() => setSelectedClientFilters([])}
@@ -3673,9 +3673,9 @@ export default function CalendarView({
                                 padding: '6px 8px',
                                 borderRadius: '6px',
                                 cursor: 'pointer',
-                                background: isChecked ? 'rgba(255,255,255,0.08)' : 'transparent',
+                                background: isChecked ? 'rgba(var(--ov-rgb), 0.08)' : 'transparent',
                                 fontSize: '12px',
-                                color: isChecked ? '#fff' : 'var(--text-secondary)',
+                                color: isChecked ? 'var(--text-strong)' : 'var(--text-secondary)',
                                 transition: 'background 0.15s',
                                 userSelect: 'none'
                               }}
@@ -3684,7 +3684,7 @@ export default function CalendarView({
                                 type="checkbox"
                                 checked={isChecked}
                                 readOnly
-                                style={{ accentColor: 'var(--accent-color, #3b82f6)', cursor: 'pointer', pointerEvents: 'none' }}
+                                style={{ accentColor: 'var(--accent-color, var(--blue))', cursor: 'pointer', pointerEvents: 'none' }}
                               />
                               <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</span>
                             </div>
@@ -3717,7 +3717,7 @@ export default function CalendarView({
               })();
               return (
                 <span key={p.key} style={{ fontFamily: 'monospace', ...(isNext ? { color: '#06b6d4', fontWeight: 700 } : {}) }}>
-                  {p.label} <strong style={{ color: isNext ? '#06b6d4' : 'var(--text-secondary)' }}>{p.time}</strong>
+                  {p.label} <strong style={{ color: isNext ? 'var(--cyan)' : 'var(--text-secondary)' }}>{p.time}</strong>
                 </span>
               );
             })}
@@ -3749,7 +3749,7 @@ export default function CalendarView({
             şeridi — task hatırlatıcısındaki lateStartNotice ile AYNI görsel dil, ayrı state. */}
         {prayerNotice && (
           <div style={{
-            padding: '8px 16px', fontSize: '12px', fontWeight: 600, color: '#fff',
+            padding: '8px 16px', fontSize: '12px', fontWeight: 600, color: 'var(--on-accent)',
             background: 'linear-gradient(90deg, #0891b2, #0e7490)', textAlign: 'center'
           }}>
             {prayerNotice}
@@ -3860,7 +3860,7 @@ export default function CalendarView({
                                       alignItems: 'center', 
                                       justifyContent: 'center',
                                       background: task.externalSource === 'google' ? '#4285F4' : '#0078d4', 
-                                      color: '#fff', 
+                                      color: 'var(--on-accent)', 
                                       fontSize: '8px', 
                                       fontWeight: 'bold', 
                                       borderRadius: '3px', 
@@ -3924,8 +3924,8 @@ export default function CalendarView({
                                     fontSize: '9px',
                                     flexShrink: 0,
                                     marginRight: '2px',
-                                    background: 'rgba(99,102,241,0.15)',
-                                    border: '1px solid rgba(99,102,241,0.4)',
+                                    background: 'rgba(var(--accent-rgb), 0.15)',
+                                    border: '1px solid rgba(var(--accent-rgb), 0.4)',
                                     borderRadius: '4px',
                                     padding: '1px 4px',
                                     cursor: 'pointer',
@@ -3976,15 +3976,15 @@ export default function CalendarView({
                                   left: 0,
                                   right: 0,
                                   height: '2px',
-                                  background: 'rgba(255, 255, 255, 0.1)',
+                                  background: 'rgba(var(--ov-rgb), 0.1)',
                                   borderRadius: '0 0 3px 3px',
                                   overflow: 'hidden'
                                 }}>
                                   <div style={{
                                     width: `${percentSub}%`,
                                     height: '100%',
-                                    background: 'linear-gradient(90deg, #06b6d4, #10b981)',
-                                    boxShadow: '0 0 4px #06b6d4'
+                                    background: 'linear-gradient(90deg, var(--cyan), var(--success-color))',
+                                    boxShadow: '0 0 4px var(--cyan)'
                                   }} />
                                 </div>
                               )}
@@ -4016,7 +4016,7 @@ export default function CalendarView({
                           bottom: '4px',
                           opacity: 0,
                           background: 'var(--accent-color)',
-                          color: '#fff',
+                          color: 'var(--on-accent)',
                           border: 'none',
                           borderRadius: '4px',
                           width: '16px',
@@ -4136,7 +4136,7 @@ export default function CalendarView({
                                       alignItems: 'center', 
                                       justifyContent: 'center',
                                       background: task.externalSource === 'google' ? '#4285F4' : '#0078d4', 
-                                      color: '#fff', 
+                                      color: 'var(--on-accent)', 
                                       fontSize: '9px', 
                                       fontWeight: 'bold', 
                                       borderRadius: '3px', 
@@ -4182,15 +4182,15 @@ export default function CalendarView({
                                   left: 0,
                                   right: 0,
                                   height: '3px',
-                                  background: 'rgba(255, 255, 255, 0.05)',
+                                  background: 'rgba(var(--ov-rgb), 0.05)',
                                   borderRadius: '0 0 4px 4px',
                                   overflow: 'hidden'
                                 }}>
                                   <div style={{
                                     width: `${percentSub}%`,
                                     height: '100%',
-                                    background: 'linear-gradient(90deg, #06b6d4, #10b981)',
-                                    boxShadow: '0 0 6px #06b6d4'
+                                    background: 'linear-gradient(90deg, var(--cyan), var(--success-color))',
+                                    boxShadow: '0 0 6px var(--cyan)'
                                   }} />
                                 </div>
                               )}
@@ -4400,8 +4400,8 @@ export default function CalendarView({
                                     left: 0,
                                     right: 0,
                                     height: '2px',
-                                    background: '#10b981',
-                                    boxShadow: '0 0 8px #10b981, 0 0 15px rgba(16, 185, 129, 0.6)',
+                                    background: 'var(--success-color)',
+                                    boxShadow: '0 0 8px var(--success-color), 0 0 15px rgba(var(--success-rgb), 0.6)',
                                     zIndex: 40,
                                     pointerEvents: 'none',
                                     display: 'flex',
@@ -4413,17 +4413,17 @@ export default function CalendarView({
                                       width: '6px',
                                       height: '6px',
                                       borderRadius: '50%',
-                                      background: '#10b981',
+                                      background: 'var(--success-color)',
                                       marginLeft: '-3px',
-                                      boxShadow: '0 0 6px #10b981'
+                                      boxShadow: '0 0 6px var(--success-color)'
                                     }}
                                   />
                                   <span 
                                     style={{
                                       fontSize: '9px',
-                                      color: '#34d399',
-                                      background: '#18181b',
-                                      border: '1px solid #10b981',
+                                      color: 'var(--success-soft)',
+                                      background: 'var(--bg-secondary)',
+                                      border: '1px solid var(--success-color)',
                                       padding: '1px 4px',
                                       borderRadius: '3px',
                                       fontWeight: 'bold',
@@ -4464,8 +4464,8 @@ export default function CalendarView({
                                 }}
                               >
                                 <span style={{
-                                  fontSize: '8.5px', color: isFlashing ? '#f97316' : '#06b6d4',
-                                  background: '#18181b', border: `1px solid ${isFlashing ? '#f97316' : 'rgba(6,182,212,0.55)'}`,
+                                  fontSize: '8.5px', color: isFlashing ? 'var(--orange)' : 'var(--cyan)',
+                                  background: 'var(--bg-secondary)', border: `1px solid ${isFlashing ? '#f97316' : 'rgba(6,182,212,0.55)'}`,
                                   padding: '0 3px', borderRadius: '3px', fontFamily: 'monospace', lineHeight: 1.4,
                                   marginLeft: '-1px'
                                 }}>
@@ -4504,7 +4504,7 @@ export default function CalendarView({
                                   left: '4px',
                                   right: '4px',
                                   zIndex: 45,
-                                  background: 'rgba(99, 102, 241, 0.25)',
+                                  background: 'rgba(var(--accent-rgb), 0.25)',
                                   backdropFilter: 'blur(4px)',
                                   border: '2px dashed var(--accent-color)',
                                   borderRadius: '6px',
@@ -4512,15 +4512,15 @@ export default function CalendarView({
                                   flexDirection: 'column',
                                   justifyContent: 'center',
                                   alignItems: 'center',
-                                  color: '#fff',
+                                  color: 'var(--text-strong)',
                                   pointerEvents: 'none',
-                                  boxShadow: '0 0 10px rgba(99, 102, 241, 0.4)'
+                                  boxShadow: '0 0 10px rgba(var(--accent-rgb), 0.4)'
                                 }}
                               >
-                                <span style={{ fontSize: '10px', fontWeight: 'bold', textShadow: '0 1px 2px rgba(0,0,0,0.8)' }}>
+                                <span style={{ fontSize: '10px', fontWeight: 'bold', textShadow: '0 1px 2px rgba(var(--sh-rgb), 0.8)' }}>
                                   Yeni Görev Oluştur
                                 </span>
-                                <span style={{ fontSize: '10px', opacity: 0.9, fontFamily: 'monospace', textShadow: '0 1px 2px rgba(0,0,0,0.8)' }}>
+                                <span style={{ fontSize: '10px', opacity: 0.9, fontFamily: 'monospace', textShadow: '0 1px 2px rgba(var(--sh-rgb), 0.8)' }}>
                                   {tempTimeSlot}
                                 </span>
                               </div>
@@ -4546,9 +4546,9 @@ export default function CalendarView({
                                   left: '4px',
                                   right: '4px',
                                   zIndex: 48,
-                                  background: 'rgba(99, 102, 241, 0.18)',
+                                  background: 'rgba(var(--accent-rgb), 0.18)',
                                   backdropFilter: 'blur(6px)',
-                                  border: '2px dashed rgba(99, 102, 241, 0.7)',
+                                  border: '2px dashed rgba(var(--accent-rgb), 0.7)',
                                   borderRadius: '8px',
                                   display: 'flex',
                                   flexDirection: 'column',
@@ -4556,7 +4556,7 @@ export default function CalendarView({
                                   alignItems: 'center',
                                   pointerEvents: 'none',
                                   transition: 'top 0.08s ease',
-                                  boxShadow: '0 0 12px rgba(99,102,241,0.3)'
+                                  boxShadow: '0 0 12px rgba(var(--accent-rgb), 0.3)'
                                 }}
                               >
                                 <span style={{ fontSize: '9px', color: 'rgba(165,180,252,0.9)', fontWeight: '700', fontFamily: 'monospace' }}>
@@ -4770,9 +4770,9 @@ export default function CalendarView({
                                       alignItems: 'center',
                                       justifyContent: 'center',
                                       overflow: 'hidden',
-                                      background: 'repeating-linear-gradient(135deg, rgba(74,222,128,0.28), rgba(74,222,128,0.28) 6px, rgba(74,222,128,0.14) 6px, rgba(74,222,128,0.14) 12px)',
-                                      border: '1.5px dashed rgba(74,222,128,0.75)',
-                                      boxShadow: '0 0 10px rgba(74,222,128,0.35), inset 0 0 12px rgba(74,222,128,0.15)',
+                                      background: 'repeating-linear-gradient(135deg, rgba(var(--green-soft-rgb), 0.28), rgba(var(--green-soft-rgb), 0.28) 6px, rgba(var(--green-soft-rgb), 0.14) 6px, rgba(var(--green-soft-rgb), 0.14) 12px)',
+                                      border: '1.5px dashed rgba(var(--green-soft-rgb), 0.75)',
+                                      boxShadow: '0 0 10px rgba(var(--green-soft-rgb), 0.35), inset 0 0 12px rgba(var(--green-soft-rgb), 0.15)',
                                       animation: 'savedTimeGlow 2s ease-in-out infinite'
                                     }}
                                     title={`${Math.round(actualShadow.savedMinutes)} dakika erken bitirdin`}
@@ -4781,8 +4781,8 @@ export default function CalendarView({
                                       <span style={{
                                         fontSize: '10px',
                                         fontWeight: 800,
-                                        color: '#22c55e',
-                                        textShadow: '0 1px 3px rgba(0,0,0,0.9), 0 0 6px rgba(74,222,128,0.6)',
+                                        color: 'var(--green)',
+                                        textShadow: '0 1px 3px rgba(var(--sh-rgb), 0.9), 0 0 6px rgba(var(--green-soft-rgb), 0.6)',
                                         whiteSpace: 'nowrap'
                                       }}>
                                         ⚡ {Math.round(actualShadow.savedMinutes)} dk kazandın
@@ -4895,8 +4895,8 @@ export default function CalendarView({
                                         top: `${lunchGap.topPct}%`, height: `${lunchGap.heightPct}%`,
                                         minHeight: '4px',
                                         background: 'var(--bg-primary)',
-                                        borderTop: '1px dashed rgba(255,255,255,0.25)',
-                                        borderBottom: '1px dashed rgba(255,255,255,0.25)',
+                                        borderTop: '1px dashed rgba(var(--ov-rgb), 0.25)',
+                                        borderBottom: '1px dashed rgba(var(--ov-rgb), 0.25)',
                                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                                         fontSize: '9px', opacity: 0.8, pointerEvents: 'none'
                                       }}
@@ -4952,7 +4952,7 @@ export default function CalendarView({
                                           alignItems: 'center', 
                                           justifyContent: 'center',
                                           background: task.externalSource === 'google' ? '#4285F4' : '#0078d4', 
-                                          color: '#fff', 
+                                          color: 'var(--on-accent)', 
                                           fontSize: '9px', 
                                           fontWeight: 'bold', 
                                           borderRadius: '3px', 
@@ -5008,7 +5008,7 @@ export default function CalendarView({
                                         fontSize: '10px',
                                         fontWeight: isOverdueToStart ? 700 : 400,
                                         color: isOverdueToStart ? '#fecaca' : undefined,
-                                        background: isOverdueToStart ? '#7f1d1d' : 'rgba(99,102,241,0.2)',
+                                        background: isOverdueToStart ? '#7f1d1d' : 'rgba(var(--accent-rgb), 0.2)',
                                         border: `1px solid ${isOverdueToStart ? '#f59e0b' : 'rgba(99,102,241,0.5)'}`,
                                         borderRadius: '5px',
                                         padding: '2px 5px',
@@ -5043,9 +5043,9 @@ export default function CalendarView({
                                         right: '4px',
                                         zIndex: 12,
                                         fontSize: '10px',
-                                        color: 'var(--text-muted, #94a3b8)',
-                                        background: 'rgba(255,255,255,0.08)',
-                                        border: '1px solid rgba(255,255,255,0.15)',
+                                        color: 'var(--text-muted, var(--text-soft))',
+                                        background: 'rgba(var(--ov-rgb), 0.08)',
+                                        border: '1px solid rgba(var(--ov-rgb), 0.15)',
                                         borderRadius: '5px',
                                         padding: '2px 5px',
                                         cursor: 'pointer',
@@ -5130,9 +5130,9 @@ export default function CalendarView({
                                             alignItems: 'center',
                                             gap: '4px',
                                             fontSize: '9px',
-                                            color: '#06b6d4',
-                                            background: 'rgba(6, 182, 212, 0.1)',
-                                            border: '1px solid rgba(6, 182, 212, 0.2)',
+                                            color: 'var(--cyan)',
+                                            background: 'rgba(var(--cyan-rgb), 0.1)',
+                                            border: '1px solid rgba(var(--cyan-rgb), 0.2)',
                                             padding: '1px 4px',
                                             borderRadius: '4px',
                                             fontWeight: 'bold',
@@ -5150,8 +5150,8 @@ export default function CalendarView({
                                         {task.questStartedAt && !isNaN(new Date(task.questStartedAt).getTime()) && (
                                           <span style={{
                                             display: 'inline-flex', alignItems: 'center', gap: '3px', fontSize: '9px',
-                                            color: '#93c5fd', background: 'rgba(59,130,246,0.12)',
-                                            border: '1px solid rgba(59,130,246,0.25)', padding: '1px 4px',
+                                            color: '#93c5fd', background: 'rgba(var(--blue-rgb), 0.12)',
+                                            border: '1px solid rgba(var(--blue-rgb), 0.25)', padding: '1px 4px',
                                             borderRadius: '4px', whiteSpace: 'nowrap'
                                           }}>
                                             🕐 Başlangıç: {new Date(task.questStartedAt).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
@@ -5160,8 +5160,8 @@ export default function CalendarView({
                                         {task.questCompletedAt && !isNaN(new Date(task.questCompletedAt).getTime()) && (
                                           <span style={{
                                             display: 'inline-flex', alignItems: 'center', gap: '3px', fontSize: '9px',
-                                            color: '#86efac', background: 'rgba(34,197,94,0.12)',
-                                            border: '1px solid rgba(34,197,94,0.25)', padding: '1px 4px',
+                                            color: 'var(--green-softer)', background: 'rgba(var(--green-rgb), 0.12)',
+                                            border: '1px solid rgba(var(--green-rgb), 0.25)', padding: '1px 4px',
                                             borderRadius: '4px', whiteSpace: 'nowrap'
                                           }}>
                                             ✅ Tamamlanma: {new Date(task.questCompletedAt).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
@@ -5185,8 +5185,8 @@ export default function CalendarView({
                                       <div style={{
                                         width: `${percentSub}%`,
                                         height: '100%',
-                                        background: 'linear-gradient(90deg, #06b6d4, #10b981)',
-                                        boxShadow: '0 0 8px #06b6d4'
+                                        background: 'linear-gradient(90deg, var(--cyan), var(--success-color))',
+                                        boxShadow: '0 0 8px var(--cyan)'
                                       }} />
                                     </div>
                                   )}
@@ -5274,12 +5274,12 @@ export default function CalendarView({
           {([['gorevler', 'Planlanmamış', unscheduledTasks.length], ['not', 'Günlük not', 0]] as ['gorevler' | 'not', string, number][]).map(([id, label, n]) => (
             <button key={id} type="button" onClick={() => pickSidebarTab(id)}
               style={{ background: 'none', border: 'none', borderBottom: `2px solid ${sidebarTab === id ? 'var(--accent-color, #6366f1)' : 'transparent'}`, color: sidebarTab === id ? 'var(--text-primary)' : 'var(--text-muted)', padding: '8px 12px', fontSize: '13px', fontWeight: sidebarTab === id ? 600 : 400, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: 'inherit' }}>
-              {label}{n > 0 && <span style={{ fontSize: '10.5px', fontWeight: 700, background: 'rgba(255,255,255,0.08)', borderRadius: '10px', padding: '1px 7px' }}>{n}</span>}
+              {label}{n > 0 && <span style={{ fontSize: '10.5px', fontWeight: 700, background: 'rgba(var(--ov-rgb), 0.08)', borderRadius: '10px', padding: '1px 7px' }}>{n}</span>}
             </button>
           ))}
           <span style={{ flex: 1 }} />
           <button type="button" className="hidden-mobile" onClick={toggleSidebarWide} title={sidebarWide ? 'Paneli daralt' : 'Paneli genişlet'} aria-label={sidebarWide ? 'Paneli daralt' : 'Paneli genişlet'}
-            style={{ background: 'none', border: 'none', color: sidebarWide ? 'var(--accent-color, #6366f1)' : 'var(--text-muted)', cursor: 'pointer', padding: '6px', display: 'inline-flex' }}>
+            style={{ background: 'none', border: 'none', color: sidebarWide ? 'var(--accent-color, var(--accent-color))' : 'var(--text-muted)', cursor: 'pointer', padding: '6px', display: 'inline-flex' }}>
             {sidebarWide ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
           </button>
         </div>
@@ -5313,7 +5313,7 @@ export default function CalendarView({
                   <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary)', overflowWrap: 'anywhere', flex: 1 }}>
                     {group.client && <span style={{ fontWeight: 500, color: 'var(--text-muted)' }}>{group.client} › </span>}{group.name}
                   </span>
-                  <span style={{ fontSize: '10.5px', fontWeight: 700, background: 'rgba(255,255,255,0.08)', borderRadius: '10px', padding: '1px 7px' }}>{group.tasks.length}</span>
+                  <span style={{ fontSize: '10.5px', fontWeight: 700, background: 'rgba(var(--ov-rgb), 0.08)', borderRadius: '10px', padding: '1px 7px' }}>{group.tasks.length}</span>
                 </button>
                 {!collapsedGroups[group.key] && group.tasks.map(task => {
               const hasSubtasks = task.subtasks && task.subtasks.length > 0;
@@ -5440,8 +5440,8 @@ export default function CalendarView({
                                 });
                               }}
                               style={{
-                                background: 'rgba(255, 255, 255, 0.05)',
-                                border: '1px solid rgba(255, 255, 255, 0.1)',
+                                background: 'rgba(var(--ov-rgb), 0.05)',
+                                border: '1px solid rgba(var(--ov-rgb), 0.1)',
                                 borderRadius: '4px',
                                 padding: '2px 6px',
                                 fontSize: '9px',
@@ -5465,7 +5465,7 @@ export default function CalendarView({
                       <div className="nested-subtasks-container" style={{
                         paddingLeft: '20px',
                         marginLeft: '10px',
-                        borderLeft: '1px dashed rgba(255, 255, 255, 0.15)',
+                        borderLeft: '1px dashed rgba(var(--ov-rgb), 0.15)',
                         display: 'flex',
                         flexDirection: 'column',
                         gap: '6px',
@@ -5498,8 +5498,8 @@ export default function CalendarView({
                               style={{
                                 display: 'flex',
                                 alignItems: 'center',
-                                background: 'rgba(24, 24, 27, 0.4)',
-                                border: '1px solid rgba(255, 255, 255, 0.05)',
+                                background: 'rgba(var(--bg-secondary-rgb), 0.4)',
+                                border: '1px solid rgba(var(--ov-rgb), 0.05)',
                                 borderRadius: '6px',
                                 padding: '6px 8px',
                                 fontSize: '11px',
@@ -5544,7 +5544,7 @@ export default function CalendarView({
                                         margin: 0,
                                         fontSize: '11px',
                                         textDecoration: isSubChecked ? 'line-through' : 'none',
-                                        color: isSubChecked ? 'var(--text-muted)' : '#fff',
+                                        color: isSubChecked ? 'var(--text-muted)' : 'var(--text-strong)',
                                         whiteSpace: 'nowrap',
                                         overflow: 'hidden',
                                         textOverflow: 'ellipsis'
@@ -5569,8 +5569,8 @@ export default function CalendarView({
                                       });
                                     }}
                                     style={{
-                                      background: 'rgba(255, 255, 255, 0.05)',
-                                      border: '1px solid rgba(255, 255, 255, 0.1)',
+                                      background: 'rgba(var(--ov-rgb), 0.05)',
+                                      border: '1px solid rgba(var(--ov-rgb), 0.1)',
                                       borderRadius: '4px',
                                       padding: '2px 6px',
                                       fontSize: '9px',
@@ -5679,8 +5679,8 @@ export default function CalendarView({
                           });
                         }}
                         style={{
-                          background: 'rgba(255, 255, 255, 0.05)',
-                          border: '1px solid rgba(255, 255, 255, 0.1)',
+                          background: 'rgba(var(--ov-rgb), 0.05)',
+                          border: '1px solid rgba(var(--ov-rgb), 0.1)',
                           borderRadius: '4px',
                           padding: '2px 6px',
                           fontSize: '9px',
@@ -5721,7 +5721,7 @@ export default function CalendarView({
               {notePathNow ? notePathNow.split('/').pop()!.replace(/\.md$/i, '') : 'Not seçilmedi'}
             </span>
             {notePathNow && noteMode === 'kart' && (
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', background: 'rgba(255,255,255,0.04)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '3px 8px' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', background: 'rgba(var(--ov-rgb), 0.04)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '3px 8px' }}>
                 <SearchIcon size={12} style={{ color: 'var(--text-muted)' }} />
                 <input value={noteQuery} onChange={(e) => setNoteQuery(e.target.value)} placeholder="Ara" aria-label="Notta ara"
                   style={{ width: sidebarWide ? '150px' : '80px', background: 'transparent', border: 'none', outline: 'none', color: 'var(--text-primary)', fontSize: '12px', fontFamily: 'inherit' }} />
@@ -5731,7 +5731,7 @@ export default function CalendarView({
               <span style={{ display: 'inline-flex', border: '1px solid var(--border-color)', borderRadius: '8px', overflow: 'hidden' }}>
                 {(['kart', 'metin'] as const).map(m => (
                   <button key={m} type="button" onClick={() => pickNoteMode(m)}
-                    style={{ border: 'none', padding: '3px 10px', fontSize: '12px', cursor: 'pointer', fontFamily: 'inherit', background: noteMode === m ? 'var(--accent-color, #6366f1)' : 'transparent', color: noteMode === m ? '#fff' : 'var(--text-secondary)' }}>
+                    style={{ border: 'none', padding: '3px 10px', fontSize: '12px', cursor: 'pointer', fontFamily: 'inherit', background: noteMode === m ? 'var(--accent-color, var(--accent-color))' : 'transparent', color: noteMode === m ? 'var(--on-accent)' : 'var(--text-secondary)' }}>
                     {m === 'kart' ? 'Kart' : 'Metin'}
                   </button>
                 ))}
@@ -5747,9 +5747,9 @@ export default function CalendarView({
               justifyContent: 'center',
               padding: '16px',
               textAlign: 'center',
-              background: 'rgba(255,255,255,0.02)',
+              background: 'rgba(var(--ov-rgb), 0.02)',
               borderRadius: '8px',
-              border: '1px dashed rgba(255,255,255,0.08)',
+              border: '1px dashed rgba(var(--ov-rgb), 0.08)',
               color: 'var(--text-muted)'
             }}>
               <FileText size={28} style={{ opacity: 0.4, marginBottom: '8px' }} />
@@ -5812,20 +5812,20 @@ export default function CalendarView({
               : popoverState.rect.left + popoverState.rect.width + 8}px`,
             width: '260px',
             zIndex: 1000,
-            background: 'rgba(24, 24, 27, 0.9)',
+            background: 'rgba(var(--bg-secondary-rgb), 0.9)',
             backdropFilter: 'blur(16px)',
-            border: '1px solid rgba(6, 182, 212, 0.4)',
-            boxShadow: '0 8px 32px rgba(0, 0, 0, 0.5), 0 0 15px rgba(6, 182, 212, 0.2)',
+            border: '1px solid rgba(var(--cyan-rgb), 0.4)',
+            boxShadow: '0 8px 32px rgba(var(--sh-rgb), 0.5), 0 0 15px rgba(var(--cyan-rgb), 0.2)',
             borderRadius: '8px',
             padding: '12px',
-            color: '#fff',
+            color: 'var(--text-strong)',
             display: 'flex',
             flexDirection: 'column',
             gap: '8px'
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(255, 255, 255, 0.1)', paddingBottom: '6px' }}>
-            <span style={{ fontSize: '11px', fontWeight: 'bold', color: '#06b6d4', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(var(--ov-rgb), 0.1)', paddingBottom: '6px' }}>
+            <span style={{ fontSize: '11px', fontWeight: 'bold', color: 'var(--cyan)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
               Alt Görevler
             </span>
             <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 'bold' }}>
@@ -5843,7 +5843,7 @@ export default function CalendarView({
                   gap: '8px',
                   padding: '4px',
                   borderRadius: '4px',
-                  background: 'rgba(255, 255, 255, 0.02)',
+                  background: 'rgba(var(--ov-rgb), 0.02)',
                   transition: 'background 0.2s',
                   cursor: 'pointer'
                 }}
@@ -5897,14 +5897,14 @@ export default function CalendarView({
               >
                 <div style={{ display: 'flex', alignItems: 'center', marginTop: '2px' }}>
                   {sub.isChecked ? (
-                    <CheckCircle2 size={13} style={{ color: '#10b981' }} />
+                    <CheckCircle2 size={13} style={{ color: 'var(--success-color)' }} />
                   ) : (
                     <Circle size={13} style={{ color: 'var(--text-muted)' }} />
                   )}
                 </div>
                 <span style={{
                   fontSize: '11px',
-                  color: sub.isChecked ? 'var(--text-muted)' : '#fff',
+                  color: sub.isChecked ? 'var(--text-muted)' : 'var(--text-strong)',
                   textDecoration: sub.isChecked ? 'line-through' : 'none',
                   lineHeight: '1.3',
                   flex: 1
@@ -5939,12 +5939,12 @@ export default function CalendarView({
             style={{
               background: 'var(--bg-secondary)',
               backdropFilter: 'blur(16px)',
-              border: '1px solid rgba(6, 182, 212, 0.3)',
+              border: '1px solid rgba(var(--cyan-rgb), 0.3)',
               borderRadius: '12px',
               padding: '24px',
               maxWidth: '450px',
               width: '90%',
-              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(6, 182, 212, 0.15)',
+              boxShadow: '0 20px 50px rgba(var(--sh-rgb), 0.6), 0 0 30px rgba(var(--cyan-rgb), 0.15)',
               color: 'var(--text-primary)',
               display: 'flex',
               flexDirection: 'column',
@@ -5953,7 +5953,7 @@ export default function CalendarView({
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-              <h3 style={{ fontSize: '16px', fontWeight: 'bold', color: '#06b6d4', margin: 0 }}>
+              <h3 style={{ fontSize: '16px', fontWeight: 'bold', color: 'var(--cyan)', margin: 0 }}>
                 Akıllı Planlama Asistanı
               </h3>
               <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: 0 }}>
@@ -5999,8 +5999,8 @@ export default function CalendarView({
                   alignItems: 'flex-start',
                   gap: '2px',
                   padding: '12px',
-                  background: 'rgba(99, 102, 241, 0.15)',
-                  border: '1px solid rgba(99, 102, 241, 0.4)',
+                  background: 'rgba(var(--accent-rgb), 0.15)',
+                  border: '1px solid rgba(var(--accent-rgb), 0.4)',
                   borderRadius: '8px',
                   color: 'var(--text-primary)',
                   cursor: 'pointer',
@@ -6009,7 +6009,7 @@ export default function CalendarView({
                 }}
                 className="modal-choice-btn"
               >
-                <span style={{ fontSize: '13px', fontWeight: 'bold', color: '#818cf8' }}>
+                <span style={{ fontSize: '13px', fontWeight: 'bold', color: 'var(--accent-soft)' }}>
                   📦 Grup Olarak Planla (Plan as Group)
                 </span>
                 <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
@@ -6037,8 +6037,8 @@ export default function CalendarView({
                   alignItems: 'flex-start',
                   gap: '2px',
                   padding: '12px',
-                  background: 'rgba(16, 185, 129, 0.15)',
-                  border: '1px solid rgba(16, 185, 129, 0.4)',
+                  background: 'rgba(var(--success-rgb), 0.15)',
+                  border: '1px solid rgba(var(--success-rgb), 0.4)',
                   borderRadius: '8px',
                   color: 'var(--text-primary)',
                   cursor: 'pointer',
@@ -6047,7 +6047,7 @@ export default function CalendarView({
                 }}
                 className="modal-choice-btn"
               >
-                <span style={{ fontSize: '13px', fontWeight: 'bold', color: '#34d399' }}>
+                <span style={{ fontSize: '13px', fontWeight: 'bold', color: 'var(--success-soft)' }}>
                   ⚡ Alt Görevleri Sırayla Dağıt (Distribute Sequentially)
                 </span>
                 <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
@@ -6061,7 +6061,7 @@ export default function CalendarView({
               <input
                 id="remember-sched-choice"
                 type="checkbox"
-                style={{ accentColor: '#06b6d4', width: '14px', height: '14px', cursor: 'pointer' }}
+                style={{ accentColor: 'var(--cyan)', width: '14px', height: '14px', cursor: 'pointer' }}
               />
               <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                 Tercihimi hatırla (bir sonraki sürüklemede bu modalı gösterme)
@@ -6077,7 +6077,7 @@ export default function CalendarView({
                 style={{
                   background: 'transparent',
                   border: 'none',
-                  color: 'rgba(239, 68, 68, 0.6)',
+                  color: 'rgba(var(--danger-rgb), 0.6)',
                   cursor: 'pointer',
                   fontSize: '11px',
                   padding: '4px 8px',
@@ -6121,7 +6121,7 @@ export default function CalendarView({
               background: 'var(--bg-secondary)',
               border: '1px solid var(--border-color)',
               borderRadius: '8px',
-              boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
+              boxShadow: '0 10px 30px rgba(var(--sh-rgb), 0.5)',
               padding: '6px',
               minWidth: '180px',
               display: 'flex',
@@ -6188,7 +6188,7 @@ export default function CalendarView({
               background: 'var(--bg-secondary)',
               border: '1px solid var(--border-color)',
               borderRadius: '8px',
-              boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
+              boxShadow: '0 10px 30px rgba(var(--sh-rgb), 0.5)',
               padding: '6px',
               minWidth: '210px',
               display: 'flex',
@@ -6241,7 +6241,7 @@ export default function CalendarView({
               padding: '24px',
               maxWidth: '400px',
               width: '90%',
-              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)',
+              boxShadow: '0 20px 50px rgba(var(--sh-rgb), 0.5)',
               display: 'flex',
               flexDirection: 'column',
               gap: '16px'
@@ -6442,7 +6442,7 @@ export default function CalendarView({
                   background: 'var(--accent-color)',
                   border: 'none',
                   borderRadius: '8px',
-                  color: '#fff',
+                  color: 'var(--on-accent)',
                   padding: '10px',
                   fontSize: '13px',
                   fontWeight: '600',
@@ -6465,7 +6465,7 @@ export default function CalendarView({
             left: 0,
             right: 0,
             bottom: 0,
-            background: 'rgba(0,0,0,0.6)',
+            background: 'rgba(var(--sh-rgb), 0.6)',
             backdropFilter: 'blur(8px)',
             zIndex: 2000,
             display: 'flex',
@@ -6544,7 +6544,7 @@ export default function CalendarView({
             left: 0,
             right: 0,
             bottom: 0,
-            background: 'rgba(0,0,0,0.6)',
+            background: 'rgba(var(--sh-rgb), 0.6)',
             backdropFilter: 'blur(8px)',
             zIndex: 2000,
             display: 'flex',
@@ -6562,8 +6562,8 @@ export default function CalendarView({
               background: 'var(--bg-secondary)',
               border: '1px solid var(--border-color)',
               borderRadius: '12px',
-              boxShadow: '0 20px 40px rgba(0,0,0,0.5)',
-              color: '#fff',
+              boxShadow: '0 20px 40px rgba(var(--sh-rgb), 0.5)',
+              color: 'var(--text-strong)',
               fontFamily: 'sans-serif'
             }}
             onClick={(e) => e.stopPropagation()}
@@ -6592,8 +6592,8 @@ export default function CalendarView({
                   style={{
                     flex: 1, padding: '7px 8px', borderRadius: '7px 7px 0 0', border: 'none',
                     borderBottom: syncModalTab === tab.id ? '2px solid var(--accent-color)' : '2px solid transparent',
-                    background: syncModalTab === tab.id ? 'rgba(255,255,255,0.06)' : 'transparent',
-                    color: syncModalTab === tab.id ? '#fff' : 'var(--text-muted)',
+                    background: syncModalTab === tab.id ? 'rgba(var(--ov-rgb), 0.06)' : 'transparent',
+                    color: syncModalTab === tab.id ? 'var(--text-strong)' : 'var(--text-muted)',
                     fontSize: '12px', fontWeight: 700, cursor: 'pointer'
                   }}
                 >
@@ -6609,11 +6609,11 @@ export default function CalendarView({
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <span style={{ fontSize: '16px' }}>🔵</span>
-                    <label style={{ fontSize: '12.5px', fontWeight: 'bold', color: '#94a3b8' }}>Google Calendar iCal Linki</label>
+                    <label style={{ fontSize: '12.5px', fontWeight: 'bold', color: 'var(--text-soft)' }}>Google Calendar iCal Linki</label>
                   </div>
                   {/* Projede yazılan kodun ne için gerekli olduğunu açıklayan Türkçe yorum satırı (Kural 5): */}
                   // Google Takvim bağlantısını geçici olarak açıp kapatmayı sağlayan toggle checkbox'ı.
-                  <label style={{ display: 'inline-flex', alignItems: 'center', cursor: 'pointer', gap: '6px', fontSize: '11px', color: '#94a3b8' }}>
+                  <label style={{ display: 'inline-flex', alignItems: 'center', cursor: 'pointer', gap: '6px', fontSize: '11px', color: 'var(--text-soft)' }}>
                     <span>Aktif</span>
                     <input 
                       type="checkbox"
@@ -6629,10 +6629,10 @@ export default function CalendarView({
                   value={googleInput}
                   onChange={(e) => setGoogleInput(e.target.value)}
                   style={{
-                    background: 'rgba(0, 0, 0, 0.25)',
+                    background: 'rgba(var(--sh-rgb), 0.25)',
                     border: '1px solid var(--border-color)',
                     borderRadius: '8px',
-                    color: '#fff',
+                    color: 'var(--text-strong)',
                     padding: '10px 12px',
                     fontSize: '12.5px',
                     outline: 'none'
@@ -6645,11 +6645,11 @@ export default function CalendarView({
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <span style={{ fontSize: '16px' }}>🔴</span>
-                    <label style={{ fontSize: '12.5px', fontWeight: 'bold', color: '#94a3b8' }}>Outlook Calendar iCal Linki</label>
+                    <label style={{ fontSize: '12.5px', fontWeight: 'bold', color: 'var(--text-soft)' }}>Outlook Calendar iCal Linki</label>
                   </div>
                   {/* Projede yazılan kodun ne için gerekli olduğunu açıklayan Türkçe yorum satırı (Kural 5): */}
                   // Outlook Takvim bağlantısını geçici olarak açıp kapatmayı sağlayan toggle checkbox'ı.
-                  <label style={{ display: 'inline-flex', alignItems: 'center', cursor: 'pointer', gap: '6px', fontSize: '11px', color: '#94a3b8' }}>
+                  <label style={{ display: 'inline-flex', alignItems: 'center', cursor: 'pointer', gap: '6px', fontSize: '11px', color: 'var(--text-soft)' }}>
                     <span>Aktif</span>
                     <input 
                       type="checkbox"
@@ -6665,10 +6665,10 @@ export default function CalendarView({
                   value={outlookInput}
                   onChange={(e) => setOutlookInput(e.target.value)}
                   style={{
-                    background: 'rgba(0, 0, 0, 0.25)',
+                    background: 'rgba(var(--sh-rgb), 0.25)',
                     border: '1px solid var(--border-color)',
                     borderRadius: '8px',
-                    color: '#fff',
+                    color: 'var(--text-strong)',
                     padding: '10px 12px',
                     fontSize: '12.5px',
                     outline: 'none'
@@ -6696,7 +6696,7 @@ export default function CalendarView({
                 }}
                 style={{
                   background: 'var(--accent-color)',
-                  color: '#fff',
+                  color: 'var(--on-accent)',
                   border: 'none',
                   borderRadius: '8px',
                   padding: '10px 16px',
@@ -6712,15 +6712,15 @@ export default function CalendarView({
 
               {/* "Nasıl Alınır?" Guide */}
               <div style={{
-                background: 'rgba(255,255,255,0.02)',
-                border: '1px solid rgba(255,255,255,0.05)',
+                background: 'rgba(var(--ov-rgb), 0.02)',
+                border: '1px solid rgba(var(--ov-rgb), 0.05)',
                 borderRadius: '8px',
                 padding: '12px',
                 fontSize: '11px',
                 lineHeight: '1.5',
                 color: 'var(--text-muted)'
               }}>
-                <div style={{ fontWeight: 'bold', color: '#e2e8f0', marginBottom: '6px' }}>🔗 iCal Linkleri Nasıl Alınır?</div>
+                <div style={{ fontWeight: 'bold', color: 'var(--text-strong-2)', marginBottom: '6px' }}>🔗 iCal Linkleri Nasıl Alınır?</div>
                 
                 <div style={{ marginBottom: '8px' }}>
                   <strong>Google:</strong> Takvim Ayarları &gt; İlgili Takvime Tıkla &gt; Takvimi Entegre Et &gt; <strong>"iCal biçimindeki gizli adres"</strong> URL'sini kopyalayıp buraya yapıştırın.
@@ -6737,13 +6737,13 @@ export default function CalendarView({
                   (yerelden Google'a) PUSH bağlantısı — yukarıdaki iCal linki sadece Google'ı
                   buraya OKUR, bu bölüm buradaki görevleri Google'a YAZAR. */}
               <div style={{
-                background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)',
+                background: 'rgba(var(--ov-rgb), 0.02)', border: '1px solid rgba(var(--ov-rgb), 0.05)',
                 borderRadius: '8px', padding: '12px', display: 'flex', flexDirection: 'column', gap: '8px'
               }}>
-                <div style={{ fontWeight: 'bold', color: '#e2e8f0', fontSize: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <div style={{ fontWeight: 'bold', color: 'var(--text-strong-2)', fontSize: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   📤 Google Calendar'a Aktar (yerelden Google'a)
                   {googleOAuthStatus.isConnected && (
-                    <span style={{ fontSize: '10px', fontWeight: 600, color: '#4caf50', background: 'rgba(76,175,80,0.12)', padding: '1px 7px', borderRadius: '8px' }}>Bağlı</span>
+                    <span style={{ fontSize: '10px', fontWeight: 600, color: 'var(--green-alt)', background: 'rgba(76,175,80,0.12)', padding: '1px 7px', borderRadius: '8px' }}>Bağlı</span>
                   )}
                 </div>
                 <div style={{ fontSize: '10.5px', color: 'var(--text-muted)', lineHeight: 1.5 }}>
@@ -6771,7 +6771,7 @@ export default function CalendarView({
                   </>
                 )}
                 {googleAuthError && (
-                  <div style={{ fontSize: '11px', color: '#ef4444' }}>⚠️ {googleAuthError}</div>
+                  <div style={{ fontSize: '11px', color: 'var(--danger-color)' }}>⚠️ {googleAuthError}</div>
                 )}
                 <div style={{ display: 'flex', gap: '8px' }}>
                   {!googleOAuthStatus.isConnected ? (
@@ -6796,7 +6796,7 @@ export default function CalendarView({
                         }
                       }}
                       style={{
-                        background: 'var(--accent-color)', border: 'none', borderRadius: '6px', color: '#fff',
+                        background: 'var(--accent-color)', border: 'none', borderRadius: '6px', color: 'var(--on-accent)',
                         padding: '7px 12px', fontSize: '12px', fontWeight: 700,
                         cursor: googleConnecting ? 'wait' : 'pointer',
                         opacity: (!googleClientIdInput.trim() || !googleClientSecretInput.trim()) ? 0.5 : 1
@@ -6810,7 +6810,7 @@ export default function CalendarView({
                         type="button"
                         disabled={googleSyncRunningNow}
                         onClick={() => runGoogleSyncPassRef.current?.()}
-                        style={{ background: 'var(--accent-color)', border: 'none', borderRadius: '6px', color: '#fff', padding: '7px 12px', fontSize: '12px', fontWeight: 700, cursor: googleSyncRunningNow ? 'wait' : 'pointer', opacity: googleSyncRunningNow ? 0.6 : 1 }}
+                        style={{ background: 'var(--accent-color)', border: 'none', borderRadius: '6px', color: 'var(--on-accent)', padding: '7px 12px', fontSize: '12px', fontWeight: 700, cursor: googleSyncRunningNow ? 'wait' : 'pointer', opacity: googleSyncRunningNow ? 0.6 : 1 }}
                       >
                         {googleSyncRunningNow ? 'Senkronize ediliyor...' : '🔄 Şimdi Senkronize Et'}
                       </button>
@@ -6834,7 +6834,7 @@ export default function CalendarView({
                     Son senkron: {new Date(googleSyncStatus.lastRunAt).toLocaleTimeString('tr-TR')} —
                     {' '}{googleSyncStatus.pushed} gönderildi, {googleSyncStatus.deleted} silindi
                     {googleSyncStatus.errors.length > 0 && (
-                      <div style={{ marginTop: '4px', color: '#ef4444', display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                      <div style={{ marginTop: '4px', color: 'var(--danger-color)', display: 'flex', flexDirection: 'column', gap: '2px' }}>
                         {googleSyncStatus.errors.slice(0, 5).map((e, i) => <div key={i}>⚠️ {e}</div>)}
                         {googleSyncStatus.errors.length > 5 && <div>...ve {googleSyncStatus.errors.length - 5} hata daha</div>}
                       </div>
@@ -6850,10 +6850,10 @@ export default function CalendarView({
                   girilince vakitler Diyanet yöntemiyle çekilir, Takvim'de şerit+işaretçi olarak
                   gösterilir, hiçbir zaman not/Kanban sistemine task olarak yazılmaz. */}
               <div style={{
-                background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)',
+                background: 'rgba(var(--ov-rgb), 0.02)', border: '1px solid rgba(var(--ov-rgb), 0.05)',
                 borderRadius: '8px', padding: '12px', display: 'flex', flexDirection: 'column', gap: '8px'
               }}>
-                <div style={{ fontWeight: 'bold', color: '#e2e8f0', fontSize: '12px' }}>🕌 Namaz Vakitleri</div>
+                <div style={{ fontWeight: 'bold', color: 'var(--text-strong-2)', fontSize: '12px' }}>🕌 Namaz Vakitleri</div>
                 <div style={{ fontSize: '10.5px', color: 'var(--text-muted)', lineHeight: 1.5 }}>
                   Şehrini gir — vakitler Diyanet hesaplama yöntemiyle otomatik çekilir, Takvim'de
                   gösterilir ve (Google'a bağlıysan) oraya da eklenir. Bir görev/task DEĞİLDİR,
@@ -6891,12 +6891,12 @@ export default function CalendarView({
                         localStorage.removeItem('prayer_times_cache');
                       } catch { /* localStorage erişilemez olabilir, sessizce geç */ }
                     }}
-                    style={{ background: 'var(--accent-color)', border: 'none', borderRadius: '6px', color: '#fff', padding: '6px 12px', fontSize: '12px', fontWeight: 700, cursor: prayerCityInput.trim() ? 'pointer' : 'not-allowed', opacity: prayerCityInput.trim() ? 1 : 0.5 }}
+                    style={{ background: 'var(--accent-color)', border: 'none', borderRadius: '6px', color: 'var(--on-accent)', padding: '6px 12px', fontSize: '12px', fontWeight: 700, cursor: prayerCityInput.trim() ? 'pointer' : 'not-allowed', opacity: prayerCityInput.trim() ? 1 : 0.5 }}
                   >
                     Kaydet
                   </button>
                 </div>
-                {prayerTimesError && <div style={{ fontSize: '11px', color: '#ef4444' }}>⚠️ {prayerTimesError}</div>}
+                {prayerTimesError && <div style={{ fontSize: '11px', color: 'var(--danger-color)' }}>⚠️ {prayerTimesError}</div>}
                 {prayerTimes && (
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                     {prayerTimes.map(p => (
@@ -6916,14 +6916,14 @@ export default function CalendarView({
                   "Oku" sekmesine ait (dış takvim okuma özelliğiyle ilgili). */}
               {syncModalTab === 'external' && hiddenExternalTitles.length > 0 && (
                 <div style={{
-                  background: 'rgba(255,255,255,0.02)',
-                  border: '1px solid rgba(255,255,255,0.05)',
+                  background: 'rgba(var(--ov-rgb), 0.02)',
+                  border: '1px solid rgba(var(--ov-rgb), 0.05)',
                   borderRadius: '8px',
                   padding: '12px',
                   fontSize: '11px',
                   color: 'var(--text-muted)'
                 }}>
-                  <div style={{ fontWeight: 'bold', color: '#e2e8f0', marginBottom: '8px' }}>
+                  <div style={{ fontWeight: 'bold', color: 'var(--text-strong-2)', marginBottom: '8px' }}>
                     🙈 Gizlenen Etkinlikler ({hiddenExternalTitles.length})
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', maxHeight: '140px', overflowY: 'auto' }}>
@@ -6988,7 +6988,7 @@ export default function CalendarView({
         <div
           style={{
             position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-            background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(8px)', zIndex: 2100,
+            background: 'rgba(var(--sh-rgb), 0.6)', backdropFilter: 'blur(8px)', zIndex: 2100,
             display: 'flex', alignItems: 'center', justifyContent: 'center'
           }}
           onClick={() => setExternalEventInfoModal(null)}
@@ -6996,7 +6996,7 @@ export default function CalendarView({
           <div
             style={{
               width: '340px', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)',
-              borderRadius: '12px', padding: '20px', boxShadow: '0 20px 40px rgba(0,0,0,0.5)', color: '#fff'
+              borderRadius: '12px', padding: '20px', boxShadow: '0 20px 40px rgba(var(--sh-rgb), 0.5)', color: 'var(--text-strong)'
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -7004,7 +7004,7 @@ export default function CalendarView({
               <span style={{
                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                 background: externalEventInfoModal.source === 'google' ? '#4285F4' : '#0078d4',
-                color: '#fff', fontSize: '10px', fontWeight: 'bold', borderRadius: '4px', width: '18px', height: '18px'
+                color: 'var(--on-accent)', fontSize: '10px', fontWeight: 'bold', borderRadius: '4px', width: '18px', height: '18px'
               }}>
                 {externalEventInfoModal.source === 'google' ? 'G' : 'O'}
               </span>
@@ -7026,7 +7026,7 @@ export default function CalendarView({
                 }}
                 title="Bu etkinlik için notlarınızdan hazırlık brifingi üret"
                 style={{
-                  flex: '1 1 100%', background: 'var(--accent-glow)', border: '1px solid rgba(168, 85, 247, 0.3)', borderRadius: '8px',
+                  flex: '1 1 100%', background: 'var(--accent-glow)', border: '1px solid rgba(var(--purple-rgb), 0.3)', borderRadius: '8px',
                   color: 'var(--accent-color)', padding: '10px', fontSize: '13px', fontWeight: 700, cursor: 'pointer'
                 }}
               >
@@ -7050,8 +7050,8 @@ export default function CalendarView({
                 }}
                 title="Bu başlıktaki tüm etkinlikleri takvimden gizler (Dış Takvim Eşitle menüsünden geri getirebilirsiniz)"
                 style={{
-                  flex: 1, background: '#ef4444', border: 'none', borderRadius: '8px',
-                  color: '#fff', padding: '10px', fontSize: '13px', fontWeight: 600, cursor: 'pointer'
+                  flex: 1, background: 'var(--danger-color)', border: 'none', borderRadius: '8px',
+                  color: 'var(--on-accent)', padding: '10px', fontSize: '13px', fontWeight: 600, cursor: 'pointer'
                 }}
               >
                 🙈 Bu Etkinliği Gizle

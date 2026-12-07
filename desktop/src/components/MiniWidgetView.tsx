@@ -65,30 +65,30 @@ export default function MiniWidgetView({
       height: '100vh',
       width: '100vw',
       background: 'linear-gradient(135deg, #1e1e24, #121216)',
-      color: '#e1e1e6',
+      color: 'var(--text-body)',
       fontFamily: 'system-ui, -apple-system, sans-serif',
       boxSizing: 'border-box',
       overflow: 'hidden',
       userSelect: 'none',
-      border: '1px solid rgba(255,255,255,0.06)'
+      border: '1px solid rgba(var(--ov-rgb), 0.06)'
     }}>
       {/* Header (Title and Exit Button) */}
       <div style={{
         display: 'flex',
         alignItems: 'center',
         padding: '8px 12px',
-        background: 'rgba(0,0,0,0.2)',
-        borderBottom: '1px solid rgba(255,255,255,0.04)',
+        background: 'rgba(var(--sh-rgb), 0.2)',
+        borderBottom: '1px solid rgba(var(--ov-rgb), 0.04)',
         gap: '8px'
       }}>
         <button
           onClick={onExitMiniMode}
           title="Normal Görünüme Dön"
           style={{
-            background: 'rgba(255,255,255,0.08)',
+            background: 'rgba(var(--ov-rgb), 0.08)',
             border: 'none',
             borderRadius: '4px',
-            color: '#e1e1e6',
+            color: 'var(--text-body)',
             width: '22px',
             height: '22px',
             display: 'flex',
@@ -123,7 +123,7 @@ export default function MiniWidgetView({
         {activeTab === 'timer' && (
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
             <Hourglass remainingFraction={pomodoroSeconds / POMODORO_TOTAL_SECONDS} active={isPomodoroRunning} size={26} />
-            <div style={{ fontSize: '38px', fontWeight: 700, fontFamily: 'monospace', letterSpacing: '-0.02em', color: '#fff', textShadow: '0 0 10px rgba(255,255,255,0.1)' }}>
+            <div style={{ fontSize: '38px', fontWeight: 700, fontFamily: 'monospace', letterSpacing: '-0.02em', color: 'var(--text-strong)', textShadow: '0 0 10px rgba(var(--ov-rgb), 0.1)' }}>
               {formatTime(pomodoroSeconds)}
             </div>
 
@@ -148,7 +148,7 @@ export default function MiniWidgetView({
               <button
                 onClick={onResetPomodoro}
                 style={{
-                  background: 'rgba(255,255,255,0.05)',
+                  background: 'rgba(var(--ov-rgb), 0.05)',
                   border: 'none',
                   borderRadius: '50%',
                   width: '32px',
@@ -157,7 +157,7 @@ export default function MiniWidgetView({
                   alignItems: 'center',
                   justifyContent: 'center',
                   cursor: 'pointer',
-                  color: '#e1e1e6'
+                  color: 'var(--text-body)'
                 }}
               >
                 <RotateCcw size={14} />
@@ -172,7 +172,7 @@ export default function MiniWidgetView({
             <div style={{
               fontSize: '12px',
               fontWeight: 500,
-              color: '#fff',
+              color: 'var(--text-strong)',
               maxWidth: '300px',
               whiteSpace: 'nowrap',
               overflow: 'hidden',
@@ -186,7 +186,7 @@ export default function MiniWidgetView({
               <button
                 onClick={onPrev}
                 disabled={!currentTrack}
-                style={{ background: 'transparent', border: 'none', color: currentTrack ? '#e1e1e6' : '#555', cursor: 'pointer' }}
+                style={{ background: 'transparent', border: 'none', color: currentTrack ? 'var(--text-body)' : '#555', cursor: 'pointer' }}
               >
                 <SkipBack size={16} />
               </button>
@@ -211,7 +211,7 @@ export default function MiniWidgetView({
               <button
                 onClick={onNext}
                 disabled={!currentTrack}
-                style={{ background: 'transparent', border: 'none', color: currentTrack ? '#e1e1e6' : '#555', cursor: 'pointer' }}
+                style={{ background: 'transparent', border: 'none', color: currentTrack ? 'var(--text-body)' : '#555', cursor: 'pointer' }}
               >
                 <SkipForward size={16} />
               </button>
@@ -232,9 +232,9 @@ export default function MiniWidgetView({
                   flex: 1,
                   padding: '8px 10px',
                   borderRadius: '6px',
-                  border: '1px solid rgba(255,255,255,0.08)',
-                  background: 'rgba(0,0,0,0.2)',
-                  color: '#fff',
+                  border: '1px solid rgba(var(--ov-rgb), 0.08)',
+                  background: 'rgba(var(--sh-rgb), 0.2)',
+                  color: 'var(--text-strong)',
                   fontSize: '12px',
                   outline: 'none'
                 }}
@@ -258,7 +258,7 @@ export default function MiniWidgetView({
               </button>
             </div>
             {showSuccess && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: '#34d399', justifyContent: 'center' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: 'var(--success-soft)', justifyContent: 'center' }}>
                 <Check size={12} /> Görev eklendi! (inbox.md)
               </div>
             )}
@@ -269,16 +269,16 @@ export default function MiniWidgetView({
       {/* Tab Navigation Footer */}
       <div style={{
         display: 'flex',
-        borderTop: '1px solid rgba(255,255,255,0.04)',
-        background: 'rgba(0,0,0,0.1)'
+        borderTop: '1px solid rgba(var(--ov-rgb), 0.04)',
+        background: 'rgba(var(--sh-rgb), 0.1)'
       }}>
         <button
           onClick={() => setActiveTab('timer')}
           style={{
             flex: 1,
-            background: activeTab === 'timer' ? 'rgba(255,255,255,0.03)' : 'transparent',
+            background: activeTab === 'timer' ? 'rgba(var(--ov-rgb), 0.03)' : 'transparent',
             border: 'none',
-            color: activeTab === 'timer' ? 'var(--accent)' : '#a1a1aa',
+            color: activeTab === 'timer' ? 'var(--accent)' : 'var(--text-secondary)',
             padding: '10px 0',
             cursor: 'pointer',
             fontSize: '11px',
@@ -295,9 +295,9 @@ export default function MiniWidgetView({
           onClick={() => setActiveTab('music')}
           style={{
             flex: 1,
-            background: activeTab === 'music' ? 'rgba(255,255,255,0.03)' : 'transparent',
+            background: activeTab === 'music' ? 'rgba(var(--ov-rgb), 0.03)' : 'transparent',
             border: 'none',
-            color: activeTab === 'music' ? 'var(--accent)' : '#a1a1aa',
+            color: activeTab === 'music' ? 'var(--accent)' : 'var(--text-secondary)',
             padding: '10px 0',
             cursor: 'pointer',
             fontSize: '11px',
@@ -314,9 +314,9 @@ export default function MiniWidgetView({
           onClick={() => setActiveTab('todo')}
           style={{
             flex: 1,
-            background: activeTab === 'todo' ? 'rgba(255,255,255,0.03)' : 'transparent',
+            background: activeTab === 'todo' ? 'rgba(var(--ov-rgb), 0.03)' : 'transparent',
             border: 'none',
-            color: activeTab === 'todo' ? 'var(--accent)' : '#a1a1aa',
+            color: activeTab === 'todo' ? 'var(--accent)' : 'var(--text-secondary)',
             padding: '10px 0',
             cursor: 'pointer',
             fontSize: '11px',

@@ -174,7 +174,7 @@ export default function AssignedTasksModal({ onSyncNow, onConfigChanged, onClose
         <div style={label}>1. Bağlantı</div>
         <input value={cfg.loginUrl} onChange={(e) => update({ ...cfg, loginUrl: e.target.value.trim() })} placeholder="Giriş sayfasının adresi (örn. https://protracker.sirket.com/Account/Login)" style={field} />
         {insecure && (
-          <label style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', marginTop: '6px', fontSize: '12px', color: '#f59e0b', cursor: 'pointer' }}>
+          <label style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', marginTop: '6px', fontSize: '12px', color: 'var(--warning-color)', cursor: 'pointer' }}>
             <input type="checkbox" checked={cfg.allowHttp} onChange={(e) => update({ ...cfg, allowHttp: e.target.checked })} style={{ marginTop: '2px' }} />
             <span>Bu adres güvenli değil (http): şifre şifrelenmeden gider. Şirket iç ağınızda ve VPN'deyken kullanıyorsanız izin verin.</span>
           </label>
@@ -282,7 +282,7 @@ export default function AssignedTasksModal({ onSyncNow, onConfigChanged, onClose
           <button type="button" style={{ ...btn, opacity: busy ? 0.6 : 1 }} disabled={!!busy || !cfg.loginUrl || cfg.sources.length === 0 || !cred.has} onClick={runPreview}><RefreshCw size={14} /> {busy === 'preview' ? 'Okunuyor…' : 'Önizle'}</button>
         </div>
         {!cred.has && <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '4px' }}>Önizlemek için önce e-posta ve şifreyi kaydedin.</div>}
-        {msg && <div style={{ marginTop: '8px', fontSize: '12.5px', color: '#ef4444', overflowWrap: 'anywhere' }}>{msg}</div>}
+        {msg && <div style={{ marginTop: '8px', fontSize: '12.5px', color: 'var(--danger-color)', overflowWrap: 'anywhere' }}>{msg}</div>}
 
         <div style={label}>3. Eşleme (ProTracker → sizin müşteri ve projeniz)</div>
         <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginBottom: '6px', lineHeight: 1.5 }}>
@@ -304,7 +304,7 @@ export default function AssignedTasksModal({ onSyncNow, onConfigChanged, onClose
                 <button type="button" style={btn} onClick={() => saveMap(p)} disabled={isSaved}>{isSaved ? 'Kaydedildi ✓' : 'Eşle'}</button>
                 {saved && <button type="button" style={{ ...btn, padding: '5px 8px' }} title="Eşlemeyi kaldır" onClick={() => removeMap(p.key)}><Trash2 size={14} /></button>}
               </div>
-              {d.client.trim() && !known && <div style={{ fontSize: '11px', color: '#f59e0b', marginTop: '4px' }}>"{d.client}" adında mevcut bir müşteri bulunamadı; yeni bir müşteri klasörü açılmaz, bu eşleme çalışmaz. Mevcut müşteriyi seçin.</div>}
+              {d.client.trim() && !known && <div style={{ fontSize: '11px', color: 'var(--warning-color)', marginTop: '4px' }}>"{d.client}" adında mevcut bir müşteri bulunamadı; yeni bir müşteri klasörü açılmaz, bu eşleme çalışmaz. Mevcut müşteriyi seçin.</div>}
             </div>
           );
         })}
@@ -323,11 +323,11 @@ export default function AssignedTasksModal({ onSyncNow, onConfigChanged, onClose
           <input type="checkbox" checked={cfg.notify !== false} onChange={(e) => update({ ...cfg, notify: e.target.checked })} style={{ marginTop: '2px' }} />
           <span>ProTracker'da bir iş değişirse (yeni iş, durum/başlık/termin değişikliği) telefona bildirim gönder<br /><span style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>Değişiklik kasadaki "Sistem/ProTracker Bildirimleri" notuna yazılır; telefon uygulaması kasayı güncelleyince bildirimi gösterir. Dış servis kullanılmaz. İlk çekme sessizdir.</span></span>
         </label>
-        <div style={{ marginTop: '8px', fontSize: '12px', color: state.lastCode === 'ok' || state.lastCode === 'partial' ? 'var(--text-secondary)' : state.lastError ? '#ef4444' : 'var(--text-muted)', overflowWrap: 'anywhere' }}>
+        <div style={{ marginTop: '8px', fontSize: '12px', color: state.lastCode === 'ok' || state.lastCode === 'partial' ? 'var(--text-secondary)' : state.lastError ? 'var(--danger-color)' : 'var(--text-muted)', overflowWrap: 'anywhere' }}>
           Son çekme: {ago}{state.summary ? ` · ${state.summary}` : ''}{state.lastError ? ` · ${state.lastError}` : ''}
         </div>
         {state.paused && (
-          <div style={{ marginTop: '6px', display: 'flex', gap: '6px', alignItems: 'flex-start', fontSize: '12px', color: '#f59e0b' }}>
+          <div style={{ marginTop: '6px', display: 'flex', gap: '6px', alignItems: 'flex-start', fontSize: '12px', color: 'var(--warning-color)' }}>
             <AlertTriangle size={14} style={{ flexShrink: 0, marginTop: '1px' }} />
             <span>Otomatik çekme durdu: sorun düzeltilene kadar (şifre ya da ayar) tekrar denenmeyecek. Hesabınız kilitlenmesin diye yanlış şifreyle yeniden denenmez.</span>
           </div>

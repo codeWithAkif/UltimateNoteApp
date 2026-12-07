@@ -271,7 +271,7 @@ const NoteListPane = React.memo(function NoteListPane({
           onContextMenu={(e) => onNoteContextMenu?.(e, note.path)}
         >
           <div className="note-item-icon">
-            {note.type === 'excalidraw' ? <PenTool size={16} style={{ color: 'rgb(139, 92, 246)' }} /> : note.type === 'drawio' ? <GitBranch size={16} style={{ color: 'rgb(242, 148, 0)' }} /> : <FileText size={16} />}
+            {note.type === 'excalidraw' ? <PenTool size={16} style={{ color: 'var(--violet)' }} /> : note.type === 'drawio' ? <GitBranch size={16} style={{ color: 'rgb(242, 148, 0)' }} /> : <FileText size={16} />}
           </div>
           <div className="note-item-info" style={{ display: 'flex', flexDirection: 'column', gap: '2px', flex: 1, minWidth: 0 }}>
             <span className="note-item-title" style={{ fontWeight: '600', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{note.name}</span>
@@ -549,7 +549,7 @@ const DrawioFullEditor: React.FC<DrawioFullEditorProps> = ({ notePath, readNoteC
         }}>
           {loadTimedOut ? (
             <>
-              <AlertTriangle size={22} style={{ color: '#f59e0b' }} />
+              <AlertTriangle size={22} style={{ color: 'var(--warning-color)' }} />
               <span>Diyagram editörü yüklenemedi.</span>
               <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                 draw.io editörü internet bağlantısı gerektirir. Bağlantınızı kontrol edip notu yeniden açın.
@@ -678,26 +678,26 @@ const InlineExcalidrawEditor: React.FC<InlineExcalidrawEditorProps> = ({
   return (
     <div className="inline-excalidraw-container" style={{
       margin: '16px 0',
-      background: '#121214',
-      border: '1px solid rgba(139, 92, 246, 0.25)',
+      background: 'var(--bg-primary)',
+      border: '1px solid rgba(var(--violet-rgb), 0.25)',
       borderRadius: '10px',
       overflow: 'hidden',
       display: 'flex',
       flexDirection: 'column',
-      boxShadow: '0 8px 30px rgba(0, 0, 0, 0.3)'
+      boxShadow: '0 8px 30px rgba(var(--sh-rgb), 0.3)'
     }}>
       <div className="inline-excalidraw-header" style={{
         padding: '8px 12px',
-        background: 'rgba(255, 255, 255, 0.03)',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
+        background: 'rgba(var(--ov-rgb), 0.03)',
+        borderBottom: '1px solid rgba(var(--ov-rgb), 0.05)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-primary)' }}>
-          <Palette size={14} style={{ color: '#a78bfa' }} />
+          <Palette size={14} style={{ color: 'var(--violet-soft)' }} />
           <span style={{ fontSize: '12px', fontWeight: '600' }}>{noteName.replace('.excalidraw', '')}</span>
-          <span style={{ fontSize: '10px', color: '#64748b' }}>(Gömülü Çizim)</span>
+          <span style={{ fontSize: '10px', color: 'var(--text-dim)' }}>(Gömülü Çizim)</span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
           <button 
@@ -706,7 +706,7 @@ const InlineExcalidrawEditor: React.FC<InlineExcalidrawEditorProps> = ({
             style={{
               background: 'transparent',
               border: 'none',
-              color: '#94a3b8',
+              color: 'var(--text-soft)',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -714,7 +714,7 @@ const InlineExcalidrawEditor: React.FC<InlineExcalidrawEditorProps> = ({
               borderRadius: '4px',
               transition: 'background 0.2s'
             }}
-            onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)'}
+            onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(var(--ov-rgb), 0.05)'}
             onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
             title="Yakınlaştır"
           >
@@ -726,7 +726,7 @@ const InlineExcalidrawEditor: React.FC<InlineExcalidrawEditorProps> = ({
             style={{
               background: 'transparent',
               border: 'none',
-              color: '#94a3b8',
+              color: 'var(--text-soft)',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -734,7 +734,7 @@ const InlineExcalidrawEditor: React.FC<InlineExcalidrawEditorProps> = ({
               borderRadius: '4px',
               transition: 'background 0.2s'
             }}
-            onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)'}
+            onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(var(--ov-rgb), 0.05)'}
             onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
             title="Uzaklaştır"
           >
@@ -746,7 +746,7 @@ const InlineExcalidrawEditor: React.FC<InlineExcalidrawEditorProps> = ({
             style={{
               background: 'transparent',
               border: 'none',
-              color: '#94a3b8',
+              color: 'var(--text-soft)',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -754,14 +754,14 @@ const InlineExcalidrawEditor: React.FC<InlineExcalidrawEditorProps> = ({
               borderRadius: '4px',
               transition: 'background 0.2s'
             }}
-            onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)'}
+            onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(var(--ov-rgb), 0.05)'}
             onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
             title="Yakınlaştırmayı Sıfırla (%100)"
           >
             <RotateCcw size={12} />
           </button>
           
-          <div style={{ width: '1px', height: '14px', background: 'rgba(255, 255, 255, 0.1)', margin: '0 4px' }} />
+          <div style={{ width: '1px', height: '14px', background: 'rgba(var(--ov-rgb), 0.1)', margin: '0 4px' }} />
 
           {onOpenFullScreen && (
             <button 
@@ -770,7 +770,7 @@ const InlineExcalidrawEditor: React.FC<InlineExcalidrawEditorProps> = ({
               style={{
                 background: 'transparent',
                 border: 'none',
-                color: '#94a3b8',
+                color: 'var(--text-soft)',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
@@ -778,7 +778,7 @@ const InlineExcalidrawEditor: React.FC<InlineExcalidrawEditorProps> = ({
                 borderRadius: '4px',
                 transition: 'background 0.2s'
               }}
-              onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)'}
+              onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(var(--ov-rgb), 0.05)'}
               onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
               title="Tam ekran düzenle"
             >
@@ -803,7 +803,7 @@ const InlineExcalidrawEditor: React.FC<InlineExcalidrawEditorProps> = ({
             alignItems: 'center',
             justifyContent: 'center',
             background: '#121212',
-            color: '#94a3b8',
+            color: 'var(--text-soft)',
             fontSize: '12px',
             gap: '8px'
           }}>
@@ -1407,19 +1407,19 @@ const QueryWidget: React.FC<QueryWidgetProps> = ({ queryString, fileContents, no
   
   return (
     <div className="query-widget-container" style={{
-      background: 'rgba(20, 20, 25, 0.45)',
-      border: '1px solid rgba(255, 255, 255, 0.08)',
+      background: 'rgba(var(--surface-deep-rgb), 0.45)',
+      border: '1px solid rgba(var(--ov-rgb), 0.08)',
       borderRadius: '8px',
       padding: '12px',
       margin: '8px 0',
       display: 'flex',
       flexDirection: 'column',
       gap: '8px',
-      boxShadow: '0 4px 16px rgba(0,0,0,0.2)'
+      boxShadow: '0 4px 16px rgba(var(--sh-rgb), 0.2)'
     }} onClick={(e) => e.stopPropagation()} onMouseDown={(e) => e.stopPropagation()}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(255,255,255,0.06)', paddingBottom: '6px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(var(--ov-rgb), 0.06)', paddingBottom: '6px' }}>
         <span style={{ color: 'var(--accent-color)', fontWeight: 'bold', fontSize: '11px' }}>🔍 SORGU SONUÇLARI:</span>
-        <code style={{ fontSize: '10px', background: 'rgba(0,0,0,0.3)', padding: '2px 6px', borderRadius: '4px', color: '#fff' }}>{queryString}</code>
+        <code style={{ fontSize: '10px', background: 'rgba(var(--sh-rgb), 0.3)', padding: '2px 6px', borderRadius: '4px', color: 'var(--text-strong)' }}>{queryString}</code>
         <span style={{ fontSize: '10px', color: 'var(--text-secondary)', marginLeft: 'auto' }}>{results.length} Eşleşme</span>
       </div>
       
@@ -1445,15 +1445,15 @@ const QueryWidget: React.FC<QueryWidgetProps> = ({ queryString, fileContents, no
                   alignItems: 'center', 
                   justifyContent: 'space-between', 
                   padding: '6px 8px', 
-                  background: 'rgba(255,255,255,0.01)', 
-                  border: '1px solid rgba(255,255,255,0.03)', 
+                  background: 'rgba(var(--ov-rgb), 0.01)', 
+                  border: '1px solid rgba(var(--ov-rgb), 0.03)', 
                   borderRadius: '4px',
                   fontSize: '11.5px',
                   cursor: 'pointer',
                   transition: 'background 0.15s'
                 }}
-                onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255, 255, 255, 0.04)'}
-                onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(255, 255, 255, 0.01)'}
+                onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(var(--ov-rgb), 0.04)'}
+                onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(var(--ov-rgb), 0.01)'}
                 onClick={() => setActiveNotePath(res.notePath)}
               >
                 <span style={{ color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '70%' }}>
@@ -1461,8 +1461,8 @@ const QueryWidget: React.FC<QueryWidgetProps> = ({ queryString, fileContents, no
                 </span>
                 <span style={{ 
                   fontSize: '9.5px', 
-                  background: 'rgba(99, 102, 241, 0.12)', 
-                  border: '1px solid rgba(99, 102, 241, 0.25)', 
+                  background: 'rgba(var(--accent-rgb), 0.12)', 
+                  border: '1px solid rgba(var(--accent-rgb), 0.25)', 
                   color: 'var(--accent-color)', 
                   padding: '2px 6px', 
                   borderRadius: '4px',
@@ -1758,7 +1758,7 @@ const VoiceRecorderWidget: React.FC<VoiceRecorderWidgetProps> = ({
         </button>
       )}
       {isRecording && liveTranscript && (
-        <div style={{ fontSize: '11px', color: 'var(--text-secondary)', fontStyle: 'italic', padding: '6px', background: 'rgba(0,0,0,0.2)', borderRadius: '6px', marginTop: '4px', maxWidth: '100%', lineHeight: '1.4' }}>
+        <div style={{ fontSize: '11px', color: 'var(--text-secondary)', fontStyle: 'italic', padding: '6px', background: 'rgba(var(--sh-rgb), 0.2)', borderRadius: '6px', marginTop: '4px', maxWidth: '100%', lineHeight: '1.4' }}>
           🎙️ Canlı Deşifre: "{liveTranscript}"
         </div>
       )}
@@ -1894,7 +1894,7 @@ const VideoRecorderWidget: React.FC<VideoRecorderWidgetProps> = ({
 
   if (videoUrl) {
     return (
-      <div className="video-recorder-widget player" onClick={(e) => e.stopPropagation()} onMouseDown={(e) => e.stopPropagation()} style={{ background: 'rgba(20, 20, 25, 0.5)', border: '1px solid rgba(255, 255, 255, 0.06)', borderRadius: '8px', padding: '12px', display: 'inline-flex', flexDirection: 'column', width: '320px', margin: '6px 0' }}>
+      <div className="video-recorder-widget player" onClick={(e) => e.stopPropagation()} onMouseDown={(e) => e.stopPropagation()} style={{ background: 'rgba(var(--surface-deep-rgb), 0.5)', border: '1px solid rgba(var(--ov-rgb), 0.06)', borderRadius: '8px', padding: '12px', display: 'inline-flex', flexDirection: 'column', width: '320px', margin: '6px 0' }}>
         <div className="player-meta" style={{ marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: 'var(--text-muted)' }}>
           <Music size={13} className="accent-text" />
           <span>Video Kaydı: {initialPath.split('/').pop()}</span>
@@ -1911,7 +1911,7 @@ const VideoRecorderWidget: React.FC<VideoRecorderWidgetProps> = ({
   }
 
   return (
-    <div className={`video-recorder-widget recorder ${isRecording ? 'recording' : ''}`} onClick={(e) => e.stopPropagation()} onMouseDown={(e) => e.stopPropagation()} style={{ background: 'rgba(20, 20, 25, 0.5)', border: '1px solid rgba(255, 255, 255, 0.06)', borderRadius: '8px', padding: '12px', display: 'inline-flex', flexDirection: 'column', gap: '10px', width: '320px', margin: '6px 0' }}>
+    <div className={`video-recorder-widget recorder ${isRecording ? 'recording' : ''}`} onClick={(e) => e.stopPropagation()} onMouseDown={(e) => e.stopPropagation()} style={{ background: 'rgba(var(--surface-deep-rgb), 0.5)', border: '1px solid rgba(var(--ov-rgb), 0.06)', borderRadius: '8px', padding: '12px', display: 'inline-flex', flexDirection: 'column', gap: '10px', width: '320px', margin: '6px 0' }}>
       {isRecording && (
         <video 
           ref={videoRef} 
@@ -1927,7 +1927,7 @@ const VideoRecorderWidget: React.FC<VideoRecorderWidgetProps> = ({
           className="recorder-btn stop animate-pulse-glow" 
           onClick={stopRecording} 
           onMouseDown={(e) => e.stopPropagation()}
-          style={{ background: 'rgba(239, 68, 68, 0.15)', border: '1px solid rgba(239, 68, 68, 0.3)', color: '#f87171', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '8px', borderRadius: '6px', cursor: 'pointer', fontWeight: 600, fontSize: '12px', width: '100%' }}
+          style={{ background: 'rgba(var(--danger-rgb), 0.15)', border: '1px solid rgba(var(--danger-rgb), 0.3)', color: 'var(--danger-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '8px', borderRadius: '6px', cursor: 'pointer', fontWeight: 600, fontSize: '12px', width: '100%' }}
         >
           <Square size={10} fill="#ef4444" stroke="none" />
           <span>Kaydı Durdur...</span>
@@ -1937,7 +1937,7 @@ const VideoRecorderWidget: React.FC<VideoRecorderWidgetProps> = ({
           className="recorder-btn start" 
           onClick={startRecording} 
           onMouseDown={(e) => e.stopPropagation()}
-          style={{ background: 'rgba(99, 102, 241, 0.08)', border: '1px solid rgba(99, 102, 241, 0.18)', color: 'var(--accent-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '8px', borderRadius: '6px', cursor: 'pointer', fontWeight: 600, fontSize: '12px', width: '100%' }}
+          style={{ background: 'rgba(var(--accent-rgb), 0.08)', border: '1px solid rgba(var(--accent-rgb), 0.18)', color: 'var(--accent-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '8px', borderRadius: '6px', cursor: 'pointer', fontWeight: 600, fontSize: '12px', width: '100%' }}
         >
           <Mic size={11} />
           <span>📹 Video Kaydet</span>
@@ -2124,7 +2124,7 @@ const SketchpadWidget: React.FC<SketchpadWidgetProps> = ({
         onMouseUp={stopPaint}
         onMouseLeave={stopPaint}
         style={{
-          background: '#141419',
+          background: 'var(--surface-deep)',
           border: '1px solid var(--border-color)',
           borderRadius: '6px',
           cursor: tool === 'pen' ? 'crosshair' : 'cell',
@@ -2279,7 +2279,7 @@ const MermaidViewer: React.FC<{ code: string }> = ({ code }) => {
 
   if (error) {
     return (
-      <div style={{ color: '#ff4a5a', padding: '12px', fontSize: '12px', background: 'rgba(239, 68, 68, 0.05)', border: '1px solid rgba(239, 68, 68, 0.1)', borderRadius: '6px' }}>
+      <div style={{ color: '#ff4a5a', padding: '12px', fontSize: '12px', background: 'rgba(var(--danger-rgb), 0.05)', border: '1px solid rgba(var(--danger-rgb), 0.1)', borderRadius: '6px' }}>
         ⚠ Mermaid Şema Hatası: {error}
       </div>
     );
@@ -2297,7 +2297,7 @@ const MermaidViewer: React.FC<{ code: string }> = ({ code }) => {
         justifyContent: 'center', 
         padding: '16px', 
         background: '#0d0e12', 
-        border: '1px solid rgba(255,255,255,0.06)', 
+        border: '1px solid rgba(var(--ov-rgb), 0.06)', 
         borderRadius: '6px',
         overflowX: 'auto'
       }} 
@@ -4202,7 +4202,7 @@ export default function NotesView({
         return <strong key={i}>{part.slice(2, -2)}</strong>;
       }
       if (part.startsWith('`') && part.endsWith('`') && part.length > 1) {
-        return <code key={i} style={{ background: 'rgba(255,255,255,0.08)', padding: '1px 4px', borderRadius: '3px', fontSize: '11px' }}>{part.slice(1, -1)}</code>;
+        return <code key={i} style={{ background: 'rgba(var(--ov-rgb), 0.08)', padding: '1px 4px', borderRadius: '3px', fontSize: '11px' }}>{part.slice(1, -1)}</code>;
       }
       if (part.startsWith('*') && part.endsWith('*') && part.length > 1) {
         return <em key={i}>{part.slice(1, -1)}</em>;
@@ -4690,10 +4690,10 @@ export default function NotesView({
           right: 'auto',
           width: '240px',
           zIndex: 1000,
-          background: 'rgba(20, 20, 25, 0.95)',
+          background: 'rgba(var(--surface-deep-rgb), 0.95)',
           border: '1px solid var(--border-color)',
           borderRadius: '8px',
-          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.5)',
+          boxShadow: '0 8px 32px rgba(var(--sh-rgb), 0.5)',
           backdropFilter: 'blur(12px)',
           maxHeight: '180px',
           overflowY: 'auto'
@@ -4717,7 +4717,7 @@ export default function NotesView({
                 gap: '8px',
                 padding: '8px 12px',
                 fontSize: '12px',
-                color: i === activeWikiSuggestionIndex ? '#fff' : 'var(--text-secondary)',
+                color: i === activeWikiSuggestionIndex ? 'var(--on-accent)' : 'var(--text-secondary)',
                 background: i === activeWikiSuggestionIndex ? 'var(--accent-color)' : 'transparent',
                 cursor: 'pointer',
                 transition: 'background 0.1s'
@@ -4732,8 +4732,8 @@ export default function NotesView({
                   fontSize: '9px', 
                   padding: '2px 6px', 
                   borderRadius: '10px', 
-                  background: i === activeWikiSuggestionIndex ? 'rgba(255, 255, 255, 0.2)' : 'rgba(99, 102, 241, 0.15)',
-                  color: i === activeWikiSuggestionIndex ? '#fff' : 'var(--accent-color)',
+                  background: i === activeWikiSuggestionIndex ? 'rgba(var(--ov-rgb), 0.2)' : 'rgba(var(--accent-rgb), 0.15)',
+                  color: i === activeWikiSuggestionIndex ? 'var(--text-strong)' : 'var(--accent-color)',
                   fontWeight: 600,
                   flexShrink: 0
                 }}>
@@ -6195,7 +6195,7 @@ export default function NotesView({
           }}
           onMouseEnter={(e) => {
             e.currentTarget.style.borderColor = 'var(--accent-color)';
-            e.currentTarget.style.background = 'rgba(99, 102, 241, 0.08)';
+            e.currentTarget.style.background = 'rgba(var(--accent-rgb), 0.08)';
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.borderColor = 'var(--border-color)';
@@ -6251,10 +6251,10 @@ export default function NotesView({
                 }}
                 onMouseDown={(e) => e.stopPropagation()}
                 style={{
-                  background: 'rgba(16, 185, 129, 0.15)',
-                  border: '1px solid rgba(16, 185, 129, 0.25)',
+                  background: 'rgba(var(--success-rgb), 0.15)',
+                  border: '1px solid rgba(var(--success-rgb), 0.25)',
                   borderRadius: '4px',
-                  color: '#10b981',
+                  color: 'var(--success-color)',
                   padding: '2px 8px',
                   fontSize: '10px',
                   fontWeight: '600',
@@ -6353,22 +6353,22 @@ export default function NotesView({
             <div key={col} className="kanban-column" style={{
               flex: '1 1 200px',
               minWidth: '200px',
-              background: 'rgba(255, 255, 255, 0.02)',
-              border: '1px solid rgba(255, 255, 255, 0.05)',
+              background: 'rgba(var(--ov-rgb), 0.02)',
+              border: '1px solid rgba(var(--ov-rgb), 0.05)',
               borderRadius: '6px',
               padding: '10px',
               display: 'flex',
               flexDirection: 'column',
               gap: '8px'
             }}>
-              <div style={{ fontSize: '11px', fontWeight: 'bold', color: 'var(--accent-color)', paddingBottom: '6px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+              <div style={{ fontSize: '11px', fontWeight: 'bold', color: 'var(--accent-color)', paddingBottom: '6px', borderBottom: '1px solid rgba(var(--ov-rgb), 0.05)' }}>
                 📋 {col} ({columnCards[col].length})
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                 {columnCards[col].map((card, cidx) => (
                   <div key={cidx} style={{
-                    background: 'rgba(255, 255, 255, 0.03)',
-                    border: '1px solid rgba(255, 255, 255, 0.06)',
+                    background: 'rgba(var(--ov-rgb), 0.03)',
+                    border: '1px solid rgba(var(--ov-rgb), 0.06)',
                     borderRadius: '4px',
                     padding: '8px',
                     fontSize: '12px',
@@ -6419,10 +6419,10 @@ export default function NotesView({
           style={{
             margin: '12px 0',
             padding: '12px 16px',
-            background: 'rgba(255, 255, 255, 0.01)',
-            border: '1px solid rgba(255, 255, 255, 0.05)',
+            background: 'rgba(var(--ov-rgb), 0.01)',
+            border: '1px solid rgba(var(--ov-rgb), 0.05)',
             borderRadius: '6px',
-            boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.2)'
+            boxShadow: 'inset 0 1px 3px rgba(var(--sh-rgb), 0.2)'
           }}
         >
           <div style={{ fontSize: '11px', fontWeight: 'bold', color: 'var(--accent-color)', letterSpacing: '0.05em', marginBottom: '8px', textTransform: 'uppercase' }}>
@@ -6587,19 +6587,19 @@ export default function NotesView({
         return (
           <div className="flow-embed-container" onClick={(e) => e.stopPropagation()} onMouseDown={(e) => e.stopPropagation()} style={{
             margin: '12px 0',
-            background: 'rgba(255, 255, 255, 0.02)',
-            border: '1px solid rgba(255, 255, 255, 0.06)',
+            background: 'rgba(var(--ov-rgb), 0.02)',
+            border: '1px solid rgba(var(--ov-rgb), 0.06)',
             borderRadius: '8px',
             overflow: 'hidden',
-            boxShadow: '0 4px 20px rgba(0,0,0,0.25)'
+            boxShadow: '0 4px 20px rgba(var(--sh-rgb), 0.25)'
           }}>
             <div className="flow-embed-header" style={{
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               padding: '6px 12px',
-              background: 'rgba(255, 255, 255, 0.03)',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.06)'
+              background: 'rgba(var(--ov-rgb), 0.03)',
+              borderBottom: '1px solid rgba(var(--ov-rgb), 0.06)'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '11px', color: 'var(--accent-color)' }}>
                 <Infinity size={13} />
@@ -6615,8 +6615,8 @@ export default function NotesView({
                     setFlowEditModes(prev => ({ ...prev, [idx]: !prev[idx] }));
                   }}
                   style={{
-                    background: 'rgba(255, 255, 255, 0.05)',
-                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                    background: 'rgba(var(--ov-rgb), 0.05)',
+                    border: '1px solid rgba(var(--ov-rgb), 0.1)',
                     borderRadius: '4px',
                     color: 'var(--text-secondary)',
                     padding: '2px 8px',
@@ -6660,7 +6660,7 @@ export default function NotesView({
         );
       } else {
         return (
-          <div style={{ padding: '8px 12px', color: '#ff4a5a', background: 'rgba(239, 68, 68, 0.05)', border: '1px solid rgba(239, 68, 68, 0.1)', borderRadius: '6px', fontSize: '12px', margin: '8px 0' }}>
+          <div style={{ padding: '8px 12px', color: '#ff4a5a', background: 'rgba(var(--danger-rgb), 0.05)', border: '1px solid rgba(var(--danger-rgb), 0.1)', borderRadius: '6px', fontSize: '12px', margin: '8px 0' }}>
             ⚠ Gömülü not bulunamadı: <strong>{targetNotePath}</strong>
           </div>
         );
@@ -6717,7 +6717,7 @@ export default function NotesView({
         <div className="preview-code-block-container" style={{
           margin: '10px 0',
           background: '#0d0e12',
-          border: '1px solid rgba(255,255,255,0.06)',
+          border: '1px solid rgba(var(--ov-rgb), 0.06)',
           borderRadius: '6px',
           padding: '12px',
           fontFamily: 'monospace',
@@ -6725,7 +6725,7 @@ export default function NotesView({
           overflowX: 'auto',
           position: 'relative'
         }}>
-          {lang && <span style={{ position: 'absolute', right: '10px', top: '5px', fontSize: '10px', color: '#64748b', textTransform: 'uppercase' }}>{lang}</span>}
+          {lang && <span style={{ position: 'absolute', right: '10px', top: '5px', fontSize: '10px', color: 'var(--text-dim)', textTransform: 'uppercase' }}>{lang}</span>}
           <pre style={{ margin: 0, padding: 0, fontFamily: 'monospace', lineHeight: 1.5 }}>
             <code
               className={`hljs${lang ? ` language-${lang.toLowerCase()}` : ''}`}
@@ -6923,7 +6923,7 @@ export default function NotesView({
       
       return (
         <div className="habit-tracker-container" onClick={(e) => e.stopPropagation()} onMouseDown={(e) => e.stopPropagation()} style={{ minWidth: '220px', maxWidth: '280px' }}>
-          <div className="habit-info" onMouseDown={(e) => e.stopPropagation()} style={{ justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.06)', paddingBottom: '4px', marginBottom: '6px' }}>
+          <div className="habit-info" onMouseDown={(e) => e.stopPropagation()} style={{ justifyContent: 'space-between', borderBottom: '1px solid rgba(var(--ov-rgb), 0.06)', paddingBottom: '4px', marginBottom: '6px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
               <Activity size={13} className="habit-icon" />
               <span className="habit-name">{habitName}</span>
@@ -6972,10 +6972,10 @@ export default function NotesView({
                       height: '22px',
                       fontSize: '9px',
                       fontWeight: 'bold',
-                      border: isToday ? '1.5px solid var(--accent-color)' : '1.5px solid rgba(255, 255, 255, 0.08)',
-                      boxShadow: isToday ? '0 0 6px rgba(99, 102, 241, 0.4)' : 'none',
-                      backgroundColor: checked ? 'rgba(16, 185, 129, 0.15)' : 'transparent',
-                      color: checked ? '#10b981' : (isToday ? 'var(--accent-color)' : 'var(--text-muted)'),
+                      border: isToday ? '1.5px solid var(--accent-color)' : '1.5px solid rgba(var(--ov-rgb), 0.08)',
+                      boxShadow: isToday ? '0 0 6px rgba(var(--accent-rgb), 0.4)' : 'none',
+                      backgroundColor: checked ? 'rgba(var(--success-rgb), 0.15)' : 'transparent',
+                      color: checked ? 'var(--success-color)' : (isToday ? 'var(--accent-color)' : 'var(--text-muted)'),
                       borderRadius: '4px',
                       display: 'flex',
                       alignItems: 'center',
@@ -7246,11 +7246,11 @@ export default function NotesView({
               margin: '6px 0 12px 0', 
               borderRadius: '12px', 
               overflow: 'hidden', 
-              boxShadow: '0 8px 30px rgba(0,0,0,0.5)', 
+              boxShadow: '0 8px 30px rgba(var(--sh-rgb), 0.5)', 
               maxWidth: '560px', 
               width: '100%',
               aspectRatio: '16/9',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
+              border: '1px solid rgba(var(--ov-rgb), 0.1)',
               background: '#000'
             }}
           >
@@ -7503,7 +7503,7 @@ export default function NotesView({
               target="_blank"
               rel="noopener noreferrer"
               className="preview-web-link"
-              style={{ color: 'var(--accent-color, #818cf8)', textDecoration: 'underline', cursor: 'pointer' }}
+              style={{ color: 'var(--accent-color, var(--accent-soft))', textDecoration: 'underline', cursor: 'pointer' }}
               onClick={(e) => e.stopPropagation()}
             >
               {linkText || linkUrl}
@@ -7546,8 +7546,8 @@ export default function NotesView({
             borderRadius: '4px',
             fontSize: '11px',
             fontWeight: '600',
-            background: className === 'finance-income' ? 'rgba(16, 185, 129, 0.15)' : className === 'finance-spending' || className === 'finance-price' ? 'rgba(239, 68, 68, 0.15)' : className === 'finance-investment' ? 'rgba(245, 158, 11, 0.15)' : 'rgba(168, 85, 247, 0.15)',
-            color: className === 'finance-income' ? '#10b981' : className === 'finance-spending' || className === 'finance-price' ? '#ef4444' : className === 'finance-investment' ? '#f59e0b' : '#a855f7',
+            background: className === 'finance-income' ? 'rgba(var(--success-rgb), 0.15)' : className === 'finance-spending' || className === 'finance-price' ? 'rgba(var(--danger-rgb), 0.15)' : className === 'finance-investment' ? 'rgba(var(--warning-rgb), 0.15)' : 'rgba(var(--purple-rgb), 0.15)',
+            color: className === 'finance-income' ? 'var(--success-color)' : className === 'finance-spending' || className === 'finance-price' ? 'var(--danger-color)' : className === 'finance-investment' ? 'var(--warning-color)' : 'var(--purple)',
             margin: '0 4px',
             border: `1px solid ${className === 'finance-income' ? 'rgba(16, 185, 129, 0.3)' : className === 'finance-spending' || className === 'finance-price' ? 'rgba(239, 68, 68, 0.3)' : className === 'finance-investment' ? 'rgba(245, 158, 11, 0.3)' : 'rgba(168, 85, 247, 0.3)'}`
           }}>
@@ -9434,10 +9434,10 @@ export default function NotesView({
           alignItems: 'center',
           gap: '2px',
           padding: '4px',
-          background: 'rgba(20, 20, 25, 0.97)',
+          background: 'rgba(var(--surface-deep-rgb), 0.97)',
           border: '1px solid var(--border-color)',
           borderRadius: '8px',
-          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.5)',
+          boxShadow: '0 8px 32px rgba(var(--sh-rgb), 0.5)',
           backdropFilter: 'blur(12px)',
         }}
       >
@@ -9616,16 +9616,16 @@ export default function NotesView({
           {isCreating && (
             <form onSubmit={handleCreate} className="create-note-form">
               <div style={{ display: 'flex', gap: '4px', marginBottom: '6px' }}>
-                <button type="button" onClick={() => setCreatingType('note')} style={{ flex: 1, padding: '4px 4px', fontSize: '10px', borderRadius: '4px', border: '1px solid var(--border-color)', background: creatingType === 'note' ? 'var(--accent-color)' : 'transparent', color: creatingType === 'note' ? '#fff' : 'var(--text-secondary)', cursor: 'pointer', transition: 'all 0.2s', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '2px' }}>
+                <button type="button" onClick={() => setCreatingType('note')} style={{ flex: 1, padding: '4px 4px', fontSize: '10px', borderRadius: '4px', border: '1px solid var(--border-color)', background: creatingType === 'note' ? 'var(--accent-color)' : 'transparent', color: creatingType === 'note' ? 'var(--on-accent)' : 'var(--text-secondary)', cursor: 'pointer', transition: 'all 0.2s', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '2px' }}>
                   <FileText size={10} /> Not
                 </button>
-                <button type="button" onClick={() => setCreatingType('excalidraw')} style={{ flex: 1, padding: '4px 4px', fontSize: '10px', borderRadius: '4px', border: '1px solid var(--border-color)', background: creatingType === 'excalidraw' ? 'rgba(139, 92, 246, 0.9)' : 'transparent', color: creatingType === 'excalidraw' ? '#fff' : 'var(--text-secondary)', cursor: 'pointer', transition: 'all 0.2s', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '2px' }}>
+                <button type="button" onClick={() => setCreatingType('excalidraw')} style={{ flex: 1, padding: '4px 4px', fontSize: '10px', borderRadius: '4px', border: '1px solid var(--border-color)', background: creatingType === 'excalidraw' ? 'rgba(var(--violet-rgb), 0.9)' : 'transparent', color: creatingType === 'excalidraw' ? 'var(--on-accent)' : 'var(--text-secondary)', cursor: 'pointer', transition: 'all 0.2s', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '2px' }}>
                   <PenTool size={10} /> Çizim
                 </button>
-                <button type="button" onClick={() => setCreatingType('rfc')} style={{ flex: 1, padding: '4px 4px', fontSize: '10px', borderRadius: '4px', border: '1px solid var(--border-color)', background: creatingType === 'rfc' ? 'rgba(16, 185, 129, 0.9)' : 'transparent', color: creatingType === 'rfc' ? '#fff' : 'var(--text-secondary)', cursor: 'pointer', transition: 'all 0.2s', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '2px' }}>
+                <button type="button" onClick={() => setCreatingType('rfc')} style={{ flex: 1, padding: '4px 4px', fontSize: '10px', borderRadius: '4px', border: '1px solid var(--border-color)', background: creatingType === 'rfc' ? 'rgba(var(--success-rgb), 0.9)' : 'transparent', color: creatingType === 'rfc' ? 'var(--on-accent)' : 'var(--text-secondary)', cursor: 'pointer', transition: 'all 0.2s', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '2px' }}>
                   <Layout size={10} /> Şablon
                 </button>
-                <button type="button" onClick={() => setCreatingType('drawio')} title="draw.io diyagramı (internet gerektirir)" style={{ flex: 1, padding: '4px 4px', fontSize: '10px', borderRadius: '4px', border: '1px solid var(--border-color)', background: creatingType === 'drawio' ? 'rgba(242, 148, 0, 0.9)' : 'transparent', color: creatingType === 'drawio' ? '#fff' : 'var(--text-secondary)', cursor: 'pointer', transition: 'all 0.2s', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '2px' }}>
+                <button type="button" onClick={() => setCreatingType('drawio')} title="draw.io diyagramı (internet gerektirir)" style={{ flex: 1, padding: '4px 4px', fontSize: '10px', borderRadius: '4px', border: '1px solid var(--border-color)', background: creatingType === 'drawio' ? 'rgba(242, 148, 0, 0.9)' : 'transparent', color: creatingType === 'drawio' ? 'var(--on-accent)' : 'var(--text-secondary)', cursor: 'pointer', transition: 'all 0.2s', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '2px' }}>
                   <GitBranch size={10} /> Diyagram
                 </button>
               </div>
@@ -9634,7 +9634,7 @@ export default function NotesView({
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', marginBottom: '6px' }}>
                   <label style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Şablon:</label>
                   <select value={noteTemplateId} onChange={(e) => setNoteTemplateId(e.target.value)} aria-label="Not şablonu"
-                    style={{ width: '100%', padding: '4px 6px', fontSize: '11px', background: '#1c1c24', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '4px', color: '#fff', outline: 'none', cursor: 'pointer' }}>
+                    style={{ width: '100%', padding: '4px 6px', fontSize: '11px', background: 'var(--surface-input)', border: '1px solid rgba(var(--ov-rgb), 0.1)', borderRadius: '4px', color: 'var(--text-strong)', outline: 'none', cursor: 'pointer' }}>
                     <option value="bos">Boş not</option>
                     {NOTE_TEMPLATES.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
                   </select>
@@ -9652,10 +9652,10 @@ export default function NotesView({
                       width: '100%',
                       padding: '4px 6px',
                       fontSize: '11px',
-                      background: '#1c1c24',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      background: 'var(--surface-input)',
+                      border: '1px solid rgba(var(--ov-rgb), 0.1)',
                       borderRadius: '4px',
-                      color: '#fff',
+                      color: 'var(--text-strong)',
                       outline: 'none',
                       cursor: 'pointer'
                     }}
@@ -9682,7 +9682,7 @@ export default function NotesView({
                 className="create-note-input"
               />
               <div style={{ display: 'flex', gap: '4px', marginTop: '4px' }}>
-                <button type="submit" className="create-note-submit" style={{ background: creatingType === 'excalidraw' ? 'rgb(139, 92, 246)' : (creatingType === 'rfc' ? 'rgba(16, 185, 129, 0.95)' : undefined) }}>Oluştur</button>
+                <button type="submit" className="create-note-submit" style={{ background: creatingType === 'excalidraw' ? 'var(--violet)' : (creatingType === 'rfc' ? 'rgba(var(--success-rgb), 0.95)' : undefined) }}>Oluştur</button>
                 <button type="button" onClick={() => setIsCreating(false)} className="create-note-cancel">İptal</button>
               </div>
             </form>
@@ -9709,9 +9709,9 @@ export default function NotesView({
                 <ArrowLeft size={18} />
               </button>
               <div className="active-note-meta">
-                {activeNote.type === 'excalidraw' ? <PenTool size={18} style={{ color: 'rgb(139, 92, 246)' }} /> : activeNote.type === 'drawio' ? <GitBranch size={18} style={{ color: 'rgb(242, 148, 0)' }} /> : <FileText size={18} />}
+                {activeNote.type === 'excalidraw' ? <PenTool size={18} style={{ color: 'var(--violet)' }} /> : activeNote.type === 'drawio' ? <GitBranch size={18} style={{ color: 'rgb(242, 148, 0)' }} /> : <FileText size={18} />}
                 <h3>{activeNote.name}</h3>
-                {activeNote.type === 'excalidraw' && <span className="folder-indicator" style={{ background: 'rgba(139, 92, 246, 0.15)', color: 'rgb(139, 92, 246)' }}>Excalidraw</span>}
+                {activeNote.type === 'excalidraw' && <span className="folder-indicator" style={{ background: 'rgba(var(--violet-rgb), 0.15)', color: 'var(--violet)' }}>Excalidraw</span>}
                 {activeNote.type === 'drawio' && <span className="folder-indicator" style={{ background: 'rgba(242, 148, 0, 0.15)', color: 'rgb(242, 148, 0)' }}>draw.io</span>}
                 {selectedFolder && (() => {
                   const custom = folderCustomizations[selectedFolder] || {};
@@ -9752,8 +9752,8 @@ export default function NotesView({
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        borderColor: isZenMode ? 'var(--accent)' : 'rgba(255,255,255,0.08)',
-                        background: isZenMode ? 'rgba(99, 102, 241, 0.15)' : 'rgba(255,255,255,0.02)',
+                        borderColor: isZenMode ? 'var(--accent)' : 'rgba(var(--ov-rgb), 0.08)',
+                        background: isZenMode ? 'rgba(var(--accent-rgb), 0.15)' : 'rgba(var(--ov-rgb), 0.02)',
                         color: isZenMode ? 'var(--accent)' : 'var(--text-muted)'
                       }}
                       onClick={() => setIsZenMode(!isZenMode)}
@@ -9774,8 +9774,8 @@ export default function NotesView({
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        borderColor: isTypewriterMode ? 'var(--accent)' : 'rgba(255,255,255,0.08)',
-                        background: isTypewriterMode ? 'rgba(99, 102, 241, 0.15)' : 'rgba(255,255,255,0.02)',
+                        borderColor: isTypewriterMode ? 'var(--accent)' : 'rgba(var(--ov-rgb), 0.08)',
+                        background: isTypewriterMode ? 'rgba(var(--accent-rgb), 0.15)' : 'rgba(var(--ov-rgb), 0.02)',
                         color: isTypewriterMode ? 'var(--accent)' : 'var(--text-muted)'
                       }}
                       onClick={() => setIsTypewriterMode(!isTypewriterMode)}
@@ -9852,8 +9852,8 @@ export default function NotesView({
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        borderColor: checkedItems.length > 0 ? '#10b981' : undefined,
-                        background: checkedItems.length > 0 ? 'rgba(16, 185, 129, 0.15)' : undefined,
+                        borderColor: checkedItems.length > 0 ? 'var(--success-color)' : undefined,
+                        background: checkedItems.length > 0 ? 'rgba(var(--success-rgb), 0.15)' : undefined,
                         opacity: checkedItems.length > 0 ? 1 : 0.4,
                         cursor: checkedItems.length > 0 ? 'pointer' : 'not-allowed'
                       }}
@@ -9884,13 +9884,13 @@ export default function NotesView({
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      borderColor: pinnedWidgetLists.includes(activeNotePath) ? 'var(--accent-color, #818cf8)' : undefined,
-                      background: pinnedWidgetLists.includes(activeNotePath) ? 'rgba(99, 102, 241, 0.15)' : undefined
+                      borderColor: pinnedWidgetLists.includes(activeNotePath) ? 'var(--accent-color, var(--accent-soft))' : undefined,
+                      background: pinnedWidgetLists.includes(activeNotePath) ? 'rgba(var(--accent-rgb), 0.15)' : undefined
                     }}
                     onClick={handleTogglePinToWidget}
                     title={pinnedWidgetLists.includes(activeNotePath) ? "Widget sabitlemesini kaldır" : "Android ana ekran widget'ına sabitle"}
                   >
-                    <Pin size={14} style={{ color: pinnedWidgetLists.includes(activeNotePath) ? 'var(--accent-color, #818cf8)' : undefined }} />
+                    <Pin size={14} style={{ color: pinnedWidgetLists.includes(activeNotePath) ? 'var(--accent-color, var(--accent-soft))' : undefined }} />
                   </button>
                 )}
 
@@ -9903,7 +9903,7 @@ export default function NotesView({
                     disabled={isSummarizingNote || !editorContent.trim()}
                     title="Notu özetle ve etiket öner (AI)"
                   >
-                    <Sparkles size={14} style={{ color: isSummarizingNote ? 'var(--text-muted)' : '#c084fc' }} />
+                    <Sparkles size={14} style={{ color: isSummarizingNote ? 'var(--text-muted)' : 'var(--purple-soft)' }} />
                   </button>
                 )}
 
@@ -9922,7 +9922,7 @@ export default function NotesView({
                       fontSize: '15px',
                       lineHeight: 1,
                       borderColor: isAITeacherOpen ? 'var(--accent)' : undefined,
-                      background: isAITeacherOpen ? 'rgba(99, 102, 241, 0.15)' : undefined
+                      background: isAITeacherOpen ? 'rgba(var(--accent-rgb), 0.15)' : undefined
                     }}
                     onClick={() => setIsAITeacherOpen(v => !v)}
                     title={isMastered(editorContent) ? 'AI Öğretmen — bu konuya hakimsin 🎓' : 'AI Öğretmen: soru sor, test ol'}
@@ -9935,7 +9935,7 @@ export default function NotesView({
                   <button
                     type="button"
                     className={`toolbar-btn dictation-toggle-btn ${isDictating ? 'active animate-pulse-glow' : ''}`}
-                    style={{ width: '28px', height: '28px', padding: 0, borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: isDictating ? 'rgba(239, 68, 68, 0.15)' : 'transparent', color: isDictating ? '#ef4444' : 'inherit' }}
+                    style={{ width: '28px', height: '28px', padding: 0, borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: isDictating ? 'rgba(var(--danger-rgb), 0.15)' : 'transparent', color: isDictating ? 'var(--danger-color)' : 'inherit' }}
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
@@ -9990,8 +9990,8 @@ export default function NotesView({
                       display: 'flex', 
                       alignItems: 'center', 
                       justifyContent: 'center',
-                      borderColor: isMindmapMode ? 'var(--accent)' : 'rgba(255,255,255,0.08)',
-                      background: isMindmapMode ? 'rgba(99, 102, 241, 0.15)' : 'rgba(255,255,255,0.02)',
+                      borderColor: isMindmapMode ? 'var(--accent)' : 'rgba(var(--ov-rgb), 0.08)',
+                      background: isMindmapMode ? 'rgba(var(--accent-rgb), 0.15)' : 'rgba(var(--ov-rgb), 0.02)',
                       color: isMindmapMode ? 'var(--accent)' : 'var(--text-muted)'
                     }}
                     onClick={() => {
@@ -10014,8 +10014,8 @@ export default function NotesView({
                     className={`toolbar-btn plan-toggle-btn ${isPlanMode ? 'active' : ''}`}
                     style={{
                       height: '28px', padding: '0 8px', borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', fontSize: '12px', fontWeight: 600,
-                      borderColor: isPlanMode ? 'var(--accent)' : 'rgba(255,255,255,0.08)',
-                      background: isPlanMode ? 'rgba(99, 102, 241, 0.15)' : 'rgba(255,255,255,0.02)',
+                      borderColor: isPlanMode ? 'var(--accent)' : 'rgba(var(--ov-rgb), 0.08)',
+                      background: isPlanMode ? 'rgba(var(--accent-rgb), 0.15)' : 'rgba(var(--ov-rgb), 0.02)',
                       color: isPlanMode ? 'var(--accent)' : 'var(--text-muted)'
                     }}
                     onClick={() => {
@@ -10049,7 +10049,7 @@ export default function NotesView({
                   <button
                     type="button"
                     className="toolbar-btn close-pane-btn"
-                    style={{ width: '28px', height: '28px', padding: 0, borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ef4444', borderColor: 'rgba(239, 68, 68, 0.3)', background: 'rgba(239, 68, 68, 0.05)' }}
+                    style={{ width: '28px', height: '28px', padding: 0, borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--danger-color)', borderColor: 'rgba(var(--danger-rgb), 0.3)', background: 'rgba(var(--danger-rgb), 0.05)' }}
                     onClick={onClosePane}
                     title="Paneli Kapat"
                   >
@@ -10131,7 +10131,7 @@ export default function NotesView({
 
             {activeNote.type === 'excalidraw' ? (
               /* Excalidraw Drawing Editor */
-              <div className="excalidraw-editor-container" style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', borderRadius: '8px', margin: '0 8px 8px 8px', border: '1px solid rgba(139, 92, 246, 0.2)', background: '#121214' }}>
+              <div className="excalidraw-editor-container" style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', borderRadius: '8px', margin: '0 8px 8px 8px', border: '1px solid rgba(var(--violet-rgb), 0.2)', background: 'var(--bg-primary)' }}>
                 <iframe
                   key={activeNotePath}
                   ref={excalidrawIframeRef}
@@ -10572,7 +10572,7 @@ export default function NotesView({
               </div>
               <button
                 type="button"
-                style={{ background: 'rgba(16, 185, 129, 0.15)', border: '1px solid rgba(16, 185, 129, 0.25)', borderRadius: '4px', color: '#10b981', padding: '2px 8px', fontSize: '10px', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '6px' }}
+                style={{ background: 'rgba(var(--success-rgb), 0.15)', border: '1px solid rgba(var(--success-rgb), 0.25)', borderRadius: '4px', color: 'var(--success-color)', padding: '2px 8px', fontSize: '10px', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '6px' }}
                 onClick={() => {
                   const arr = [...lines];
                   arr.splice(tableEnd + 1, 0, mdTableRowText(headerCells.map(() => '')));
@@ -10636,7 +10636,7 @@ export default function NotesView({
           key={idx} 
           id={`editor-line-${idx}`} 
           className="editor-grid-tag-line" 
-          style={{ fontSize: '10px', color: 'var(--text-muted)', opacity: 0.3, padding: '2px 6px', border: '1px dashed rgba(255,255,255,0.05)', borderRadius: '4px', margin: '4px 0', width: '100%', cursor: 'pointer', userSelect: 'none' }} 
+          style={{ fontSize: '10px', color: 'var(--text-muted)', opacity: 0.3, padding: '2px 6px', border: '1px dashed rgba(var(--ov-rgb), 0.05)', borderRadius: '4px', margin: '4px 0', width: '100%', cursor: 'pointer', userSelect: 'none' }} 
           onClick={(e) => handleLineClick(idx, e)}
         >
           ░ {isRowTag ? 'Kolon Grubu Başlangıcı' : isColTag ? 'Yeni Sütun Kolonu' : 'Kolon Grubu Sonu'} ({lineText})
@@ -10728,7 +10728,7 @@ export default function NotesView({
                             <div className="preview-custom-checkbox" style={{
                               backgroundColor: isChecked ? 'var(--success-color)' : 'transparent',
                               borderColor: isChecked ? 'var(--success-color)' : 'var(--text-muted)',
-                              boxShadow: isChecked ? '0 0 8px rgba(16, 185, 129, 0.3)' : 'none'
+                              boxShadow: isChecked ? '0 0 8px rgba(var(--success-rgb), 0.3)' : 'none'
                             }}>
                               {isChecked && <div className="preview-custom-checkbox::after" style={{ opacity: 1 }} />}
                             </div>
@@ -11315,7 +11315,7 @@ export default function NotesView({
                                 style={isInCodeBlock ? {
                                   fontFamily: 'Consolas, Monaco, "Courier New", Courier, monospace',
                                   fontSize: '13px',
-                                  color: '#f4f4f5',
+                                  color: 'var(--text-primary)',
                                   lineHeight: '1.6'
                                 } : undefined}
                               />
@@ -11332,10 +11332,10 @@ export default function NotesView({
                                     top: '100%',
                                     left: 0,
                                     zIndex: 1000,
-                                    background: '#1c1c24',
-                                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                                    background: 'var(--surface-input)',
+                                    border: '1px solid rgba(var(--ov-rgb), 0.08)',
                                     borderRadius: '8px',
-                                    boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5)',
+                                    boxShadow: '0 10px 25px -5px rgba(var(--sh-rgb), 0.5), 0 8px 10px -6px rgba(var(--sh-rgb), 0.5)',
                                     width: '260px',
                                     maxHeight: '260px',
                                     overflowY: 'auto',
@@ -11369,8 +11369,8 @@ export default function NotesView({
                                             padding: '8px 10px',
                                             border: 'none',
                                             borderRadius: '6px',
-                                            background: isActive ? 'rgba(99, 102, 241, 0.15)' : 'transparent',
-                                            color: isActive ? 'var(--accent-color, #818cf8)' : 'var(--text-primary, #e2e8f0)',
+                                            background: isActive ? 'rgba(var(--accent-rgb), 0.15)' : 'transparent',
+                                            color: isActive ? 'var(--accent-color, var(--accent-soft))' : 'var(--text-primary, var(--text-strong-2))',
                                             cursor: 'pointer',
                                             textAlign: 'left',
                                             width: '100%',
@@ -11384,14 +11384,14 @@ export default function NotesView({
                                             width: '24px',
                                             height: '24px',
                                             borderRadius: '4px',
-                                            background: isActive ? 'rgba(99, 102, 241, 0.2)' : 'rgba(255, 255, 255, 0.04)',
-                                            color: isActive ? 'var(--accent-color, #818cf8)' : 'var(--text-secondary, #94a3b8)'
+                                            background: isActive ? 'rgba(var(--accent-rgb), 0.2)' : 'rgba(var(--ov-rgb), 0.04)',
+                                            color: isActive ? 'var(--accent-color, var(--accent-soft))' : 'var(--text-secondary, var(--text-soft))'
                                           }}>
                                             <Icon size={14} />
                                           </div>
                                           <div style={{ display: 'flex', flexDirection: 'column' }}>
                                             <span style={{ fontSize: '12px', fontWeight: '500' }}>{opt.label}</span>
-                                            <span style={{ fontSize: '9.5px', color: '#64748b', marginTop: '1px' }}>{opt.desc}</span>
+                                            <span style={{ fontSize: '9.5px', color: 'var(--text-dim)', marginTop: '1px' }}>{opt.desc}</span>
                                           </div>
                                         </button>
                                       );
@@ -11410,7 +11410,7 @@ export default function NotesView({
                                 padding: 0,
                                 fontFamily: 'Consolas, Monaco, "Courier New", Courier, monospace',
                                 fontSize: '13px',
-                                color: '#a1a1aa',
+                                color: 'var(--text-secondary)',
                                 lineHeight: '1.6'
                               } : { cursor: 'text', margin: 0, padding: 0 }}
                             >
@@ -11551,13 +11551,13 @@ export default function NotesView({
                   display: 'flex',
                   flexDirection: 'column',
                   padding: '14px 16px',
-                  background: 'rgba(15, 23, 42, 0.99)',
-                  boxShadow: '0 -6px 20px rgba(0,0,0,0.35)',
-                  borderTop: '1px solid rgba(255, 255, 255, 0.1)',
-                  color: '#fff'
+                  background: 'rgba(var(--ink-rgb), 0.99)',
+                  boxShadow: '0 -6px 20px rgba(var(--sh-rgb), 0.35)',
+                  borderTop: '1px solid rgba(var(--ov-rgb), 0.1)',
+                  color: 'var(--text-strong)'
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '10px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', borderBottom: '1px solid rgba(var(--ov-rgb), 0.08)', paddingBottom: '10px' }}>
                   <h3 style={{ margin: 0, fontSize: '14px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <span style={{ fontSize: '16px' }}>🤓</span> AI Öğretmen
                     <span style={{ fontSize: '11px', fontWeight: 500, color: 'var(--text-muted)' }}>
@@ -11569,7 +11569,7 @@ export default function NotesView({
                     <button
                       onClick={() => setIsAITeacherAutoScroll(v => !v)}
                       title={isAITeacherAutoScroll ? 'Otomatik kaydırma açık — kapatmak için tıkla' : 'Otomatik kaydırma kapalı — açmak için tıkla'}
-                      style={{ background: isAITeacherAutoScroll ? 'rgba(99,102,241,0.15)' : 'transparent', border: `1px solid ${isAITeacherAutoScroll ? 'rgba(99,102,241,0.4)' : 'rgba(255,255,255,0.15)'}`, borderRadius: '6px', color: isAITeacherAutoScroll ? '#a5b4fc' : 'var(--text-muted)', cursor: 'pointer', fontSize: '11px', padding: '3px 7px', display: 'flex', alignItems: 'center', gap: '4px' }}
+                      style={{ background: isAITeacherAutoScroll ? 'rgba(var(--accent-rgb), 0.15)' : 'transparent', border: `1px solid ${isAITeacherAutoScroll ? 'rgba(99,102,241,0.4)' : 'rgba(255,255,255,0.15)'}`, borderRadius: '6px', color: isAITeacherAutoScroll ? 'var(--accent-softer)' : 'var(--text-muted)', cursor: 'pointer', fontSize: '11px', padding: '3px 7px', display: 'flex', alignItems: 'center', gap: '4px' }}
                     >
                       {isAITeacherAutoScroll ? '🔽 Oto-kaydır' : '⏸️ Sabit'}
                     </button>
@@ -11578,7 +11578,7 @@ export default function NotesView({
                 </div>
 
                 {(isAITeacherSynthesizing || isAITeacherSpeaking) && (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '7px 10px', marginBottom: '10px', background: 'rgba(99,102,241,0.1)', border: '1px solid rgba(99,102,241,0.25)', borderRadius: '6px', fontSize: '12px', color: '#a5b4fc' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '7px 10px', marginBottom: '10px', background: 'rgba(var(--accent-rgb), 0.1)', border: '1px solid rgba(var(--accent-rgb), 0.25)', borderRadius: '6px', fontSize: '12px', color: 'var(--accent-softer)' }}>
                     {isAITeacherSynthesizing ? (
                       <span>🔊 Ses hazırlanıyor...</span>
                     ) : (
@@ -11588,7 +11588,7 @@ export default function NotesView({
                           type="button"
                           onClick={handleToggleAITeacherAudioPause}
                           title={isAITeacherAudioPaused ? 'Devam ettir' : 'Duraklat'}
-                          style={{ background: 'rgba(255,255,255,0.08)', border: 'none', borderRadius: '4px', color: '#fff', cursor: 'pointer', fontSize: '12px', padding: '3px 8px' }}
+                          style={{ background: 'rgba(var(--ov-rgb), 0.08)', border: 'none', borderRadius: '4px', color: 'var(--text-strong)', cursor: 'pointer', fontSize: '12px', padding: '3px 8px' }}
                         >
                           {isAITeacherAudioPaused ? '▶️' : '⏸️'}
                         </button>
@@ -11596,7 +11596,7 @@ export default function NotesView({
                           type="button"
                           onClick={handleRestartAITeacherAudio}
                           title="Baştan dinle"
-                          style={{ background: 'rgba(255,255,255,0.08)', border: 'none', borderRadius: '4px', color: '#fff', cursor: 'pointer', fontSize: '12px', padding: '3px 8px' }}
+                          style={{ background: 'rgba(var(--ov-rgb), 0.08)', border: 'none', borderRadius: '4px', color: 'var(--text-strong)', cursor: 'pointer', fontSize: '12px', padding: '3px 8px' }}
                         >
                           ⏮️
                         </button>
@@ -11606,7 +11606,7 @@ export default function NotesView({
                 )}
 
                 {aiTeacherError && (
-                  <div style={{ padding: '8px 10px', marginBottom: '10px', background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.2)', borderRadius: '6px', color: '#ef4444', fontSize: '12px' }}>
+                  <div style={{ padding: '8px 10px', marginBottom: '10px', background: 'rgba(var(--danger-rgb), 0.1)', border: '1px solid rgba(var(--danger-rgb), 0.2)', borderRadius: '6px', color: 'var(--danger-color)', fontSize: '12px' }}>
                     {aiTeacherError}
                   </div>
                 )}
@@ -11627,7 +11627,7 @@ export default function NotesView({
                           }}
                           placeholder="Cevabını yaz..."
                           rows={2}
-                          style={{ width: '100%', padding: '8px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(0,0,0,0.2)', color: '#fff', fontSize: '12.5px', resize: 'vertical' }}
+                          style={{ width: '100%', padding: '8px', borderRadius: '6px', border: '1px solid rgba(var(--ov-rgb), 0.1)', background: 'rgba(var(--sh-rgb), 0.2)', color: 'var(--text-strong)', fontSize: '12.5px', resize: 'vertical' }}
                         />
                       </div>
                     ))}
@@ -11641,7 +11641,7 @@ export default function NotesView({
                 ) : (
                   <>
                     {(isAITeacherRecording || isAITeacherTranscribing) && (
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '7px 10px', marginBottom: '8px', background: isAITeacherRecording ? 'rgba(239,68,68,0.12)' : 'rgba(99,102,241,0.12)', border: `1px solid ${isAITeacherRecording ? 'rgba(239,68,68,0.3)' : 'rgba(99,102,241,0.3)'}`, borderRadius: '6px', fontSize: '12px', color: isAITeacherRecording ? '#f87171' : '#a5b4fc' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '7px 10px', marginBottom: '8px', background: isAITeacherRecording ? 'rgba(var(--danger-rgb), 0.12)' : 'rgba(var(--accent-rgb), 0.12)', border: `1px solid ${isAITeacherRecording ? 'rgba(239,68,68,0.3)' : 'rgba(99,102,241,0.3)'}`, borderRadius: '6px', fontSize: '12px', color: isAITeacherRecording ? 'var(--danger-soft)' : 'var(--accent-softer)' }}>
                         {isAITeacherRecording ? '🔴 Dinliyor... (bırakınca gönderilir)' : '⏳ Ses deşifre ediliyor...'}
                       </div>
                     )}
@@ -11653,7 +11653,7 @@ export default function NotesView({
                         onKeyDown={(e) => { if (e.key === 'Enter' && !isAITeacherBusy) handleAskAITeacher(); }}
                         placeholder="Anlamadığın bir yeri sor..."
                         disabled={isAITeacherBusy}
-                        style={{ flex: 1, padding: '9px 10px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(0,0,0,0.2)', color: '#fff', fontSize: '13px' }}
+                        style={{ flex: 1, padding: '9px 10px', borderRadius: '8px', border: '1px solid rgba(var(--ov-rgb), 0.1)', background: 'rgba(var(--sh-rgb), 0.2)', color: 'var(--text-strong)', fontSize: '13px' }}
                       />
                       <button
                         type="button"
@@ -11667,8 +11667,8 @@ export default function NotesView({
                         title="Basılı tut, soruyu söyle, bırak"
                         style={{
                           width: '38px', flexShrink: 0, borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                          background: isAITeacherRecording ? 'rgba(239,68,68,0.2)' : undefined,
-                          borderColor: isAITeacherRecording ? '#ef4444' : undefined
+                          background: isAITeacherRecording ? 'rgba(var(--danger-rgb), 0.2)' : undefined,
+                          borderColor: isAITeacherRecording ? 'var(--danger-color)' : undefined
                         }}
                       >
                         🎤
@@ -11695,25 +11695,25 @@ export default function NotesView({
                     </label>
 
                     {isAITeacherScheduleOpen ? (
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '10px', background: 'rgba(255,255,255,0.03)', borderRadius: '8px', marginBottom: '8px' }}>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '10px', background: 'rgba(var(--ov-rgb), 0.03)', borderRadius: '8px', marginBottom: '8px' }}>
                         <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>Müsaitliğin ne zaman?</div>
                         <div style={{ display: 'flex', gap: '6px' }}>
                           <input
                             type="date"
                             value={aiTeacherScheduleDate}
                             onChange={(e) => setAITeacherScheduleDate(e.target.value)}
-                            style={{ flex: 1, padding: '7px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(0,0,0,0.2)', color: '#fff', fontSize: '12px' }}
+                            style={{ flex: 1, padding: '7px', borderRadius: '6px', border: '1px solid rgba(var(--ov-rgb), 0.1)', background: 'rgba(var(--sh-rgb), 0.2)', color: 'var(--text-strong)', fontSize: '12px' }}
                           />
                           <input
                             type="time"
                             value={aiTeacherScheduleTime}
                             onChange={(e) => setAITeacherScheduleTime(e.target.value)}
-                            style={{ flex: 1, padding: '7px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(0,0,0,0.2)', color: '#fff', fontSize: '12px' }}
+                            style={{ flex: 1, padding: '7px', borderRadius: '6px', border: '1px solid rgba(var(--ov-rgb), 0.1)', background: 'rgba(var(--sh-rgb), 0.2)', color: 'var(--text-strong)', fontSize: '12px' }}
                           />
                           <select
                             value={aiTeacherScheduleDuration}
                             onChange={(e) => setAITeacherScheduleDuration(Number(e.target.value))}
-                            style={{ padding: '7px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(0,0,0,0.2)', color: '#fff', fontSize: '12px' }}
+                            style={{ padding: '7px', borderRadius: '6px', border: '1px solid rgba(var(--ov-rgb), 0.1)', background: 'rgba(var(--sh-rgb), 0.2)', color: 'var(--text-strong)', fontSize: '12px' }}
                           >
                             <option value={30}>30 dk</option>
                             <option value={45}>45 dk</option>
@@ -11727,7 +11727,7 @@ export default function NotesView({
                         </div>
                       </div>
                     ) : aiTeacherScheduleDone ? (
-                      <div style={{ padding: '8px 10px', marginBottom: '8px', background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.25)', borderRadius: '6px', color: '#34d399', fontSize: '12px' }}>
+                      <div style={{ padding: '8px 10px', marginBottom: '8px', background: 'rgba(var(--success-rgb), 0.1)', border: '1px solid rgba(var(--success-rgb), 0.25)', borderRadius: '6px', color: 'var(--success-soft)', fontSize: '12px' }}>
                         ✅ Çalışma görevi Takvim'e eklendi.
                       </div>
                     ) : null}
@@ -11825,8 +11825,8 @@ export default function NotesView({
 
         return (
           <div className="modal-overlay active" onClick={() => setIsReceiptModalOpen(false)}>
-            <div className="modal-container" onClick={(e) => e.stopPropagation()} style={{ width: '400px', padding: '20px', background: 'rgba(15, 23, 42, 0.95)', backdropFilter: 'blur(16px)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '12px', color: '#fff' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '10px' }}>
+            <div className="modal-container" onClick={(e) => e.stopPropagation()} style={{ width: '400px', padding: '20px', background: 'rgba(var(--ink-rgb), 0.95)', backdropFilter: 'blur(16px)', border: '1px solid rgba(var(--ov-rgb), 0.08)', borderRadius: '12px', color: 'var(--text-strong)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: '1px solid rgba(var(--ov-rgb), 0.08)', paddingBottom: '10px' }}>
                 <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <span>🧾</span> Fiş Oluştur (Harcama Kaydı)
                 </h3>
@@ -11834,7 +11834,7 @@ export default function NotesView({
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                <div style={{ fontSize: '11px', color: 'var(--text-muted)', background: 'rgba(255,255,255,0.02)', padding: '8px', borderRadius: '4px' }}>
+                <div style={{ fontSize: '11px', color: 'var(--text-muted)', background: 'rgba(var(--ov-rgb), 0.02)', padding: '8px', borderRadius: '4px' }}>
                   <strong>Seçili Ürünler:</strong> {checkedItems.map(i => i.text).join(', ')}
                 </div>
 
@@ -11845,7 +11845,7 @@ export default function NotesView({
                     placeholder="Bim, Migros, Bakkal vb."
                     value={receiptLocation}
                     onChange={(e) => setReceiptLocation(e.target.value)}
-                    style={{ width: '100%', padding: '6px 10px', fontSize: '12px', background: '#1c1c24', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '4px', color: '#fff' }}
+                    style={{ width: '100%', padding: '6px 10px', fontSize: '12px', background: 'var(--surface-input)', border: '1px solid rgba(var(--ov-rgb), 0.1)', borderRadius: '4px', color: 'var(--text-strong)' }}
                   />
                 </div>
 
@@ -11856,7 +11856,7 @@ export default function NotesView({
                     placeholder="Örnek: 150"
                     value={receiptAmount}
                     onChange={(e) => setReceiptAmount(e.target.value)}
-                    style={{ width: '100%', padding: '6px 10px', fontSize: '12px', background: '#1c1c24', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '4px', color: '#fff' }}
+                    style={{ width: '100%', padding: '6px 10px', fontSize: '12px', background: 'var(--surface-input)', border: '1px solid rgba(var(--ov-rgb), 0.1)', borderRadius: '4px', color: 'var(--text-strong)' }}
                   />
                 </div>
 
@@ -11866,7 +11866,7 @@ export default function NotesView({
                   <select
                     value={receiptInstallment}
                     onChange={(e) => setReceiptInstallment(e.target.value)}
-                    style={{ width: '100%', padding: '6px 10px', fontSize: '12px', background: '#1c1c24', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '4px', color: '#fff' }}
+                    style={{ width: '100%', padding: '6px 10px', fontSize: '12px', background: 'var(--surface-input)', border: '1px solid rgba(var(--ov-rgb), 0.1)', borderRadius: '4px', color: 'var(--text-strong)' }}
                   >
                     <option value="1">Tek Çekim</option>
                     <option value="2">2 Taksit</option>
@@ -11878,18 +11878,18 @@ export default function NotesView({
                   </select>
                 </div>
 
-                <div style={{ borderTop: '1px solid rgba(255,255,255,0.05)', paddingTop: '8px', marginTop: '4px' }}>
+                <div style={{ borderTop: '1px solid rgba(var(--ov-rgb), 0.05)', paddingTop: '8px', marginTop: '4px' }}>
                   <label style={{ display: 'block', fontSize: '11px', marginBottom: '8px', color: 'var(--text-secondary)', fontWeight: 'bold' }}>Ürün Bazlı Fiyatlar (Opsiyonel)</label>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', maxHeight: '120px', overflowY: 'auto', paddingRight: '4px' }}>
                     {checkedItems.map(item => (
                       <div key={item.originalIndex} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                        <span style={{ fontSize: '11px', color: '#fff', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', flex: 1 }}>{item.text}</span>
+                        <span style={{ fontSize: '11px', color: 'var(--text-strong)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', flex: 1 }}>{item.text}</span>
                         <input 
                           type="number" 
                           placeholder="Fiyat"
                           value={receiptItemPrices[item.originalIndex] || ''}
                           onChange={(e) => setReceiptItemPrices(prev => ({ ...prev, [item.originalIndex]: e.target.value }))}
-                          style={{ width: '70px', padding: '4px 6px', fontSize: '11px', background: '#1c1c24', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '4px', color: '#fff' }}
+                          style={{ width: '70px', padding: '4px 6px', fontSize: '11px', background: 'var(--surface-input)', border: '1px solid rgba(var(--ov-rgb), 0.08)', borderRadius: '4px', color: 'var(--text-strong)' }}
                         />
                       </div>
                     ))}
@@ -11902,10 +11902,10 @@ export default function NotesView({
                     marginTop: '8px',
                     width: '100%',
                     padding: '8px',
-                    background: '#10b981',
+                    background: 'var(--success-color)',
                     border: 'none',
                     borderRadius: '4px',
-                    color: '#fff',
+                    color: 'var(--on-accent)',
                     fontWeight: 'bold',
                     fontSize: '12px',
                     cursor: 'pointer'
@@ -11962,16 +11962,16 @@ export default function NotesView({
               width: '420px',
               maxWidth: '95%',
               padding: '20px',
-              background: 'rgba(15, 23, 42, 0.95)',
+              background: 'rgba(var(--ink-rgb), 0.95)',
               backdropFilter: 'blur(16px)',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
+              border: '1px solid rgba(var(--ov-rgb), 0.08)',
               borderRadius: '12px',
-              color: '#fff'
+              color: 'var(--text-strong)'
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '10px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: '1px solid rgba(var(--ov-rgb), 0.08)', paddingBottom: '10px' }}>
               <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <Sparkles size={15} style={{ color: '#c084fc' }} /> Not Özeti
+                <Sparkles size={15} style={{ color: 'var(--purple-soft)' }} /> Not Özeti
               </h3>
               <button onClick={() => { setNoteSummaryResult(null); setNoteSummaryError(null); }} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '16px' }}>✕</button>
             </div>
@@ -11981,7 +11981,7 @@ export default function NotesView({
             )}
 
             {noteSummaryError && (
-              <div style={{ padding: '10px', background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.2)', borderRadius: '6px', color: '#ef4444', fontSize: '12px' }}>
+              <div style={{ padding: '10px', background: 'rgba(var(--danger-rgb), 0.1)', border: '1px solid rgba(var(--danger-rgb), 0.2)', borderRadius: '6px', color: 'var(--danger-color)', fontSize: '12px' }}>
                 {noteSummaryError}
               </div>
             )}
@@ -12013,8 +12013,8 @@ export default function NotesView({
                             style={{
                               padding: '4px 10px', borderRadius: '6px', fontSize: '11.5px', cursor: 'pointer',
                               border: `1px solid ${isSelected ? 'var(--accent-color, #818cf8)' : 'rgba(255,255,255,0.1)'}`,
-                              background: isSelected ? 'rgba(99, 102, 241, 0.15)' : 'transparent',
-                              color: isSelected ? 'var(--accent-color, #818cf8)' : 'var(--text-secondary)'
+                              background: isSelected ? 'rgba(var(--accent-rgb), 0.15)' : 'transparent',
+                              color: isSelected ? 'var(--accent-color, var(--accent-soft))' : 'var(--text-secondary)'
                             }}
                           >
                             #{tag}
@@ -12048,17 +12048,17 @@ export default function NotesView({
               maxWidth: '95%',
               maxHeight: '80vh',
               padding: '20px',
-              background: 'rgba(15, 23, 42, 0.95)',
+              background: 'rgba(var(--ink-rgb), 0.95)',
               backdropFilter: 'blur(16px)',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
+              border: '1px solid rgba(var(--ov-rgb), 0.08)',
               borderRadius: '12px',
-              color: '#fff',
+              color: 'var(--text-strong)',
               display: 'flex',
               flexDirection: 'column',
               gap: '14px'
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '10px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(var(--ov-rgb), 0.08)', paddingBottom: '10px' }}>
               <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--accent)' }}>
                 <History size={16} /> Sürüm Geçmişi
               </h3>
@@ -12075,7 +12075,7 @@ export default function NotesView({
             ) : (
               <div style={{ display: 'flex', gap: '12px', minHeight: '300px', maxHeight: '55vh' }}>
                 {/* Sol: Sürüm Listesi */}
-                <div style={{ width: '200px', flexShrink: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '4px', borderRight: '1px solid rgba(255,255,255,0.06)', paddingRight: '10px' }}>
+                <div style={{ width: '200px', flexShrink: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '4px', borderRight: '1px solid rgba(var(--ov-rgb), 0.06)', paddingRight: '10px' }}>
                   {versionHistory.map((v, idx) => {
                     const isSelected = previewVersion?.timestamp === v.timestamp;
                     return (
@@ -12087,7 +12087,7 @@ export default function NotesView({
                           borderRadius: '6px',
                           cursor: 'pointer',
                           fontSize: '11.5px',
-                          background: isSelected ? 'rgba(99,102,241,0.18)' : 'rgba(255,255,255,0.02)',
+                          background: isSelected ? 'rgba(var(--accent-rgb), 0.18)' : 'rgba(var(--ov-rgb), 0.02)',
                           border: isSelected ? '1px solid var(--accent)' : '1px solid transparent',
                           transition: 'background 0.15s'
                         }}
@@ -12111,7 +12111,7 @@ export default function NotesView({
                       <div style={{
                         flex: 1,
                         overflowY: 'auto',
-                        background: 'rgba(0,0,0,0.2)',
+                        background: 'rgba(var(--sh-rgb), 0.2)',
                         borderRadius: '8px',
                         padding: '12px',
                         fontSize: '12px',
@@ -12160,8 +12160,8 @@ export default function NotesView({
       {/* Dynamic Block Transclusion / Embedding Picker Modal */}
       {isTransclusionModalOpen && (
         <div className="modal-overlay active" onClick={() => setIsTransclusionModalOpen(false)}>
-          <div className="modal-container" onClick={(e) => e.stopPropagation()} style={{ width: '500px', maxWidth: '95%', padding: '20px', background: 'rgba(15, 23, 42, 0.95)', backdropFilter: 'blur(16px)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '12px', color: '#fff', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '10px' }}>
+          <div className="modal-container" onClick={(e) => e.stopPropagation()} style={{ width: '500px', maxWidth: '95%', padding: '20px', background: 'rgba(var(--ink-rgb), 0.95)', backdropFilter: 'blur(16px)', border: '1px solid rgba(var(--ov-rgb), 0.08)', borderRadius: '12px', color: 'var(--text-strong)', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(var(--ov-rgb), 0.08)', paddingBottom: '10px' }}>
               <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--accent)' }}>
                 <span>🔗</span> Gömülü Blok Oluşturucu (Block Transclusion)
               </h3>
@@ -12181,15 +12181,15 @@ export default function NotesView({
                     width: '100%',
                     padding: '8px 12px',
                     borderRadius: '6px',
-                    border: '1px solid rgba(255,255,255,0.1)',
-                    background: 'rgba(0,0,0,0.2)',
-                    color: '#fff',
+                    border: '1px solid rgba(var(--ov-rgb), 0.1)',
+                    background: 'rgba(var(--sh-rgb), 0.2)',
+                    color: 'var(--text-strong)',
                     outline: 'none',
                     fontSize: '13px'
                   }}
                   autoFocus
                 />
-                <div style={{ maxHeight: '200px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '4px', background: 'rgba(0,0,0,0.15)', borderRadius: '6px', padding: '6px' }}>
+                <div style={{ maxHeight: '200px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '4px', background: 'rgba(var(--sh-rgb), 0.15)', borderRadius: '6px', padding: '6px' }}>
                   {notes
                     .filter(n => n.name.toLowerCase().includes(transclusionSearch.toLowerCase()))
                     .slice(0, 10)
@@ -12202,11 +12202,11 @@ export default function NotesView({
                           borderRadius: '4px',
                           cursor: 'pointer',
                           fontSize: '12.5px',
-                          background: 'rgba(255,255,255,0.02)',
+                          background: 'rgba(var(--ov-rgb), 0.02)',
                           transition: 'background 0.2s'
                         }}
-                        onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(99,102,241,0.15)'}
-                        onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.02)'}
+                        onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(var(--accent-rgb), 0.15)'}
+                        onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(var(--ov-rgb), 0.02)'}
                       >
                         📄 {note.name}
                       </div>
@@ -12219,7 +12219,7 @@ export default function NotesView({
             ) : (
               // Step 2: Select Section
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'rgba(99,102,241,0.1)', padding: '8px 12px', borderRadius: '6px', fontSize: '12.5px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'rgba(var(--accent-rgb), 0.1)', padding: '8px 12px', borderRadius: '6px', fontSize: '12.5px' }}>
                   <span>📄</span>
                   <strong>Seçili Not:</strong> {selectedTransclusionNote.name}
                   <button 
@@ -12232,7 +12232,7 @@ export default function NotesView({
 
                 <label style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>2. Adım: Gömülecek Bölümü Seçin (Opsiyonel)</label>
                 
-                <div style={{ maxHeight: '200px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '4px', background: 'rgba(0,0,0,0.15)', borderRadius: '6px', padding: '6px' }}>
+                <div style={{ maxHeight: '200px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '4px', background: 'rgba(var(--sh-rgb), 0.15)', borderRadius: '6px', padding: '6px' }}>
                   {/* Option 1: Embed Whole Note */}
                   <div 
                     onClick={() => {
@@ -12246,13 +12246,13 @@ export default function NotesView({
                       borderRadius: '4px',
                       cursor: 'pointer',
                       fontSize: '12.5px',
-                      background: 'rgba(255,255,255,0.04)',
+                      background: 'rgba(var(--ov-rgb), 0.04)',
                       fontWeight: 'bold',
                       color: 'var(--accent)',
                       transition: 'background 0.2s'
                     }}
-                    onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(99,102,241,0.2)'}
-                    onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.04)'}
+                    onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(var(--accent-rgb), 0.2)'}
+                    onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(var(--ov-rgb), 0.04)'}
                   >
                     🔗 Notun Tamamını Göm (Tüm İçerik)
                   </div>
@@ -12292,11 +12292,11 @@ export default function NotesView({
                           borderRadius: '4px',
                           cursor: 'pointer',
                           fontSize: '12.5px',
-                          background: 'rgba(255,255,255,0.02)',
+                          background: 'rgba(var(--ov-rgb), 0.02)',
                           transition: 'background 0.2s'
                         }}
-                        onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(99,102,241,0.15)'}
-                        onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.02)'}
+                        onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(var(--accent-rgb), 0.15)'}
+                        onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(var(--ov-rgb), 0.02)'}
                       >
                         {'#'.repeat(h.level)} {h.text}
                       </div>
@@ -12329,9 +12329,9 @@ export default function NotesView({
             zIndex: 10000,
             padding: '10px 18px',
             borderRadius: '10px',
-            background: 'rgba(15, 23, 42, 0.85)',
+            background: 'rgba(var(--ink-rgb), 0.85)',
             backdropFilter: 'blur(8px)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
+            border: '1px solid rgba(var(--ov-rgb), 0.1)',
             boxShadow: comboCount > 25 
               ? '0 0 20px rgba(244, 63, 94, 0.3), 0 0 4px rgba(244, 63, 94, 0.2)' 
               : '0 0 15px rgba(99, 102, 241, 0.2)',
@@ -12339,21 +12339,21 @@ export default function NotesView({
             flexDirection: 'column',
             alignItems: 'center',
             gap: '4px',
-            color: '#fff',
+            color: 'var(--text-strong)',
             fontFamily: 'monospace',
             pointerEvents: 'none',
             transition: 'all 0.3s ease',
             transform: `scale(${1 + Math.min(0.2, comboCount / 100)})`
           }}
         >
-          <span style={{ fontSize: '10px', fontWeight: 'bold', color: '#a5b4fc', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+          <span style={{ fontSize: '10px', fontWeight: 'bold', color: 'var(--accent-softer)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
             {comboCount > 25 ? '⚡ FLOW STATE ⚡' : '🔥 COMBO 🔥'}
           </span>
-          <span style={{ fontSize: '24px', fontWeight: '900', color: comboCount > 25 ? '#f43f5e' : '#818cf8', textShadow: '0 0 10px currentColor' }}>
+          <span style={{ fontSize: '24px', fontWeight: '900', color: comboCount > 25 ? 'var(--rose)' : 'var(--accent-soft)', textShadow: '0 0 10px currentColor' }}>
             x{comboCount}
           </span>
           {currentWpm > 0 && (
-            <span style={{ fontSize: '10px', color: '#94a3b8', marginTop: '2px', fontWeight: 'bold' }}>
+            <span style={{ fontSize: '10px', color: 'var(--text-soft)', marginTop: '2px', fontWeight: 'bold' }}>
               {currentWpm} WPM
             </span>
           )}
@@ -12378,10 +12378,10 @@ export default function NotesView({
             overflowY: 'auto',
             overscrollBehavior: 'contain',
             zIndex: 10001,
-            background: 'rgba(20, 20, 25, 0.97)',
+            background: 'rgba(var(--surface-deep-rgb), 0.97)',
             border: '1px solid var(--border-color)',
             borderRadius: '10px',
-            boxShadow: '0 12px 40px rgba(0, 0, 0, 0.55)',
+            boxShadow: '0 12px 40px rgba(var(--sh-rgb), 0.55)',
             backdropFilter: 'blur(14px)',
             padding: '12px 14px',
             animation: 'fadeIn 0.15s ease'

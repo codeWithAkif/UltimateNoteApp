@@ -289,8 +289,8 @@ export default function ShoppingView({ fileContents, onSaveNote, onOpenNote, pin
     const price = pr.offers[0]?.price;
     if (!price) return null;
     const tr = trendOf(histRef.current, pr.id, price, dayOf(new Date()));
-    if (tr.lowest) return <span style={{ fontSize: '11.5px', color: '#22c55e', fontWeight: 700 }}>30 günün en düşük fiyatı</span>;
-    if (tr.pct !== undefined && Math.abs(tr.pct) >= 2) return <span style={{ fontSize: '11.5px', color: tr.pct < 0 ? '#22c55e' : '#ef4444' }}>{tr.pct < 0 ? '↓' : '↑'} %{Math.abs(tr.pct).toLocaleString('tr-TR')} ({tr.prevDate} → bugün)</span>;
+    if (tr.lowest) return <span style={{ fontSize: '11.5px', color: 'var(--green)', fontWeight: 700 }}>30 günün en düşük fiyatı</span>;
+    if (tr.pct !== undefined && Math.abs(tr.pct) >= 2) return <span style={{ fontSize: '11.5px', color: tr.pct < 0 ? 'var(--green)' : 'var(--danger-color)' }}>{tr.pct < 0 ? '↓' : '↑'} %{Math.abs(tr.pct).toLocaleString('tr-TR')} ({tr.prevDate} → bugün)</span>;
     return null;
   };
 
@@ -506,7 +506,7 @@ export default function ShoppingView({ fileContents, onSaveNote, onOpenNote, pin
       <div key={k} style={{ borderTop: '1px solid var(--border-color)', padding: '6px 0' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <button type="button" onClick={() => toggle(it)} aria-label={it.done ? 'Alındı işaretini kaldır' : 'Alındı olarak işaretle'}
-            style={{ width: '22px', height: '22px', borderRadius: '50%', border: '1.5px solid var(--border-color)', background: it.done ? '#22c55e' : 'transparent', cursor: 'pointer', display: 'grid', placeItems: 'center', flexShrink: 0, padding: 0 }}>
+            style={{ width: '22px', height: '22px', borderRadius: '50%', border: '1.5px solid var(--border-color)', background: it.done ? 'var(--green)' : 'transparent', cursor: 'pointer', display: 'grid', placeItems: 'center', flexShrink: 0, padding: 0 }}>
             {it.done && <Check size={12} color="#fff" />}
           </button>
           <span style={{ flex: 1, fontSize: '13px', textDecoration: it.done ? 'line-through' : 'none', color: it.done ? 'var(--text-muted)' : 'var(--text-primary)', overflowWrap: 'anywhere' }}>{it.text}{it.detail.length > 0 && <span style={muted}> · {it.detail.map(d => d.trim()).join(' ')}</span>}</span>
@@ -520,10 +520,10 @@ export default function ShoppingView({ fileContents, onSaveNote, onOpenNote, pin
                 <button type="button" onClick={() => openPicker(it)} title="Ürünü değiştir" style={btnSm}>{u.title}</button>
                 {pref?.marka && <span style={muted}>tercih: {pref.marka}</span>}
                 {pref && <label style={{ ...muted, display: 'inline-flex', alignItems: 'center', gap: '4px' }} title="Fiyat bu tutarın altına inince haber verilir">hedef ₺<input key={pref.key + (pref.hedef ?? '')} defaultValue={pref.hedef ?? ''} inputMode="decimal" aria-label={`${it.text} hedef fiyat`} onBlur={(e) => { if (e.target.value !== String(pref.hedef ?? '')) saveHedef(pref.key, e.target.value); }} onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }} style={{ ...field, width: '64px', padding: '2px 5px', fontSize: '11.5px' }} /></label>}
-                {pr && <span style={muted}>en ucuz: <b style={{ color: '#22c55e' }}>{marketLabel(pr.offers[0].market)} {tl(pr.offers[0].price)}</b>{pr.offers[1] ? ` · ${marketLabel(pr.offers[1].market)} ${tl(pr.offers[1].price)}` : ''}</span>}
+                {pr && <span style={muted}>en ucuz: <b style={{ color: 'var(--green)' }}>{marketLabel(pr.offers[0].market)} {tl(pr.offers[0].price)}</b>{pr.offers[1] ? ` · ${marketLabel(pr.offers[1].market)} ${tl(pr.offers[1].price)}` : ''}</span>}
               </>
             ) : <button type="button" onClick={() => openPicker(it)} style={{ ...btnSm }}><Search size={11} /> Ürün seç</button>}
-            {boy && <span style={{ color: '#ef4444', fontWeight: 700, fontSize: '11.5px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Ban size={11} /> Boykot listenizde: {boy.marka}</span>}
+            {boy && <span style={{ color: 'var(--danger-color)', fontWeight: 700, fontSize: '11.5px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Ban size={11} /> Boykot listenizde: {boy.marka}</span>}
             {boy && <button type="button" onClick={() => openPicker(it, true)} style={btnSm}>Alternatif</button>}
           </div>
         )}
@@ -540,12 +540,12 @@ export default function ShoppingView({ fileContents, onSaveNote, onOpenNote, pin
         )}
         {research[k] && !research[k].loading && (
           <div style={{ marginLeft: '30px', marginTop: '6px', background: 'var(--bg-tertiary)', borderRadius: '8px', padding: '8px 10px' }}>
-            {research[k].err && <div style={{ fontSize: '12px', color: '#f59e0b', overflowWrap: 'anywhere' }}>{research[k].err}</div>}
+            {research[k].err && <div style={{ fontSize: '12px', color: 'var(--warning-color)', overflowWrap: 'anywhere' }}>{research[k].err}</div>}
             {research[k].res && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
                 {research[k].res!.quotes.map((q, qi) => (
                   <div key={qi} style={{ fontSize: '12px', display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'baseline' }}>
-                    <b>{q.yer}</b><span style={{ color: /bulunamad/i.test(q.fiyat) ? 'var(--text-muted)' : '#22c55e', fontWeight: 700 }}>{q.fiyat}</span>
+                    <b>{q.yer}</b><span style={{ color: /bulunamad/i.test(q.fiyat) ? 'var(--text-muted)' : 'var(--green)', fontWeight: 700 }}>{q.fiyat}</span>
                     {q.not && <span style={muted}>{q.not}</span>}
                     {q.kaynak && <a href={q.kaynak} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-color)', fontSize: '11.5px' }}>{host(q.kaynak)} ↗</a>}
                   </div>
@@ -565,14 +565,14 @@ export default function ShoppingView({ fileContents, onSaveNote, onOpenNote, pin
               <button type="button" style={btnPrimary} disabled={picker.loading} onClick={() => void runSearch(it, picker.q, picker.alt)}>{picker.loading ? <RefreshCw size={13} className="animate-spin" /> : <Search size={13} />} Ara</button>
               <button type="button" style={btn} onClick={() => setPicker(null)} aria-label="Kapat"><X size={13} /></button>
             </div>
-            {picker.err && <div style={{ fontSize: '12px', color: '#f59e0b', marginTop: '6px' }}>{picker.err}</div>}
+            {picker.err && <div style={{ fontSize: '12px', color: 'var(--warning-color)', marginTop: '6px' }}>{picker.err}</div>}
             {!picker.searched && !picker.loading && !picker.err && <div style={{ ...muted, marginTop: '6px' }}>Adı düzenleyip "Ara"ya basın.</div>}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', marginTop: '6px', maxHeight: '260px', overflowY: 'auto' }}>
               {picker.results.map(p => {
                 const bm = matchBoycott(p, boycott);
                 return (
-                  <button key={p.id} type="button" onClick={() => choose(it, p)} style={{ textAlign: 'left', background: 'var(--bg-secondary)', border: '1px solid ' + (bm ? '#ef4444' : 'var(--border-color)'), borderRadius: '6px', padding: '6px 8px', cursor: 'pointer', color: 'inherit' }}>
-                    <div style={{ fontSize: '12.5px', fontWeight: 600 }}>{p.title}{p.size ? <span style={{ ...muted, fontWeight: 400 }}> · {p.size}</span> : null}{bm && <span style={{ color: '#ef4444', fontSize: '11px', marginLeft: '6px' }}>● boykot listenizde</span>}</div>
+                  <button key={p.id} type="button" onClick={() => choose(it, p)} style={{ textAlign: 'left', background: 'var(--bg-secondary)', border: '1px solid ' + (bm ? 'var(--danger-color)' : 'var(--border-color)'), borderRadius: '6px', padding: '6px 8px', cursor: 'pointer', color: 'inherit' }}>
+                    <div style={{ fontSize: '12.5px', fontWeight: 600 }}>{p.title}{p.size ? <span style={{ ...muted, fontWeight: 400 }}> · {p.size}</span> : null}{bm && <span style={{ color: 'var(--danger-color)', fontSize: '11px', marginLeft: '6px' }}>● boykot listenizde</span>}</div>
                     <div style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>{p.offers.map(o => `${marketLabel(o.market)} ${tl(o.price)}`).join(' · ')}</div>
                   </button>
                 );
@@ -596,7 +596,7 @@ export default function ShoppingView({ fileContents, onSaveNote, onOpenNote, pin
             <button type="button" style={tabBtn('tercih', 'Tercih & Boykot')} onClick={() => setTab('tercih')}>Tercih &amp; Boykot</button>
           </div>
         </div>
-        {msg && <div style={{ ...banner, marginTop: '10px', borderColor: '#22c55e' }}><span style={{ flex: 1 }}>{msg}</span><button type="button" style={btnSm} onClick={() => setMsg('')}><X size={11} /></button></div>}
+        {msg && <div style={{ ...banner, marginTop: '10px', borderColor: 'var(--green)' }}><span style={{ flex: 1 }}>{msg}</span><button type="button" style={btnSm} onClick={() => setMsg('')}><X size={11} /></button></div>}
 
         {/* ============ LİSTE ============ */}
         {tab === 'liste' && (
@@ -609,17 +609,17 @@ export default function ShoppingView({ fileContents, onSaveNote, onOpenNote, pin
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '12px' }}>
               {hedefHits.length > 0 && (
-                <div style={{ ...banner, borderColor: '#22c55e', flexDirection: 'column', alignItems: 'flex-start' }}>
-                  <b style={{ color: '#22c55e' }}>Hedef fiyata ulaşıldı</b>
+                <div style={{ ...banner, borderColor: 'var(--green)', flexDirection: 'column', alignItems: 'flex-start' }}>
+                  <b style={{ color: 'var(--green)' }}>Hedef fiyata ulaşıldı</b>
                   {hedefHits.map(h => <div key={h.pref.key} style={{ fontSize: '12.5px' }}>{h.product.title}: <b>{marketLabel(h.market)} {tl(h.price)}</b> <span style={muted}>(hedef {tl(h.hedef)})</span></div>)}
                 </div>
               )}
-              {!ready && <div style={{ ...banner, borderColor: '#f59e0b' }}><RefreshCw size={15} className="animate-spin" /><span>Notlar yükleniyor ve bulutla senkronlanıyor… Bu sırada değişiklik yapılmaz (kaydedilmemiş bir not ezilmesin diye).</span></div>}
+              {!ready && <div style={{ ...banner, borderColor: 'var(--warning-color)' }}><RefreshCw size={15} className="animate-spin" /><span>Notlar yükleniyor ve bulutla senkronlanıyor… Bu sırada değişiklik yapılmaz (kaydedilmemiş bir not ezilmesin diye).</span></div>}
               {isNative && !isPinned && onPinWidget && (
                 <div style={banner}><Pin size={15} /><span style={{ flex: 1 }}>Telefon widget'ı şu an {pinnedWidget ? <b>{pinnedWidget}</b> : 'hiçbir notu'} gösteriyor. Alışveriş listesini widget'ta görmek için sabitleyin.</span>
                   <button type="button" style={btnPrimary} onClick={() => { if (listNote.ref.current === undefined) writeList(ensureList(undefined)); void onPinWidget(LIST_PATH); }}><Pin size={13} /> Widget'a sabitle</button></div>
               )}
-              {isNative && isPinned && <div style={{ ...banner, borderColor: '#22c55e' }}><Pin size={15} color="#22c55e" /><span>Bu liste widget'a sabitlenmiş ✓</span></div>}
+              {isNative && isPinned && <div style={{ ...banner, borderColor: 'var(--green)' }}><Pin size={15} color="#22c55e" /><span>Bu liste widget'a sabitlenmiş ✓</span></div>}
               {!isNative && !pinHintHidden && (
                 <div style={banner}><Pin size={15} /><span style={{ flex: 1 }}>Telefonda bu ekranı açıp <b>Widget'a sabitle</b> düğmesine bir kez basın; sonra widget'tan eklediğiniz her şey bu listeye düşer.</span>
                   <button type="button" style={btnSm} onClick={() => { setPinHintHidden(true); try { localStorage.setItem(PIN_HINT_KEY, '1'); } catch { /* yoksay */ } }}>Gizle</button></div>
@@ -670,7 +670,7 @@ export default function ShoppingView({ fileContents, onSaveNote, onOpenNote, pin
                   </div>
                   {!needs && !needsErr && !needsBusy && <div style={{ ...muted, marginTop: '8px' }}>Arşivlenen önceki haftalara bakıp listede olmayan, düzenli aldığınız şeyleri hatırlatır.</div>}
                   {needsBusy && <div style={{ ...muted, marginTop: '8px' }}>Geçmiş listeler inceleniyor…</div>}
-                  {needsErr && <div style={{ fontSize: '12px', color: '#ef4444', marginTop: '8px', overflowWrap: 'anywhere' }}>{needsErr}</div>}
+                  {needsErr && <div style={{ fontSize: '12px', color: 'var(--danger-color)', marginTop: '8px', overflowWrap: 'anywhere' }}>{needsErr}</div>}
                   {needs && (
                     <div style={{ marginTop: '8px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
                       {needs.ozet && <div style={{ fontSize: '12.5px', lineHeight: 1.55 }}>{needs.ozet}</div>}
@@ -693,13 +693,13 @@ export default function ShoppingView({ fileContents, onSaveNote, onOpenNote, pin
                   <div style={{ ...muted, margin: '4px 0 8px', lineHeight: 1.55 }}>
                     Market maddelerinize ürün seçin; yakınınızdaki marketlerin fiyatlarına bakıp en çok <b>{maxMarkets}</b> markete bölünmüş en ucuz planı çıkarır.{boycott.length > 0 && excludeBoy ? ' Boykot listenizdeki markalar plana alınmaz.' : ''}
                   </div>
-                  {!supported && <div style={{ fontSize: '12px', color: '#f59e0b', marginBottom: '8px' }}>Market fiyatları yalnızca masaüstü ve telefon uygulamasında çalışır.</div>}
-                  {supported && !loc && <div style={{ fontSize: '12px', color: '#f59e0b', marginBottom: '8px' }}>Önce konumunuzu girin (aşağıda "Konum ve market ayarları").</div>}
+                  {!supported && <div style={{ fontSize: '12px', color: 'var(--warning-color)', marginBottom: '8px' }}>Market fiyatları yalnızca masaüstü ve telefon uygulamasında çalışır.</div>}
+                  {supported && !loc && <div style={{ fontSize: '12px', color: 'var(--warning-color)', marginBottom: '8px' }}>Önce konumunuzu girin (aşağıda "Konum ve market ayarları").</div>}
                   <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                     <button type="button" style={btn} disabled={!supported || pricing || !marketItems.some(i => !bound(i))} onClick={() => void autoMatch()} title="Eşlenmemiş market maddeleri için tercihinizi ya da aramadaki ilk uygun ürünü seçer (kontrol edin)">Otomatik eşle ({marketItems.filter(i => !bound(i)).length})</button>
                     <button type="button" style={btnPrimary} disabled={!supported || pricing} onClick={() => void getPrices()}>{pricing ? <RefreshCw size={13} className="animate-spin" /> : <ShoppingCart size={13} />} Fiyatları getir ve dağıt</button>
                   </div>
-                  {priceMsg && <div style={{ fontSize: '12px', color: pricing ? 'var(--text-muted)' : '#f59e0b', marginTop: '8px', overflowWrap: 'anywhere' }}>{priceMsg}</div>}
+                  {priceMsg && <div style={{ fontSize: '12px', color: pricing ? 'var(--text-muted)' : 'var(--warning-color)', marginTop: '8px', overflowWrap: 'anywhere' }}>{priceMsg}</div>}
                 </div>
 
                 <div style={{ ...panel, marginTop: '12px' }}>
@@ -712,8 +712,8 @@ export default function ShoppingView({ fileContents, onSaveNote, onOpenNote, pin
                         const pct = wm.haftalik > 0 ? plan.plan.total / wm.haftalik : 0;
                         return (
                           <div style={{ marginTop: '6px' }}>
-                            <div style={{ height: '10px', background: 'var(--bg-tertiary)', borderRadius: '5px', overflow: 'hidden' }}><div style={{ width: `${Math.min(100, pct * 100)}%`, height: '100%', background: pct <= 1 ? '#22c55e' : '#ef4444' }} /></div>
-                            <div style={{ fontSize: '12px', marginTop: '4px', color: pct <= 1 ? '#22c55e' : '#ef4444' }}>Bu haftanın planı {tl(plan.plan.total)} · hedefin %{Math.round(pct * 100)}'i{pct > 1 ? ' (hedefi aşıyor)' : ''}</div>
+                            <div style={{ height: '10px', background: 'var(--bg-tertiary)', borderRadius: '5px', overflow: 'hidden' }}><div style={{ width: `${Math.min(100, pct * 100)}%`, height: '100%', background: pct <= 1 ? 'var(--green)' : 'var(--danger-color)' }} /></div>
+                            <div style={{ fontSize: '12px', marginTop: '4px', color: pct <= 1 ? 'var(--green)' : 'var(--danger-color)' }}>Bu haftanın planı {tl(plan.plan.total)} · hedefin %{Math.round(pct * 100)}'i{pct > 1 ? ' (hedefi aşıyor)' : ''}</div>
                           </div>
                         );
                       })()}
@@ -742,12 +742,12 @@ export default function ShoppingView({ fileContents, onSaveNote, onOpenNote, pin
                     {plan.plan.bestSingle && plan.plan.markets.length > 1 && (
                       <div style={{ fontSize: '12px', marginTop: '10px', lineHeight: 1.6 }}>
                         En iyi tek market: <b>{marketLabel(plan.plan.bestSingle.market)} {tl(plan.plan.bestSingle.total)}</b>{plan.plan.bestSingle.missing ? ` (${plan.plan.bestSingle.missing} ürün orada bulunamıyor)` : ''}.
-                        {plan.plan.saving > 0 && <> Bölerek <b style={{ color: '#22c55e' }}>{tl(plan.plan.saving)}</b> kazanırsınız.</>}
+                        {plan.plan.saving > 0 && <> Bölerek <b style={{ color: 'var(--green)' }}>{tl(plan.plan.saving)}</b> kazanırsınız.</>}
                       </div>
                     )}
-                    {plan.boycott.length > 0 && <div style={{ display: 'flex', gap: '6px', fontSize: '12px', color: '#ef4444', marginTop: '8px' }}><Ban size={14} style={{ flexShrink: 0, marginTop: '1px' }} /> <span>Boykot listenizde olduğu için plana alınmadı: {plan.boycott.map(b => `${b.name} (${b.marka})`).join(', ')}. Maddenin yanındaki "Alternatif" ile başka ürün seçebilirsiniz.</span></div>}
-                    {plan.plan.missing.length > 0 && <div style={{ display: 'flex', gap: '6px', fontSize: '12px', color: '#f59e0b', marginTop: '8px' }}><AlertTriangle size={14} style={{ flexShrink: 0, marginTop: '1px' }} /> <span>Seçili marketlerde bulunamadı: {plan.plan.missing.join(', ')}</span></div>}
-                    {plan.notFound.length > 0 && <div style={{ display: 'flex', gap: '6px', fontSize: '12px', color: '#f59e0b', marginTop: '6px' }}><AlertTriangle size={14} style={{ flexShrink: 0, marginTop: '1px' }} /> <span>Güncel fiyatı alınamadı: {plan.notFound.join(', ')}</span></div>}
+                    {plan.boycott.length > 0 && <div style={{ display: 'flex', gap: '6px', fontSize: '12px', color: 'var(--danger-color)', marginTop: '8px' }}><Ban size={14} style={{ flexShrink: 0, marginTop: '1px' }} /> <span>Boykot listenizde olduğu için plana alınmadı: {plan.boycott.map(b => `${b.name} (${b.marka})`).join(', ')}. Maddenin yanındaki "Alternatif" ile başka ürün seçebilirsiniz.</span></div>}
+                    {plan.plan.missing.length > 0 && <div style={{ display: 'flex', gap: '6px', fontSize: '12px', color: 'var(--warning-color)', marginTop: '8px' }}><AlertTriangle size={14} style={{ flexShrink: 0, marginTop: '1px' }} /> <span>Seçili marketlerde bulunamadı: {plan.plan.missing.join(', ')}</span></div>}
+                    {plan.notFound.length > 0 && <div style={{ display: 'flex', gap: '6px', fontSize: '12px', color: 'var(--warning-color)', marginTop: '6px' }}><AlertTriangle size={14} style={{ flexShrink: 0, marginTop: '1px' }} /> <span>Güncel fiyatı alınamadı: {plan.notFound.join(', ')}</span></div>}
                     {plan.unbound.length > 0 && <div style={{ ...muted, marginTop: '6px' }}>Ürün seçilmediği için hesaba girmedi: {plan.unbound.join(', ')}</div>}
                     <div style={{ ...muted, marginTop: '8px' }}>Tahmini fiyatlar · kaynak: marketfiyati.org.tr{plan.oldest ? ` · en eski veri: ${plan.oldest}` : ''} · mağaza raf fiyatı farklı olabilir.</div>
                   </div>
@@ -764,20 +764,20 @@ export default function ShoppingView({ fileContents, onSaveNote, onOpenNote, pin
                     <button type="button" style={btnSm} disabled={!supported || targetBusy} onClick={() => void checkTargets(true)}>{targetBusy ? <RefreshCw size={11} className="animate-spin" /> : null} Şimdi kontrol et</button>
                   </div>
                   {radar?.loading && <div style={{ ...muted, marginTop: '6px' }}>{radar.n} ürün taranıyor…</div>}
-                  {radar?.err && <div style={{ fontSize: '12px', color: '#f59e0b', marginTop: '6px', overflowWrap: 'anywhere' }}>{radar.err}</div>}
+                  {radar?.err && <div style={{ fontSize: '12px', color: 'var(--warning-color)', marginTop: '6px', overflowWrap: 'anywhere' }}>{radar.err}</div>}
                   {radar && !radar.loading && !radar.err && (
                     <div style={{ marginTop: '8px', display: 'flex', flexDirection: 'column', gap: '5px' }}>
                       {radar.hits.length === 0 && radar.falling.length === 0 && <div style={muted}>{radar.n} ürün tarandı; şu an belirgin indirim ya da fiyat düşüşü yok.</div>}
                       {radar.hits.map(h => (
                         <div key={h.product.id} style={{ fontSize: '12.5px', display: 'flex', gap: '8px' }}>
-                          <span style={{ flex: 1, overflowWrap: 'anywhere' }}>{h.product.title}{matchBoycott(h.product, boycott) ? <span style={{ color: '#ef4444' }}> ● boykot</span> : null}</span>
-                          <span style={{ whiteSpace: 'nowrap' }}><b style={{ color: '#22c55e' }}>%{h.discount.toLocaleString('tr-TR')} indirim</b> · {marketLabel(h.market)} {tl(h.price)}</span>
+                          <span style={{ flex: 1, overflowWrap: 'anywhere' }}>{h.product.title}{matchBoycott(h.product, boycott) ? <span style={{ color: 'var(--danger-color)' }}> ● boykot</span> : null}</span>
+                          <span style={{ whiteSpace: 'nowrap' }}><b style={{ color: 'var(--green)' }}>%{h.discount.toLocaleString('tr-TR')} indirim</b> · {marketLabel(h.market)} {tl(h.price)}</span>
                         </div>
                       ))}
                       {radar.falling.map(f => (
                         <div key={f.title} style={{ fontSize: '12.5px', display: 'flex', gap: '8px' }}>
                           <span style={{ flex: 1, overflowWrap: 'anywhere' }}>{f.title}</span>
-                          <span style={{ whiteSpace: 'nowrap' }}><b style={{ color: '#22c55e' }}>↓ %{Math.abs(f.pct).toLocaleString('tr-TR')}</b> · {marketLabel(f.market)} {tl(f.price)}</span>
+                          <span style={{ whiteSpace: 'nowrap' }}><b style={{ color: 'var(--green)' }}>↓ %{Math.abs(f.pct).toLocaleString('tr-TR')}</b> · {marketLabel(f.market)} {tl(f.price)}</span>
                         </div>
                       ))}
                       <div style={muted}>Tahmini · kaynak: marketfiyati.org.tr · fiyat geçmişi {HISTORY_PATH} notunda.</div>
@@ -859,7 +859,7 @@ export default function ShoppingView({ fileContents, onSaveNote, onOpenNote, pin
                 {prefs.length === 0 && <div style={muted}>Henüz tercih yok. Bir market maddesine "Ürün seç" ile ürün bağlayın.</div>}
                 {prefs.map(p => (
                   <div key={p.key} style={{ display: 'flex', alignItems: 'center', gap: '8px', borderTop: '1px solid var(--border-color)', padding: '6px 0', fontSize: '12.5px' }}>
-                    <div style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}><b>{p.label}</b>{p.marka ? <span style={muted}> · marka: {p.marka}</span> : null}{p.kat ? <span style={muted}> · {p.kat}</span> : null}{p.hedef ? <span style={{ ...muted, color: '#22c55e' }}> · hedef ≤ {tl(p.hedef)}</span> : null}{p.urun ? <div style={muted}>{p.urun.title}</div> : null}</div>
+                    <div style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}><b>{p.label}</b>{p.marka ? <span style={muted}> · marka: {p.marka}</span> : null}{p.kat ? <span style={muted}> · {p.kat}</span> : null}{p.hedef ? <span style={{ ...muted, color: 'var(--green)' }}> · hedef ≤ {tl(p.hedef)}</span> : null}{p.urun ? <div style={muted}>{p.urun.title}</div> : null}</div>
                     <button type="button" style={btnSm} onClick={() => writePrefs(removePref(curPrefs(), p.key))} aria-label={`${p.label} tercihini sil`}><Trash2 size={11} /></button>
                   </div>
                 ))}
@@ -903,7 +903,7 @@ export default function ShoppingView({ fileContents, onSaveNote, onOpenNote, pin
                       <button type="button" style={btnSm} onClick={() => writeBoy(removeBoycott(curBoy(), e.marka))} aria-label={`${e.marka} sil`}><Trash2 size={11} /></button>
                     </div>
                     <div style={muted}>{[e.tarih, e.not].filter(Boolean).join(' · ')}{e.kaynak ? <> · <a href={e.kaynak} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-color)' }}>{host(e.kaynak)} ↗</a></> : null}</div>
-                    {owners[e.marka]?.err && <div style={{ fontSize: '11.5px', color: '#f59e0b' }}>{owners[e.marka].err}</div>}
+                    {owners[e.marka]?.err && <div style={{ fontSize: '11.5px', color: 'var(--warning-color)' }}>{owners[e.marka].err}</div>}
                     {owners[e.marka]?.info && <div style={{ fontSize: '12px', marginTop: '3px' }}>Sahibi: <b>{owners[e.marka].info!.sahip}</b>{owners[e.marka].info!.not ? <span style={muted}> · {owners[e.marka].info!.not}</span> : null}{owners[e.marka].info!.kaynak ? <> · <a href={owners[e.marka].info!.kaynak} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-color)' }}>{host(owners[e.marka].info!.kaynak)} ↗</a></> : null}<div style={muted}>Web aramasından derlendi; kaynakta doğrulayın.</div></div>}
                   </div>
                 ))}
@@ -916,7 +916,7 @@ export default function ShoppingView({ fileContents, onSaveNote, onOpenNote, pin
                 </div>
                 <div style={{ ...muted, margin: '4px 0 8px', lineHeight: 1.55 }}>BDS'nin güncel listesi ve bir ikinci kaynaktan aday markaları kaynak bağlantılarıyla getirir (yukarıdaki kaynak kutusuna bir adres yazarsanız onu da kullanır). <b>Hiçbiri kendiliğinden eklenmez</b>: her marka için "Ekle" ya da "Atla" dersiniz; kaynaklar çelişebilir.</div>
                 {candBusy && <div style={muted}>Kaynaklar taranıyor (birkaç on saniye sürebilir)…</div>}
-                {candErr && <div style={{ fontSize: '12px', color: '#f59e0b', overflowWrap: 'anywhere' }}>{candErr}</div>}
+                {candErr && <div style={{ fontSize: '12px', color: 'var(--warning-color)', overflowWrap: 'anywhere' }}>{candErr}</div>}
                 {cands && cands.length > 0 && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', marginTop: '6px' }}>
                     {cands.map(c => (
