@@ -12,7 +12,7 @@ import TaskAttachmentsModal from './TaskAttachmentsModal';
 import ClaudeTaskModal from './ClaudeTaskModal';
 import AssignedTasksModal from './AssignedTasksModal';
 import { isAssignedSupported } from '../services/assignedSync';
-import type { AssignedState } from '../services/assignedTasks';
+import { loadState as loadAssignedState, type AssignedState } from '../services/assignedTasks';
 import { isClaudeTaskSupported, isAskEnabled, isClaudeReady, setAskEnabled } from '../services/claudeTask';
 import { getProjectFolder, inspectProjectFolder } from '../services/projectFolders';
 import { platform } from '../services/platform';
@@ -180,6 +180,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
   const [assignedOpen, setAssignedOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<'dashboard' | 'kanban' | 'clients'>('dashboard');
   const [selectedProject, setSelectedProject] = useState<string | null>(null);
+  const assignedBlocked = assignedOpen ? 0 : (loadAssignedState().blocked || []).length; // pencere kapalıyken bile "onay/kimlik bekliyor" uyarısı görünsün
   // Seçili projede "Plan" (yol haritası) görünümü: evre kartları ve dört durumlu işaretler; tercih hatırlanır
   const [showPlan, setShowPlan] = useState<boolean>(() => { try { return localStorage.getItem('projects-plan-v1') === '1'; } catch { return false; } });
   const choosePlan = (v: boolean) => { setShowPlan(v); try { localStorage.setItem('projects-plan-v1', v ? '1' : '0'); } catch { /* yoksay */ } };
@@ -1135,17 +1136,17 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
           {isAssignedSupported() && onSyncAssigned && (
             <button
               onClick={() => setAssignedOpen(true)}
-              title="Şirket proje yönetim uygulamasından size atanan işleri çek"
+              title={assignedBlocked ? `${assignedBlocked} kaynak onay ya da kimlik bekliyor: yazılmadı. Açıp bakın.` : 'Şirket proje yönetim uygulamasından size atanan işleri çek'}
               style={{ padding: '8px 16px', borderRadius: '6px', cursor: 'pointer', background: 'var(--bg-secondary)', color: 'var(--text-primary)', border: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', gap: '6px' }}
             >
-              Atanan işler
+              Atanan işler{assignedBlocked ? <span style={{ marginLeft: '6px', color: 'var(--warning-color)', fontWeight: 700 }} aria-label="onay bekliyor">⚠ {assignedBlocked}</span> : null}
             </button>
           )}
         </div>
       </div>
       {assignedOpen && onSyncAssigned && (
         <AssignedTasksModal
-          onSyncNow={onSyncAssigned} onConfigChanged={() => onAssignedConfigChanged?.()} onClose={() => setAssignedOpen(false)}
+          onSyncNow={onSyncAssigned} onConfigChanged={() => onAssignedConfigChanged?.()} onClose={() => setAssignedOpen(false)} contents={scannedContents} saveNote={onSaveNote}
           catalog={(() => {
             // Müşteri = {clientsFolder}/<Müşteri>/ altında not bulunan klasör; proje = <Müşteri>/Projeler/<Ad>.md
             const root = `${clientsFolder}/`.toLowerCase();

@@ -7,7 +7,7 @@
 
 export interface SourceResult { name: string; sourceIndex?: number; kind: 'json' | 'html'; json?: any; table?: { headers: string[]; rows: { cells: string[]; href: string }[] } }
 export type RawRow = Record<string, string>;
-export interface Mapping { id?: string; title?: string; status?: string; due?: string; project?: string; client?: string }
+export interface Mapping { id?: string; title?: string; status?: string; due?: string; project?: string; client?: string; /** işin kime atandığını gösteren sütun ("yalnız bana atananlar" için) */ assignee?: string }
 export type StatusKey = 'backlog' | 'inprogress' | 'review' | 'test' | 'park' | 'blocked' | 'done';
 export interface AssignedTask { id: string; title: string; status: StatusKey; rawStatus: string; due?: string; href?: string; project?: string; client?: string }
 
@@ -88,10 +88,19 @@ export const rowsFromResult = (r: SourceResult): { fields: string[]; rows: RawRo
 };
 
 // Satır filtresi: örn. Atanan sütununda "MS" geçenler (başkalarının işleri de gelirse yalnızca sizinkiler alınsın).
+// Ad karşılaştırması büyük/küçük harf, Türkçe harf (ı/i, ş/s, ğ/g…) ve fazla boşluktan bağımsızdır: "AKIF" = "Akif" = "akıf".
+export const foldName = (s: string): string => String(s || '').replace(/[İIı]/g, 'i').toLowerCase().replace(/ç/g, 'c').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/\s+/g, ' ').trim();
+/** Hücrede `needle` geçiyor mu? Kısa metinler (≤3 harf, örn. "MS") yalnız tam sözcük olarak eşleşir: "Williams" içindeki "ms" sayılmaz. */
+export const cellHas = (cell: string, needle: string): boolean => {
+  const v = foldName(cell), a = foldName(needle);
+  if (!a) return false;
+  if (a.length > 3) return v.includes(a);
+  return new RegExp('(^|[^\\p{L}\\p{N}])' + a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^\\p{L}\\p{N}])', 'u').test(v);
+};
 export const applyFilter = (rows: RawRow[], f?: RowFilter): RawRow[] => {
-  const needle = (f?.contains || '').trim().toLocaleLowerCase('tr');
+  const needle = (f?.contains || '').trim();
   if (!f || !f.column || !needle) return rows;
-  return rows.filter(r => String(r[f.column] || '').toLocaleLowerCase('tr').includes(needle));
+  return rows.filter(r => cellHas(String(r[f.column] || ''), needle));
 };
 
 // ---------------- alan eşleme tahmini ----------------
@@ -106,7 +115,8 @@ export const guessMapping = (fields: string[]): Mapping => {
     status: pick(f, /^(status|durum|state|aşama|asama|stage|column)$/i, /(status|durum|state|aşama|stage)/i),
     due: pick(f, /^(due ?date|duedate|deadline|bitiş|bitis|bitiş tarihi|termin|son tarih|end ?date)$/i, /(due|deadline|bitiş|bitis|termin|son ?tarih|end ?date|target)/i),
     project: f.find(x => /^(proje|project|project ?name)$/i.test(x)),
-    client: f.find(x => /^(müşteri|musteri|client|customer|customer ?name|client ?name)$/i.test(x))
+    client: f.find(x => /^(müşteri|musteri|client|customer|customer ?name|client ?name)$/i.test(x)),
+    assignee: pick(f, /^(assigned ?to|assignee|atanan|atanan ?kişi|atanan ?kisi|owner|responsible|sorumlu|kime|assigned ?user(name)?)$/i, /(assign|atanan|owner|sorumlu|responsible)/i)
   };
 };
 
@@ -252,12 +262,18 @@ export const parseCurl = (text: string): CurlImport | null => {
 
 // ---------------- ayar ve durum (bu cihaz) ----------------
 export interface RowFilter { column: string; contains: string }
-export interface SourceCfg { name: string; url: string; method?: 'GET' | 'POST'; body?: string; contentType?: string; cookies?: string; team?: string; filter?: RowFilter; mapping?: Mapping; statusMap?: Record<string, StatusKey> }
+export interface SourceCfg { name: string; url: string; method?: 'GET' | 'POST'; body?: string; contentType?: string; cookies?: string; team?: string; filter?: RowFilter; mapping?: Mapping; statusMap?: Record<string, StatusKey>;
+  /** Kullanıcının onayladığı ayar imzası ve o zamanki iş sayısı: ayar değişirse ya da sayı ani artarsa çekme yazmadan önce onay ister (bkz. assignedGuard.ts) */
+  approved?: { sig: string; count: number } }
 // ProTracker'daki müşteri/proje adı -> kullanıcının KENDİ müşteri ve projesi (elle eşleme; eşlenmeyen işler hiçbir yere yazılmaz)
 export interface ProjectMapEntry { ptClient: string; ptProject: string; client: string; project: string }
-export interface AssignedCfg { enabled: boolean; loginUrl: string; allowHttp: boolean; intervalMin: number; sources: SourceCfg[]; projectMap?: Record<string, ProjectMapEntry>; notify?: boolean }
+export interface AssignedCfg { enabled: boolean; loginUrl: string; allowHttp: boolean; intervalMin: number; sources: SourceCfg[]; projectMap?: Record<string, ProjectMapEntry>; notify?: boolean;
+  /** Sizi tanıtan metinler (ad, e-posta, kısaltma): atanan sütununda bunlardan biri geçen işler "benim" sayılır */
+  me?: string[] }
 export interface PendingItem { client?: string; project: string; count: number }
-export interface AssignedState { lastSync?: number; lastCode?: string; lastError?: string; paused?: boolean; summary?: string; pending?: PendingItem[]; seen?: Record<string, { s: StatusKey; t: string; d?: string }>; changes?: number }
+/** Yazmadan durdurulan kaynak: why = kimlik ayarlı değil | ilk yazma/değişen ayar onayı | ani artış */
+export interface BlockedItem { i: number; name: string; why: 'kimlik' | 'ilk' | 'artis'; count: number; prev?: number; sample: string[]; sig: string }
+export interface AssignedState { blocked?: BlockedItem[]; lastSync?: number; lastCode?: string; lastError?: string; paused?: boolean; summary?: string; pending?: PendingItem[]; seen?: Record<string, { s: StatusKey; t: string; d?: string }>; changes?: number }
 
 export const nk = (s: string): string => String(s || '').replace(/\.md$/i, '').toLocaleLowerCase('tr').replace(/[\s_]+/g, ' ').trim();
 export const mapKey = (client: string | undefined, project: string): string => `${nk(client || '')}|${nk(project)}`;

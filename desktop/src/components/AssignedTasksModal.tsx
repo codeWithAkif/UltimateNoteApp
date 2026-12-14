@@ -3,8 +3,10 @@ import { createPortal } from 'react-dom';
 import { X, RefreshCw, Trash2, Plus, ShieldCheck, AlertTriangle } from 'lucide-react';
 import {
   loadCfg, saveCfg, loadState, saveState, rowsFromResult, guessMapping, toTasks, parseCurl, notePathFor, applyFilter, type AssignedCfg, type AssignedState,
-  type SourceCfg, type SourceResult, type Mapping, type StatusKey, type AssignedTask, type CatalogClient, mapKey, nk, suggestMapping
+  type SourceCfg, type SourceResult, type Mapping, type StatusKey, type AssignedTask, type CatalogClient, type BlockedItem, mapKey, nk, suggestMapping
 } from '../services/assignedTasks';
+import { selectMine, findForeignLines, removeLines, type ForeignLine } from '../services/assignedGuard';
+import { NOTIFY_LOG_PATH, appendLog } from '../services/assignedNotify';
 
 const overlay: React.CSSProperties = {
   position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, zIndex: 2300, background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(6px)',
@@ -31,7 +33,9 @@ const STATUS_LABEL: Record<StatusKey, string> = { backlog: 'Backlog', inprogress
 interface Preview { fields: string[]; rows: ReturnType<typeof rowsFromResult>['rows']; mapping: Mapping; tasks: AssignedTask[]; statuses: string[] }
 
 // Şirketin proje yönetim uygulamasından "bana atanan işler"i çekme ayarı. Şifre yalnızca Electron tarafında, işletim sisteminin korumalı deposunda saklanır.
-export default function AssignedTasksModal({ onSyncNow, onConfigChanged, onClose, catalog = [] }: {
+export default function AssignedTasksModal({ onSyncNow, onConfigChanged, onClose, catalog = [], contents, saveNote }: {
+  /** Temizlik aracı için: kasadaki not içerikleri ve kaydetme işlevi */
+  contents?: Record<string, string>; saveNote?: (path: string, content: string) => Promise<void>;
   onSyncNow: () => Promise<AssignedState>;
   onConfigChanged: () => void;
   onClose: () => void;
@@ -100,7 +104,7 @@ export default function AssignedTasksModal({ onSyncNow, onConfigChanged, onClose
       Object.keys(merged).forEach(k => {
         const i = Number(k); const { fields, rows } = merged[i];
         const mapping = { ...guessMapping(fields), ...(cfg.sources[i]?.mapping || {}) };
-        const tasks = toTasks(applyFilter(rows, cfg.sources[i]?.filter), mapping, cfg.sources[i]?.statusMap);
+        const tasks = toTasks(selectMine(rows, mapping, cfg.sources[i] || {}, cfg.me || []).rows, mapping, cfg.sources[i]?.statusMap);
         out[i] = { fields, rows, mapping, tasks, statuses: [...new Set(rows.map(x => (mapping.status ? x[mapping.status] : '')).filter(Boolean))] };
       });
       setPreviews(out);
@@ -113,14 +117,14 @@ export default function AssignedTasksModal({ onSyncNow, onConfigChanged, onClose
     const p = previews[i]; if (!p) return;
     const mapping = { ...p.mapping, [key]: v || undefined };
     const src = cfg.sources[i];
-    setPreviews({ ...previews, [i]: { ...p, mapping, tasks: toTasks(applyFilter(p.rows, src?.filter), mapping, src?.statusMap) } });
+    setPreviews({ ...previews, [i]: { ...p, mapping, tasks: toTasks(selectMine(p.rows, mapping, src || {}, cfg.me || []).rows, mapping, src?.statusMap) } });
     update({ ...cfg, sources: cfg.sources.map((s, k) => (k === i ? { ...s, mapping } : s)) });
   };
   const setStatusMap = (i: number, raw: string, v: StatusKey) => {
     const src = cfg.sources[i]; const p = previews[i]; if (!src || !p) return;
     const statusMap = { ...(src.statusMap || {}), [raw.toLocaleLowerCase('tr')]: v };
     update({ ...cfg, sources: cfg.sources.map((s, k) => (k === i ? { ...s, statusMap } : s)) });
-    setPreviews({ ...previews, [i]: { ...p, tasks: toTasks(applyFilter(p.rows, src.filter), p.mapping, statusMap) } });
+    setPreviews({ ...previews, [i]: { ...p, tasks: toTasks(selectMine(p.rows, p.mapping, src, cfg.me || []).rows, p.mapping, statusMap) } });
   };
   const setTeam = (i: number, v: string) => { update({ ...cfg, sources: cfg.sources.map((s, k) => (k === i ? { ...s, team: v.trim() || undefined } : s)) }); setPreviews({}); };
   const setCookies = (i: number, v: string) => { update({ ...cfg, sources: cfg.sources.map((s, k) => (k === i ? { ...s, cookies: v.trim() || undefined } : s)) }); };
@@ -128,13 +132,57 @@ export default function AssignedTasksModal({ onSyncNow, onConfigChanged, onClose
     const src = cfg.sources[i]; const p = previews[i]; if (!src) return;
     const filter = { column: '', contains: '', ...(src.filter || {}), ...patch };
     update({ ...cfg, sources: cfg.sources.map((s, k) => (k === i ? { ...s, filter: filter.column && filter.contains ? filter : undefined } : s)) });
-    if (p) setPreviews({ ...previews, [i]: { ...p, tasks: toTasks(applyFilter(p.rows, filter.column && filter.contains ? filter : undefined), p.mapping, src.statusMap) } });
+    if (p) setPreviews({ ...previews, [i]: { ...p, tasks: toTasks(selectMine(p.rows, p.mapping, { filter: filter.column && filter.contains ? filter : undefined }, cfg.me || []).rows, p.mapping, src.statusMap) } });
   };
 
   const syncNow = async () => {
     setBusy('sync'); setMsg('');
     try { setState(await onSyncNow()); } catch (e: any) { setMsg(String(e?.message || e)); }
     finally { setBusy(''); }
+  };
+
+
+  // ---- kimlik, onay ve temizlik (bkz. services/assignedGuard.ts)
+  const [meText, setMeText] = useState<string>(() => (loadCfg().me || []).join(', '));
+  const [foreign, setForeign] = useState<(ForeignLine & { on: boolean })[] | null>(null);
+  const [cleanMsg, setCleanMsg] = useState('');
+  const recompute = (c: AssignedCfg) => setPreviews(prev => Object.fromEntries(Object.entries(prev).map(([k, p]) => { const s = c.sources[Number(k)]; return [k, { ...p, tasks: toTasks(selectMine(p.rows, p.mapping, s || {}, c.me || []).rows, p.mapping, s?.statusMap) }]; })));
+  const setMe = (v: string) => {
+    setMeText(v);
+    const me = v.split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
+    const next = { ...cfg, me };
+    update(next); recompute(next);
+  };
+  const approve = async (b: BlockedItem) => {
+    update({ ...cfg, sources: cfg.sources.map((s, k) => (k === b.i ? { ...s, approved: { sig: b.sig, count: b.count } } : s)) });
+    const st = { ...loadState(), blocked: (loadState().blocked || []).filter(x => x.i !== b.i), seen: undefined }; // bildirim taban çizgisi sıfırlanır: ilk çekme sessiz
+    saveState(st); setState(st);
+    await syncNow();
+  };
+  const findForeign = () => {
+    setCleanMsg(''); setForeign(null);
+    if (!contents) return;
+    if (cfg.sources.length === 0 || !cfg.sources.every((_, i) => previews[i])) { setCleanMsg('Önce yukarıdaki "Önizle" düğmesiyle tüm kaynakları okuyun.'); return; }
+    if (cfg.sources.some((s, i) => selectMine(previews[i].rows, previews[i].mapping, s, cfg.me || []).identity === 'yok')) { setCleanMsg('Önce kimliğinizi yazın ve atanan sütununu seçin: size ait olanlar bilinmeden hangisinin yanlış olduğu söylenemez.'); return; }
+    const mine = new Set<string>(); Object.values(previews).forEach(p => p.tasks.forEach(t => mine.add(t.id)));
+    const list = findForeignLines(contents, mine);
+    setForeign(list.map(f => ({ ...f, on: true })));
+    if (list.length === 0) setCleanMsg('Size ait olmayan eşitleme satırı bulunamadı.');
+  };
+  const deleteForeign = async () => {
+    if (!foreign || !contents || !saveNote) return;
+    const picks = foreign.filter(f => f.on); if (!picks.length) return;
+    if (!window.confirm(`${picks.length} satır kasadaki notlardan silinecek (yalnız ProTracker'dan gelen, size ait olmayan satırlar). Emin misiniz?`)) return;
+    let removed = 0;
+    for (const path of [...new Set(picks.map(p => p.path))]) {
+      const r = removeLines(contents[path] || '', picks.filter(p => p.path === path));
+      if (r.removed) { await saveNote(path, r.content); removed += r.removed; }
+    }
+    setForeign(null); setCleanMsg(`${removed} satır silindi.`); onConfigChanged();
+  };
+  const clearLog = async () => {
+    if (!saveNote || !window.confirm('Telefona bildirim üreten "ProTracker Bildirimleri" günlüğü boşaltılacak. Emin misiniz?')) return;
+    await saveNote(NOTIFY_LOG_PATH, appendLog(undefined, [])); setCleanMsg('Bildirim günlüğü temizlendi.');
   };
 
   // Eşleme listesi: önizlemedeki işler + son çekmede eşlenmemiş kalanlar + kayıtlı eşlemeler
@@ -170,6 +218,24 @@ export default function AssignedTasksModal({ onSyncNow, onConfigChanged, onClose
           </div>
           <button type="button" onClick={onClose} style={{ ...btn, padding: '5px 8px' }} title="Kapat"><X size={14} /></button>
         </div>
+
+
+        {(state.blocked || []).length > 0 && (
+          <div style={{ ...card, border: '1px solid var(--warning-color)', marginTop: '12px' }}>
+            <div style={{ display: 'flex', gap: '6px', alignItems: 'center', fontWeight: 700, fontSize: '13px', color: 'var(--warning-color)' }}><AlertTriangle size={15} /> Yazılmadan durduruldu</div>
+            {(state.blocked || []).map(b => (
+              <div key={b.i} style={{ marginTop: '8px', fontSize: '12.5px', lineHeight: 1.5 }}>
+                <b>{b.name}</b>: {b.why === 'kimlik'
+                  ? `bu kaynaktaki ${b.count} kaydın hangisinin size ait olduğu belirlenemedi, hiçbiri yazılmadı. Aşağıdaki "Kimlik" bölümüne adınızı, e-postanızı ya da kısaltmanızı yazın ve atanan sütununu seçin.`
+                  : b.why === 'ilk'
+                    ? `${b.count} iş yazılacak. Ayar yeni ya da değişti; listeye bakın, hepsi sizinse onaylayın.`
+                    : `iş sayısı aniden ${b.prev} → ${b.count} oldu (yönetici yetkisiyle herkesin işi gelmeye başlamış olabilir). Bunlar sizin mi?`}
+                {b.sample.length > 0 && <div style={{ margin: '4px 0', color: 'var(--text-secondary)', fontSize: '12px' }}>{b.sample.slice(0, 8).map((x, k) => <div key={k} style={{ overflowWrap: 'anywhere' }}>• {x}</div>)}{b.count > 8 ? <div style={{ color: 'var(--text-muted)' }}>… ve {b.count - 8} iş daha</div> : null}</div>}
+                {b.why !== 'kimlik' && <button type="button" style={{ ...btn, marginTop: '4px' }} disabled={!!busy} onClick={() => void approve(b)}>Bunlar benim: onayla ve yaz</button>}
+              </div>
+            ))}
+          </div>
+        )}
 
         <div style={label}>1. Bağlantı</div>
         <input value={cfg.loginUrl} onChange={(e) => update({ ...cfg, loginUrl: e.target.value.trim() })} placeholder="Giriş sayfasının adresi (örn. https://protracker.sirket.com/Account/Login)" style={field} />
@@ -219,9 +285,10 @@ export default function AssignedTasksModal({ onSyncNow, onConfigChanged, onClose
               </div>
               {p && (
                 <div style={{ marginTop: '10px', borderTop: '1px solid var(--border-color)', paddingTop: '8px' }}>
-                  <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '6px' }}>{p.rows.length} kayıt bulundu, {p.tasks.length} iş okunacak. Alanlar doğru eşleşmediyse düzeltin:</div>
+                  {selectMine(p.rows, p.mapping, s, cfg.me || []).identity === 'yok' && <div style={{ fontSize: '12px', color: 'var(--warning-color)', marginBottom: '6px' }}>Kimlik ya da atanan filtresi yok: bu kaynağa hiçbir şey yazılmaz. "Kimlik" bölümünü doldurun ve Atanan sütununu seçin.</div>}
+                  <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '6px' }}>{p.rows.length} kayıt bulundu, {p.tasks.length} iş size ait okunacak. Alanlar doğru eşleşmediyse düzeltin:</div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                    {([['id', 'Numara'], ['title', 'Başlık'], ['status', 'Durum'], ['due', 'Bitiş'], ['project', 'Proje'], ['client', 'Müşteri']] as [keyof Mapping, string][]).map(([k, lab]) => (
+                    {([['id', 'Numara'], ['title', 'Başlık'], ['status', 'Durum'], ['due', 'Bitiş'], ['project', 'Proje'], ['client', 'Müşteri'], ['assignee', 'Atanan']] as [keyof Mapping, string][]).map(([k, lab]) => (
                       <label key={k} style={{ fontSize: '11px', color: 'var(--text-muted)', display: 'flex', flexDirection: 'column', gap: '2px', flex: '1 1 130px' }}>
                         {lab}
                         <select value={p.mapping[k] || ''} onChange={(e) => setMapping(i, k, e.target.value)} style={field}>
@@ -278,6 +345,13 @@ export default function AssignedTasksModal({ onSyncNow, onConfigChanged, onClose
           İpucu: Kartlar ekrana arka plandan yükleniyorsa tarayıcıda F12 &gt; Network'te kartları getiren isteğe sağ tıklayıp <b>Copy as cURL</b> ile kopyalayın ve buraya yapıştırın. Çerez ve token bilgileri otomatik atılır, kaydedilmez.
         </div>
 
+
+        <div style={label}>Kimlik: yalnız bana atananlar</div>
+        <input value={meText} onChange={(e) => setMe(e.target.value)} placeholder="Adınız, e-postanız, kısaltmanız (virgülle): örn. Akif, akif@sirket.com, AY" style={field} />
+        <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '5px', lineHeight: 1.5 }}>
+          Atanan sütununda bunlardan biri geçen işler "sizin" sayılır (büyük/küçük harf ve Türkçe harf farkı yok; 3 harf ve altı kısaltmalar yalnız tam sözcük olarak eşleşir). Kimlik ya da kaynakta bir atanan filtresi yoksa hiçbir şey yazılmaz: yönetici yetkisi verilse bile başkalarının işleri gelmez.
+        </div>
+
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '12px' }}>
           <button type="button" style={{ ...btn, opacity: busy ? 0.6 : 1 }} disabled={!!busy || !cfg.loginUrl || cfg.sources.length === 0 || !cred.has} onClick={runPreview}><RefreshCw size={14} /> {busy === 'preview' ? 'Okunuyor…' : 'Önizle'}</button>
         </div>
@@ -330,6 +404,31 @@ export default function AssignedTasksModal({ onSyncNow, onConfigChanged, onClose
           <div style={{ marginTop: '6px', display: 'flex', gap: '6px', alignItems: 'flex-start', fontSize: '12px', color: 'var(--warning-color)' }}>
             <AlertTriangle size={14} style={{ flexShrink: 0, marginTop: '1px' }} />
             <span>Otomatik çekme durdu: sorun düzeltilene kadar (şifre ya da ayar) tekrar denenmeyecek. Hesabınız kilitlenmesin diye yanlış şifreyle yeniden denenmez.</span>
+          </div>
+        )}
+
+
+        <div style={label}>5. Temizlik: yanlış gelen işler</div>
+        <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginBottom: '6px', lineHeight: 1.5 }}>
+          Önce yukarıda kimliği ayarlayıp <b>Önizle</b> ile kaynakları okuyun. Sonra size ait OLMAYAN eşitleme satırları listelenir; siz seçip silersiniz. Elle yazdığınız görevlere dokunulmaz (yalnız [kaynak:…] ve [kdurum:…] etiketli satırlar).
+        </div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+          <button type="button" style={btn} onClick={findForeign} disabled={!contents}>Bana ait olmayan işleri bul</button>
+          <button type="button" style={btn} onClick={() => void clearLog()} disabled={!saveNote}>Bildirim günlüğünü temizle</button>
+        </div>
+        {cleanMsg && <div style={{ marginTop: '6px', fontSize: '12.5px', color: 'var(--text-secondary)', overflowWrap: 'anywhere' }}>{cleanMsg}</div>}
+        {foreign && foreign.length > 0 && (
+          <div style={{ ...card, marginTop: '8px' }}>
+            <div style={{ fontSize: '12.5px', fontWeight: 600, marginBottom: '4px' }}>{foreign.length} satır size ait görünmüyor:</div>
+            <div style={{ maxHeight: '220px', overflowY: 'auto', fontSize: '12px' }}>
+              {foreign.map((f, k) => (
+                <label key={f.path + f.lineIdx} style={{ display: 'flex', gap: '6px', alignItems: 'flex-start', padding: '2px 0', cursor: 'pointer' }}>
+                  <input type="checkbox" checked={f.on} onChange={(e) => setForeign(foreign.map((x, j) => (j === k ? { ...x, on: e.target.checked } : x)))} style={{ marginTop: '2px' }} />
+                  <span style={{ overflowWrap: 'anywhere' }}><span style={{ color: 'var(--text-muted)' }}>{f.id}</span> · {f.text} <span style={{ color: 'var(--text-muted)' }}>({f.path.replace(/\.md$/i, '')})</span></span>
+                </label>
+              ))}
+            </div>
+            <button type="button" style={{ ...btn, marginTop: '6px' }} onClick={() => void deleteForeign()} disabled={!foreign.some(f => f.on)}><Trash2 size={14} /> Seçilenleri kasadan sil ({foreign.filter(f => f.on).length})</button>
           </div>
         )}
 

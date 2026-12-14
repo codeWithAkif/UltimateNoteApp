@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Check, Plus, X, Pencil, Bell, FileText, RotateCcw } from 'lucide-react';
 import {
   type Followup, type Report, type Suggestion, NEDENLER, ymd, addDays, isOpen, classify, daysWaiting, addFollowup, patchFollowup, closeFollowup, postpone, parseQuick, buildWeekly, fold, type Tone,
@@ -120,7 +121,12 @@ export default function FollowupsPanel(p: Props) {
               {s.rows.map(r => <div key={r.id} style={{ fontSize: 12.5 }}>• {r.baslik} <span style={lab}>({r.alt})</span></div>)}
             </div>
           ))}
-          {p.report.haftalik && <WeeklyBlock w={p.report.haftalik} />}
+          {p.report.haftalik && (
+            <div style={{ marginTop: 8, paddingTop: 6, borderTop: border, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <span style={{ fontSize: 12.5 }}>Haftalık özet: <b>{p.report.haftalik.kapanan.length}</b> kapandı · <b>{p.report.haftalik.bekleyen}</b> bekliyor</span>
+              <button type="button" style={btn} onClick={() => setShowWeekly(true)}>Büyük aç</button>
+            </div>
+          )}
         </div>
       )}
 
@@ -147,7 +153,7 @@ export default function FollowupsPanel(p: Props) {
         <span style={{ flex: 1 }} />
         <button type="button" style={btn} onClick={() => setShowWeekly(v => !v)}>Haftalık özet</button>
       </div>
-      {showWeekly && <div style={card}><WeeklyBlock w={weekly} /></div>}
+      {showWeekly && <WeeklyModal w={weekly} open={open} today={today} onClose={() => setShowWeekly(false)} />}
 
       {open.length === 0 && <div style={{ ...card, color: 'var(--text-muted)' }}>Takipte iş yok. Bir müşteriden dönüş ya da onay bekliyorsanız yukarıya yazın; sabah raporunda hatırlatılır.</div>}
       {groups.map(g => (
@@ -201,13 +207,66 @@ export default function FollowupsPanel(p: Props) {
   );
 }
 
-function WeeklyBlock({ w }: { w: ReturnType<typeof buildWeekly> }) {
-  return (
-    <div style={{ marginTop: 8, paddingTop: 6, borderTop: border, fontSize: 12.5 }}>
-      <div style={{ fontWeight: 700, fontSize: 11.5, color: 'var(--text-secondary)' }}>Haftalık özet (son 7 gün)</div>
-      <div>Kapanan: <b>{w.kapanan.length}</b>{w.vazgecilen ? ` · vazgeçilen: ${w.vazgecilen}` : ''} · hâlâ bekleyen: <b>{w.bekleyen}</b></div>
-      {w.kapanan.slice(0, 4).map(f => <div key={f.id} style={{ color: 'var(--text-muted)' }}>✓ {[f.kim, f.baslik].filter(Boolean).join(' · ')}</div>)}
-      {w.enUzun.length > 0 && <div style={{ marginTop: 3 }}>En uzun süredir bekleyenler:{w.enUzun.map(x => <div key={x.f.id} style={{ color: 'var(--text-muted)' }}>• {[x.f.kim, x.f.baslik].filter(Boolean).join(' · ')} ({x.gun} gün)</div>)}</div>}
+// Haftalık özet: sayfanın ortasında büyük yazılı pencere. Her madde ayrı bir satır kartı (renkli sol şerit, ayrı boşluk) olduğundan tek tek ayırt edilir. Esc, dışarı tıklama ya da Kapat ile kapanır.
+function WeeklyModal({ w, open, today, onClose }: { w: ReturnType<typeof buildWeekly>; open: Followup[]; today: string; onClose: () => void }) {
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } };
+    window.addEventListener('keydown', k, true);
+    return () => window.removeEventListener('keydown', k, true);
+  }, [onClose]);
+  const longest = [...open].sort((a, b) => daysWaiting(b, today) - daysWaiting(a, today)).slice(0, 8);
+  const row = (color: string): React.CSSProperties => ({ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px', borderRadius: 10, background: 'var(--bg-tertiary)', border, borderLeft: `5px solid ${color}`, fontSize: 16, lineHeight: 1.35 });
+  const sub: React.CSSProperties = { fontSize: 13.5, color: 'var(--text-muted)', marginTop: 2 };
+  const head = (t: string, n: number): React.ReactNode => <div style={{ margin: '20px 0 8px', fontSize: 13, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--text-secondary)' }}>{t} <span style={{ color: 'var(--text-muted)' }}>· {n}</span></div>;
+  const tile = (n: number, t: string, color: string) => (
+    <div style={{ flex: '1 1 150px', padding: '12px 14px', borderRadius: 12, background: 'var(--bg-tertiary)', border, borderTop: `4px solid ${color}` }}>
+      <div style={{ fontSize: 34, fontWeight: 700, lineHeight: 1.1, color }}>{n}</div>
+      <div style={{ fontSize: 14, color: 'var(--text-secondary)', marginTop: 2 }}>{t}</div>
     </div>
+  );
+  return createPortal(
+    <div role="dialog" aria-modal="true" aria-label="Haftalık özet" data-agent-ignore="1" onClick={onClose}
+      style={{ position: 'fixed', inset: 0, zIndex: 2147483000, background: 'rgba(var(--sh-rgb), 0.6)', display: 'grid', placeItems: 'center', padding: 16 }}>
+      <div onClick={e => e.stopPropagation()} style={{ width: 'min(680px, 100%)', maxHeight: '88vh', overflowY: 'auto', boxSizing: 'border-box', background: 'var(--bg-secondary)', border, borderRadius: 16, padding: '22px 24px', color: 'var(--text-primary)', boxShadow: '0 24px 60px rgba(var(--sh-rgb), 0.5)' }}>
+        <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
+          <div style={{ flex: 1 }}>
+            <div style={{ fontSize: 24, fontWeight: 700 }}>Haftalık özet</div>
+            <div style={{ fontSize: 14, color: 'var(--text-muted)', marginTop: 2 }}>{dayLabel(addDays(today, -7))} – {dayLabel(today)} · son 7 gün</div>
+          </div>
+          <button type="button" onClick={onClose} aria-label="Kapat" style={{ ...btn, padding: '6px 9px' }}><X size={16} /></button>
+        </div>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 16 }}>
+          {tile(w.kapanan.length, 'kapandı (geldi)', 'var(--success-color)')}
+          {tile(w.vazgecilen, 'vazgeçildi', 'var(--text-muted)')}
+          {tile(w.bekleyen, 'hâlâ bekliyor', 'var(--warning-color)')}
+        </div>
+
+        {head('Bu hafta kapananlar', w.kapanan.length)}
+        {w.kapanan.length === 0
+          ? <div style={{ ...row('var(--border-color)'), color: 'var(--text-muted)' }}>Bu hafta kapanan iş yok.</div>
+          : <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>{w.kapanan.slice(0, 12).map(f => (
+            <div key={f.id} style={row('var(--success-color)')}>
+              <Check size={20} style={{ color: 'var(--success-color)', flex: 'none' }} />
+              <div style={{ minWidth: 0 }}><div style={{ fontWeight: 600, overflowWrap: 'anywhere' }}>{f.baslik}</div><div style={sub}>{[f.kim, f.proje].filter(Boolean).join(' · ')}{f.kim || f.proje ? ' · ' : ''}{dayLabel(f.kapandi)} kapandı</div></div>
+            </div>))}</div>}
+
+        {head('En uzun süredir bekleyenler', longest.length)}
+        {longest.length === 0
+          ? <div style={{ ...row('var(--border-color)'), color: 'var(--text-muted)' }}>Bekleyen iş yok.</div>
+          : <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>{longest.map(f => {
+            const d = daysWaiting(f, today), color = d >= 7 ? 'var(--danger-color)' : d >= 3 ? 'var(--warning-color)' : 'var(--accent-color)';
+            return (
+              <div key={f.id} style={row(color)}>
+                <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontWeight: 600, overflowWrap: 'anywhere' }}>{f.baslik}</div><div style={sub}>{[f.kim, f.proje, f.neden].filter(Boolean).join(' · ')}{f.kontrol ? `${f.kim || f.proje || f.neden ? ' · ' : ''}kontrol ${dayLabel(f.kontrol)}` : ''}</div></div>
+                <div style={{ textAlign: 'right', flex: 'none' }}><div style={{ fontSize: 24, fontWeight: 700, lineHeight: 1, color }}>{d}</div><div style={{ fontSize: 12, color: 'var(--text-muted)' }}>gündür</div></div>
+              </div>);
+          })}</div>}
+
+        <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 20 }}>
+          <button type="button" onClick={onClose} style={{ ...btnP, fontSize: 14, padding: '8px 20px' }}>Kapat</button>
+        </div>
+      </div>
+    </div>,
+    document.body
   );
 }

@@ -3,10 +3,12 @@
 // bilgi yoksa ekibin "Atananlar/{Ekip}.md" notuna. Yalnızca okur; şirket uygulamasına hiçbir şey yazılmaz. Giriş başarısızsa otomatik çekme DURUR.
 
 import {
-  loadCfg, loadState, saveState, rowsFromResult, guessMapping, toTasks, applyTasksToNote, notePathFor, noteFileName, slugOfName, applyFilter,
+  loadCfg, saveCfg, loadState, saveState, rowsFromResult, guessMapping, toTasks, applyTasksToNote, notePathFor, noteFileName, slugOfName, applyFilter,
   nk, mapKey, type AssignedState, type AssignedTask, type SourceResult, type ProjectMapEntry, type PendingItem
 } from './assignedTasks';
 import { diffTasks, appendLog, NOTIFY_LOG_PATH } from './assignedNotify';
+import { selectMine, sigOf, gateCheck } from './assignedGuard';
+import type { BlockedItem } from './assignedTasks';
 import { isNestedUnderProjeler } from '../quickSlots';
 
 export const isAssignedSupported = (): boolean => typeof window !== 'undefined' && !!(window as any).electron?.taskSourceSync;
@@ -84,14 +86,42 @@ export const runAssignedSync = async (deps: SyncDeps): Promise<AssignedState> =>
   const seenItems = new Map<string, { task: AssignedTask; label: string }>();
   const dests = new Map<string, Dest>(); // aynı notaya giden görevler birleştirilir (tek yazım)
   const notePaths = deps.notePaths ? deps.notePaths() : [];
+
+  // Güvenlik kapısı (yönetici yetkisi herkesin işini döndürebilir): her kaynak için, yazmadan önce
+  //  1) kimlik: takma adlar + atanan sütunu (ya da elle konmuş satır filtresi) yoksa o kaynağa HİÇBİR ŞEY yazılmaz,
+  //  2) ayar yeni/değişmişse ya da iş sayısı onaylı sayıya göre aniden katlanmışsa yazılmadan önce kullanıcıya önizleme + onay sorulur.
+  const me = cfg.me || [];
+  const perSrc = new Map<number, { n: number; titles: string[]; identity: string; name: string; rawN: number; mapping: any }>();
   for (let i = 0; i < results.length; i++) {
+    const idx = (results[i] as any).sourceIndex ?? i, src = cfg.sources[idx]; if (!src) continue;
+    const { fields, rows } = rowsFromResult(results[i]);
+    const mapping = { ...guessMapping(fields), ...(src.mapping || {}) };
+    if (!mapping.title) continue;
+    const sel = selectMine(rows, mapping, src, me), ts = toTasks(sel.rows, mapping, src.statusMap);
+    const e = perSrc.get(idx) || { n: 0, titles: [], identity: sel.identity, name: results[i].name || src.name, rawN: 0, mapping };
+    e.n += ts.length; e.rawN += rows.length; if (sel.identity === 'yok') e.identity = 'yok'; if (e.titles.length < 12) e.titles.push(...ts.slice(0, 12 - e.titles.length).map(t => `${t.id} · ${t.title}${t.project ? ` (${t.project})` : ''}`));
+    perSrc.set(idx, e);
+  }
+  const blocked: BlockedItem[] = [], blockedIdx = new Set<number>(), cfgChanged: number[] = [];
+  for (const [idx, e] of perSrc) {
+    const src = cfg.sources[idx], sig = sigOf(src, e.mapping, me);
+    if (e.identity === 'yok') { blocked.push({ i: idx, name: e.name, why: 'kimlik', count: e.rawN, sample: [], sig }); blockedIdx.add(idx); continue; }
+    if (e.n === 0) continue;
+    const g = gateCheck(src.approved, sig, e.n);
+    if (g) { blocked.push({ i: idx, name: e.name, why: g.why, count: e.n, prev: g.prev, sample: e.titles, sig }); blockedIdx.add(idx); continue; }
+    if (!src.approved || src.approved.count !== e.n) { src.approved = { sig, count: e.n }; cfgChanged.push(idx); } // onaylı sayı güncel kalsın (ani artış karşılaştırması bununla yapılır)
+  }
+  if (cfgChanged.length) saveCfg(cfg);
+
+  for (let i = 0; i < results.length; i++) {
+    if (blockedIdx.has((results[i] as any).sourceIndex ?? i)) continue;
     const src = cfg.sources[(results[i] as any).sourceIndex ?? i];
     if (!src) continue;
     const teamName = results[i].name || src.name;
     const { fields, rows } = rowsFromResult(results[i]);
     const mapping = { ...guessMapping(fields), ...(src.mapping || {}) };
     if (!mapping.title) { problems.push(`"${teamName}": başlık alanı bulunamadı`); continue; }
-    const tasks = toTasks(applyFilter(rows, src.filter), mapping, src.statusMap);
+    const tasks = toTasks(selectMine(rows, mapping, src, me).rows, mapping, src.statusMap);
     total += tasks.length;
     if (tasks.length === 0) continue; // boş sonuç notu değiştirmez
     const resolved = await resolveDestinations(tasks, teamName, { notePaths, clientsFolder: deps.clientsFolder || 'Müşteriler', readNote: deps.readNote, projectMap: cfg.projectMap });
@@ -134,7 +164,7 @@ export const runAssignedSync = async (deps: SyncDeps): Promise<AssignedState> =>
   }
   return finish({
     lastSync: now, lastCode: problems.length ? 'partial' : 'ok', lastError: problems.join(' · '),
-    paused: false, pending, seen: diff.seen, changes,
-    summary: `${total} iş okundu · ${added} yeni · ${updated} güncellendi · ${completed} tamamlandı${waiting ? ` · ${waiting} iş eşleme bekliyor` : ''}${changes ? ` · ${changes} değişiklik telefona bildirildi` : ''}`
+    paused: false, pending, seen: diff.seen, changes, blocked,
+    summary: `${blocked.length ? `${blocked.length} kaynak onay/kimlik bekliyor (yazılmadı) · ` : ''}${total} iş okundu · ${added} yeni · ${updated} güncellendi · ${completed} tamamlandı${waiting ? ` · ${waiting} iş eşleme bekliyor` : ''}${changes ? ` · ${changes} değişiklik telefona bildirildi` : ''}`
   });
 };
