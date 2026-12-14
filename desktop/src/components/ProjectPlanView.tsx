@@ -27,6 +27,8 @@ const CSS = `
 .pp-row{display:flex;align-items:center;gap:12px;padding:6px 0;font-size:15px;line-height:1.4}
 .pp-row.done .pp-t{text-decoration:line-through;color:var(--text-muted)}
 .pp-t{flex:1;min-width:0;overflow-wrap:anywhere}
+.pp-follow{flex:none;cursor:pointer;font:inherit;font-size:11.5px;padding:2px 10px;border-radius:999px;border:1px solid ${C.wait};background:transparent;color:${C.wait}}
+.pp-follow:hover{background:rgba(var(--accent-rgb),.12)}
 .pp-chip{flex:none;font-size:11.5px;padding:2px 10px;border-radius:999px;border:1px solid ${C.doing};color:${C.doing}}
 .pp-sec{margin:26px 0 10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:${C.wait};font-weight:700}
 .pp-empty{padding:30px;text-align:center;color:var(--text-muted);border:1px dashed var(--border-color);border-radius:12px;font-size:14px;line-height:1.7}
@@ -37,7 +39,7 @@ const Icon: React.FC<{ s: PlanStatus; onClick?: () => void; label: string }> = (
   <StatusMark s={s} size={24} onClick={onClick} label={label} title={onClick ? 'Durumu değiştir: yapılacak → sırada → bitti' : undefined} />
 );
 
-export default function ProjectPlanView({ name, content, onSaveNote }: { name: string; content: string; onSaveNote?: (text: string) => Promise<void> | void }) {
+export default function ProjectPlanView({ name, content, onSaveNote, takipProje }: { name: string; content: string; onSaveNote?: (text: string) => Promise<void> | void; takipProje?: string }) {
   const [local, setLocal] = useState<string | null>(null); // kaydedilen metin not yenilenene kadar yerelde tutulur: tıklama anında görünür
   useEffect(() => { setLocal(null); }, [content]);
   const text = local ?? content;
@@ -102,6 +104,7 @@ export default function ProjectPlanView({ name, content, onSaveNote }: { name: s
                 <div key={task.line} className="pp-row wait">
                   <Icon s="wait" onClick={onSaveNote ? () => toggle(task) : undefined} label={`${task.text}: beklemede`} />
                   <span className="pp-t">{task.text}{phase ? <span className="pp-wp"> · {phase}</span> : null}</span>
+                  {takipProje && <button type="button" className="pp-follow" onClick={() => window.dispatchEvent(new CustomEvent('followup-quick-add', { detail: { baslik: task.text, proje: takipProje } }))} title="Asistan > Takip: sabah raporunda hatırlatılır">Takibe al</button>}
                 </div>
               ))}
             </div>

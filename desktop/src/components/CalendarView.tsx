@@ -1,5 +1,7 @@
-﻿import type { CalendarNavRequest } from '../quickSlots';
-import React, { useState, useEffect, useRef } from 'react';
+﻿import FollowupStrip from './FollowupStrip';
+import { FOLLOW_PATH, parseFollowups, ymd as fYmd } from '../services/assistant/followups';
+import type { CalendarNavRequest } from '../quickSlots';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import NotesView from './NotesView';
 import DayNoteCards from './DayNoteCards';
 import { createPortal } from 'react-dom';
@@ -728,6 +730,15 @@ export default function CalendarView({
   // artık HER platformda varsayılan olarak "Günlük" görünümüyle açılıyor.
   const [viewMode, setViewMode] = useState<'month' | 'week' | 'threeDay' | 'day'>('day');
   const [currentDate, setCurrentDate] = useState(new Date());
+  // Takip şeridi için görünen tarih aralığı (gün / 3 gün / hafta (Pzt-Paz) / ay)
+  const followItems = useMemo(() => parseFollowups(fileContents[FOLLOW_PATH]), [fileContents]);
+  const followRange = useMemo((): [string, string] => {
+    const d = new Date(currentDate); d.setHours(0, 0, 0, 0);
+    if (viewMode === 'day') return [fYmd(d), fYmd(d)];
+    if (viewMode === 'threeDay') { const e = new Date(d); e.setDate(e.getDate() + 2); return [fYmd(d), fYmd(e)]; }
+    if (viewMode === 'week') { const st = new Date(d); st.setDate(st.getDate() - ((st.getDay() + 6) % 7)); const e = new Date(st); e.setDate(e.getDate() + 6); return [fYmd(st), fYmd(e)]; }
+    return [fYmd(new Date(d.getFullYear(), d.getMonth(), 1)), fYmd(new Date(d.getFullYear(), d.getMonth() + 1, 0))];
+  }, [viewMode, currentDate]);
   // Panelde gösterilecek not: seçilen görevin notu; seçim yoksa o günün günlük notu (varsa).
   const dailyNotePath = `Günlükler/${format(currentDate, 'yyyy-MM-dd')}.md`;
   const notePathNow: string | null = selectedTaskNotePath || (fileContents[dailyNotePath] !== undefined ? dailyNotePath : null);
@@ -3452,6 +3463,8 @@ export default function CalendarView({
             </span>
           </div>
         )}
+
+        <FollowupStrip items={followItems} from={followRange[0]} to={followRange[1]} />
 
         {/* Header Bar */}
         <div className="calendar-workspace-header">

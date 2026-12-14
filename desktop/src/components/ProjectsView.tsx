@@ -1268,7 +1268,7 @@ export default function ProjectsView({ navRequest, onNavHandled, timelineItems, 
             return (
               <div style={{ padding: '24px', overflowY: 'auto', height: '100%' }}>
                 {planToggle}
-                <ProjectPlanView name={selectedProject} content={pn ? scannedContents[pn.path] || '' : ''} onSaveNote={pn && onSaveNote ? (t) => onSaveNote(pn.path, t) : undefined} />
+                <ProjectPlanView name={selectedProject} takipProje={selectedProject} content={pn ? scannedContents[pn.path] || '' : ''} onSaveNote={pn && onSaveNote ? (t) => onSaveNote(pn.path, t) : undefined} />
               </div>
             );
           })()}

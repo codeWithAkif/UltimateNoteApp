@@ -1,5 +1,8 @@
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { isProjectNote } from '../quickSlots';
+import FollowupsPanel, { type FollowSettings } from './FollowupsPanel';
+import FollowupQuickAdd from './FollowupQuickAdd';
+import { FOLLOW_PATH, parseFollowups, serializeFollowups, addFollowup, buildReport, suggestFromNotes, clientMap as followClientMap, isOpen, classify, ymd as fYmd, type Followup, type Report, type Suggestion } from '../services/assistant/followups';
 import { Hand, Orbit, Settings2, Sparkles, X, Send, Check, Mic, Navigation, FileText, Bell, Repeat, MousePointerClick, RefreshCw, Undo2, Trash2, Square } from 'lucide-react';
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
@@ -68,7 +71,13 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
   openNote: (path: string) => void | Promise<void>;
 }) {
   const [open, setOpen] = useState<boolean>(() => { try { return localStorage.getItem('assistant_open_v1') === '1'; } catch { return false; } });
-  const [view, setView] = useState<'sohbet' | 'kurallar'>('sohbet');
+  const [view, setView] = useState<'sohbet' | 'kurallar' | 'takip'>('sohbet');
+  // Takip (bekleyen işler): sabah raporu, hızlı ekleme (Ctrl+Shift+B), Plan/proje ekranından "takibe al"
+  const [quickOpen, setQuickOpen] = useState(false);
+  const [quickPreset, setQuickPreset] = useState<{ baslik?: string; proje?: string } | null>(null);
+  const [report, setReport] = useState<Report | null>(null);
+  const [followSet, setFollowSetS] = useState<FollowSettings>(() => { try { const v = JSON.parse(localStorage.getItem('followup_settings_v1') || '{}'); return { time: /^\d{2}:\d{2}$/.test(v.time) ? v.time : '08:30', onlyDue: !!v.onlyDue }; } catch { return { time: '08:30', onlyDue: false }; } });
+  const [dismissedSug, setDismissedSug] = useState<Set<string>>(() => { try { return new Set<string>(JSON.parse(localStorage.getItem('followup_dismissed_v1') || '[]')); } catch { return new Set<string>(); } });
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [input, setInput] = useState('');
   const [listening, setListening] = useState(false);
@@ -140,6 +149,7 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && !e.shiftKey && !e.altKey) { e.preventDefault(); setOpenP(!open); }
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'j' && !e.altKey) { e.preventDefault(); setHolo(v => !v); }
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'u' && !e.altKey) { e.preventDefault(); setSpace(v => !v); }
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'b' && !e.altKey) { e.preventDefault(); setQuickPreset(null); setQuickOpen(v => !v); }
     };
     window.addEventListener('keydown', h);
     return () => window.removeEventListener('keydown', h);
@@ -169,6 +179,61 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
     return () => clearInterval(id);
   }, [ready]);
   useEffect(() => { if (ready && nativeScheduling()) void syncNativeRules(rulesRef.current); }, [ready, rulesSig]);
+
+  // ---------------- Takip: bekleyen işler, sabah raporu, notlardan öneri ----------------
+  const followItems = useMemo(() => parseFollowups(fileContents[FOLLOW_PATH]), [fileContents]);
+  const followRef = useRef(followItems); followRef.current = followItems;
+  const followSetRef = useRef(followSet); followSetRef.current = followSet;
+  const setFollowSet = (s: FollowSettings) => { setFollowSetS(s); try { localStorage.setItem('followup_settings_v1', JSON.stringify(s)); } catch { /* yoksay */ } };
+  const saveFollow = async (next: Followup[]) => { await writeNote(FOLLOW_PATH, serializeFollowups(next)); };
+  const followDue = useMemo(() => { const t = fYmd(new Date()); return followItems.filter(f => isOpen(f) && ['gecikti', 'bugun'].includes(classify(f, t).tone)).length; }, [followItems]);
+  const followOpen = useMemo(() => followItems.filter(isOpen).length, [followItems]);
+  const followProjects = useMemo(() => (view === 'takip' || quickOpen ? Object.entries(fileContents).filter(([p, c]) => /\.md$/i.test(p) && isProjectNote(p, c)).map(([p]) => (p.split('/').pop() || p).replace(/\.md$/i, '')).sort((a, b) => a.localeCompare(b, 'tr')) : []), [view, quickOpen, fileContents]);
+  const followClients = useMemo(() => (view === 'takip' ? followClientMap(Object.keys(fileContents)) : new Map<string, string>()), [view, fileContents]);
+  const followSuggestions: Suggestion[] = useMemo(() => (open && view === 'takip' ? suggestFromNotes(fileContents, followItems, dismissedSug) : []), [open, view, fileContents, followItems, dismissedSug]);
+  const dismissSuggestion = (s: Suggestion) => setDismissedSug(prev => { const n = new Set(prev); n.add(s.key); try { localStorage.setItem('followup_dismissed_v1', JSON.stringify([...n].slice(-500))); } catch { /* yoksay */ } return n; });
+  const showTakip = () => { setOpenP(true); setView('takip'); };
+  // Sabah raporu: ayarlı saatten sonra, o gün henüz verilmediyse (program kapalıydıysa açılışta hemen) rapor kartı + bildirim. Aynı gün ikinci kez verilmez.
+  const runReport = (force: boolean) => {
+    const now = new Date(), s = followSetRef.current, [h, m] = s.time.split(':').map(Number), at = new Date(now); at.setHours(h, m, 0, 0);
+    let last = ''; try { last = localStorage.getItem('followup_last_report_v1') || ''; } catch { /* yoksay */ }
+    if (!force && (now < at || last === fYmd(now))) return;
+    try { localStorage.setItem('followup_last_report_v1', fYmd(now)); } catch { /* yoksay */ }
+    const r = buildReport(followRef.current, now, { onlyDue: force ? false : s.onlyDue, forceWeekly: force });
+    if (force) { setReport(r); showTakip(); return; }
+    if (r.empty) return;
+    setReport(r);
+    void notifyNow(r.title, r.body, showTakip);
+  };
+  const runReportRef = useRef(runReport); runReportRef.current = runReport;
+  useEffect(() => {
+    if (!ready) return;
+    runReportRef.current(false);
+    const id = setInterval(() => runReportRef.current(false), 60000);
+    return () => clearInterval(id);
+  }, [ready]);
+  // Telefon: bir sonraki rapor saatine sabit metinli yerel bildirim kurulur (uygulama kapalıyken de gelsin); içeriği o günün sayılarından hesaplanır
+  useEffect(() => {
+    if (!ready || !nativeScheduling()) return;
+    const KEY = 'followup_native_at_v1';
+    const t = setTimeout(() => {
+      void (async () => {
+        try { const prev = Number(localStorage.getItem(KEY)); if (prev) await cancelReminderNative(new Date(prev)); } catch { /* yoksay */ }
+        const [h, m] = followSet.time.split(':').map(Number), at = new Date(); at.setHours(h, m, 0, 0); if (at.getTime() <= Date.now() + 60000) at.setDate(at.getDate() + 1);
+        const r = buildReport(followItems, at, { onlyDue: followSet.onlyDue });
+        if (r.empty) { try { localStorage.removeItem(KEY); } catch { /* yoksay */ } return; }
+        if (await scheduleReminderNative(r.title, r.body, at)) { try { localStorage.setItem(KEY, String(at.getTime())); } catch { /* yoksay */ } }
+      })();
+    }, 2500);
+    return () => clearTimeout(t);
+  }, [ready, followItems, followSet.time, followSet.onlyDue]);
+  // Başka ekranlardan: "takibe al" (Plan görünümü) ve Takvim şeridinden Takip sekmesini aç
+  useEffect(() => {
+    const quick = (e: Event) => { const d = (e as CustomEvent).detail || null; setQuickPreset(d); setQuickOpen(true); };
+    const openT = () => showTakip();
+    window.addEventListener('followup-quick-add', quick); window.addEventListener('open-takip', openT);
+    return () => { window.removeEventListener('followup-quick-add', quick); window.removeEventListener('open-takip', openT); };
+  }, []);
 
   // ---------------- kart işlemleri ----------------
   // Otomatik mod (varsayılan açık): net eylemler onay beklemeden uygulanır. Belirsiz olanlar (birden çok eşleşme, eşleşmeyen proje, önizleme gerektirenler) yine kartla sorar.
@@ -235,6 +300,12 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
     const [y, m, d] = tarih.split('-').map(Number), [h, mi] = saat.split(':').map(Number);
     const native = await scheduleReminderNative(baslik, mesaj || 'Hatırlatma', new Date(y, m - 1, d, h, mi));
     return { path, native };
+  };
+  const doFollow = async (msgId: string, c: CardT) => {
+    const a = c.a; if (!a.baslik) return;
+    const next = addFollowup(parseFollowups(filesRef.current[FOLLOW_PATH]), { baslik: a.baslik, kim: a.kim, proje: a.proje, kontrol: a.tarih, kaynak: 'sohbet' });
+    await writeNote(FOLLOW_PATH, serializeFollowups(next));
+    patchCard(msgId, c.id, { state: 'yapildi', not: 'Takibe alındı. Takip sekmesinde görürsünüz; kontrol gününden itibaren sabah raporunda çıkar.' });
   };
   const doRemind = async (msgId: string, c: CardT) => {
     const a = c.a; if (!a.tarih || !a.saat || !a.baslik) return;
@@ -638,6 +709,7 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
   const autoOk = (c: CardT): boolean => {
     const a = c.a;
     switch (a.tur) {
+      case 'takip_ekle': return !!a.baslik;
       case 'hatirlat': case 'otomasyon': case 'alisveris': case 'butce': case 'gunluk': case 'kelime_ekle': case 'ortam': case 'git': return true;
       case 'kart_ekle': return !!a.kartlar?.length;
       case 'not_olustur': return filesRef.current[`${(a.klasor || '').split('/').map(sanitizeName).filter(Boolean).join('/')}${a.klasor ? '/' : ''}${sanitizeName(a.baslik || '')}.md`] === undefined;
@@ -653,6 +725,7 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
   const runCard = async (msgId: string, c: CardT) => {
     const a = c.a;
     switch (a.tur) {
+      case 'takip_ekle': return doFollow(msgId, c);
       case 'hatirlat': return doRemind(msgId, c);
       case 'otomasyon': return doRule(msgId, c);
       case 'gorev': return doTask(msgId, c);
@@ -916,6 +989,13 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
         {c.state !== 'yapildi' && stateNote(c)}
       </div>
     );
+    if (a.tur === 'takip_ekle') return (
+      <div key={c.id} style={card}>{head(<Bell size={14} />, `Takip: ${a.baslik}`)}
+        <div style={lab}>{[a.kim && `Kimden: ${a.kim}`, a.proje && `Proje: ${a.proje}`, a.tarih ? `Kontrol: ${ymdLabel(a.tarih)}` : 'Kontrol tarihi yok'].filter(Boolean).join(' · ')}</div>
+        {!done && c.state !== 'hata' && <div style={{ display: 'flex', gap: '6px', marginTop: '6px' }}><button type="button" style={btnP} onClick={() => void doFollow(m.id, c)}><Check size={13} /> Takibe al</button></div>}
+        {stateNote(c)}
+      </div>
+    );
     if (a.tur === 'hatirlat') return (
       <div key={c.id} style={card}>{head(<Bell size={14} />, `Hatırlatma: ${a.baslik}`)}
         <div style={lab}>{ymdLabel(a.tarih || '')} · {a.saat}</div>
@@ -1125,6 +1205,10 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
             onClose={() => { setHolo(false); setHoloBrief(false); }} />
         </Suspense>
       )}
+      {quickOpen && (
+        <FollowupQuickAdd preset={quickPreset} projects={followProjects} onClose={() => setQuickOpen(false)}
+          onSave={async (v) => { await saveFollow(addFollowup(followRef.current, { ...v, kaynak: 'hızlı' })); }} />
+      )}
       {space && (
         <Suspense fallback={null}>
           <NoteSpace files={fileContents} onOpenInApp={(p) => { setSpace(false); void openNote(p); }} onClose={() => setSpace(false)} />
@@ -1167,12 +1251,17 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
           </div>
           {voiceCfg && <AzureVoiceSettings />}
           <div style={{ display: 'flex', gap: '2px', padding: '0 12px', borderBottom: border }}>
-            {([['sohbet', 'Sohbet'], ['kurallar', `Otomasyon ve alarm${rules.length + alarms.length ? ` (${rules.length + alarms.length})` : ''}`]] as ['sohbet' | 'kurallar', string][]).map(([id, t]) => (
+            {([['sohbet', 'Sohbet'], ['kurallar', `Otomasyon ve alarm${rules.length + alarms.length ? ` (${rules.length + alarms.length})` : ''}`], ['takip', `Takip${followOpen ? ` (${followOpen}${followDue ? ' •' : ''})` : ''}`]] as ['sohbet' | 'kurallar' | 'takip', string][]).map(([id, t]) => (
               <button key={id} type="button" onClick={() => setView(id)} style={{ background: 'none', border: 'none', borderBottom: `2px solid ${view === id ? 'var(--accent-color)' : 'transparent'}`, color: view === id ? 'var(--text-primary)' : 'var(--text-muted)', padding: '8px 10px', fontSize: '13px', fontWeight: view === id ? 500 : 400, cursor: 'pointer', fontFamily: 'inherit' }}>{t}</button>
             ))}
           </div>
 
-          {view === 'kurallar' ? (
+          {view === 'takip' ? (
+            <FollowupsPanel items={followItems} projects={followProjects} clients={followClients} report={report} onCloseReport={() => setReport(null)} onShowReport={() => runReport(true)}
+              settings={followSet} onSettings={setFollowSet} suggestions={followSuggestions} onDismissSuggestion={dismissSuggestion}
+              onAcceptSuggestion={(s) => { void saveFollow(addFollowup(followRef.current, { baslik: s.baslik, kim: s.kim, proje: s.proje, kaynak: s.path })); dismissSuggestion(s); }}
+              onChange={(n) => void saveFollow(n)} onOpenNote={(p) => { void openNote(p); }} preset={quickPreset} />
+          ) : view === 'kurallar' ? (
             <div style={{ flex: 1, overflowY: 'auto', padding: '12px 14px' }}>
               {formErr && <div style={{ fontSize: '12px', color: 'var(--danger-color)', marginBottom: '8px', overflowWrap: 'anywhere' }}>{formErr}</div>}
               <div style={{ fontWeight: 600, marginBottom: '4px' }}>Alarmlar</div>
