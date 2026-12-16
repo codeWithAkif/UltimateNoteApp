@@ -5407,6 +5407,17 @@ input:focus, textarea:focus, select:focus {
   color: var(--danger-color);
 }
 
+/* Soru / Cevap kartları: > [!soru] metin  ve  > [!cevap] metin (devam satırları ">" ile). Soru mor, cevap yeşil ve hafif girintili; ikisi ayrı kart olarak görünür. */
+.callout-soru, .callout-cevap { margin: 12px 0 0; padding: 12px 16px; border-radius: 12px; box-shadow: 0 6px 18px rgba(var(--sh-rgb), 0.18); }
+.callout-soru { border-left-color: var(--violet); background: rgba(var(--violet-rgb), 0.10); }
+.callout-cevap { border-left-color: var(--success-color); background: rgba(var(--success-rgb), 0.09); margin: 6px 0 14px 28px; }
+.callout-soru .callout-header, .callout-cevap .callout-header { align-items: flex-start; text-transform: none; letter-spacing: 0; font-size: 16px; font-weight: 600; line-height: 1.5; }
+.callout-soru .callout-title, .callout-cevap .callout-title { color: var(--text-primary); font-weight: 600; }
+.callout-soru .callout-content, .callout-cevap .callout-content { font-size: 15px; color: var(--text-primary); }
+.qa-chip { flex: none; margin-top: 2px; font-size: 11px; font-weight: 800; letter-spacing: .12em; padding: 2px 9px; border-radius: 999px; color: var(--on-accent); }
+.callout-soru .qa-chip { background: var(--violet); }
+.callout-cevap .qa-chip { background: var(--success-color); }
+
 /* --- PREMIUM HR ORNAMENTS --- */
 .premium-hr-wrapper {
   display: flex;

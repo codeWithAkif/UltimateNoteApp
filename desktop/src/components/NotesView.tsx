@@ -340,6 +340,8 @@ const flushHeightAdjust = () => {
   const fullHeights = full.map(el => el.scrollHeight);
   grow.forEach((el, i) => { if (growTarget[i]) el.style.height = `${growTarget[i]}px`; });
   full.forEach((el, i) => { el.style.height = `${fullHeights[i]}px`; });
+  // Güvence: yerleşim sonrası hâlâ kırpılan kutu (içerik kutudan yüksek) varsa bir sonraki karede içeriğe sığdırılır
+  requestAnimationFrame(() => els.forEach(el => { if (el.isConnected && el.scrollHeight > el.clientHeight + 1) el.style.height = `${el.scrollHeight}px`; }));
 };
 const queueHeightAdjust = (el: HTMLTextAreaElement) => {
   pendingHeightAdjust.add(el);
@@ -373,6 +375,19 @@ const AutoResizingTextarea: React.FC<AutoResizingTextareaProps> = ({
   useEffect(() => {
     adjustHeight();
   }, [value]);
+
+  // Uzun satırlar kendi içinde kayıyordu (yalnız son satır görünüyordu): yükseklik sabit piksel olarak yazıldığından, kutunun GENİŞLİĞİ sonradan değişince (kenar çubuğu/pencere boyutu, yazı tipinin geç yüklenmesi,
+  // gizliyken görünür olma) satır sayısı değişir ama yükseklik eski kalırdı. Genişlik değişince tam yeniden ölçülür.
+  useEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    let w = el.clientWidth;
+    const redo = () => { lastHeightLen.delete(el); queueHeightAdjust(el); };
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => { const nw = el.clientWidth; if (nw !== w) { w = nw; redo(); } }) : null;
+    ro?.observe(el);
+    try { void (document as any).fonts?.ready?.then(redo); } catch { /* yoksay */ }
+    return () => ro?.disconnect();
+  }, []);
 
   return (
     <textarea
@@ -3231,6 +3246,9 @@ export default function NotesView({
       { id: 'divider', label: 'Divider', icon: Minus, desc: 'Yatay ayırıcı çizgi ekler' },
       { id: 'code', label: 'Code Block', icon: Code, desc: 'Kod bloğu ekler' },
       { id: 'callout', label: 'Callout', icon: Info, desc: 'Açıklama/uyarı paneli ekler' },
+      { id: 'soru-cevap', label: 'Soru-Cevap', icon: Info, desc: 'Soru ve cevap kartı çifti ekler' },
+      { id: 'soru', label: 'Soru', icon: Info, desc: 'Yalnız soru kartı ekler' },
+      { id: 'cevap', label: 'Cevap', icon: Info, desc: 'Yalnız cevap kartı ekler' },
       { id: 'link-note', label: 'Link to Note', icon: FileText, desc: 'Başka bir nota bağlantı verir' },
       { id: 'web-link', label: 'Web Link', icon: Globe, desc: 'İnternet adresi bağlantısı ekler' },
       { id: 'image', label: 'Image', icon: Image, desc: 'Resim veya görsel bağlantısı ekler' },
@@ -3364,6 +3382,12 @@ export default function NotesView({
         newLineText = prefixText + '---\n' + afterCaret;
       } else if (opt.id === 'code') {
         newLineText = prefixText + '```\n\n```' + afterCaret;
+      } else if (opt.id === 'soru-cevap') {
+        newLineText = prefixText + '> [!soru] \n> [!cevap] ' + afterCaret;
+      } else if (opt.id === 'soru') {
+        newLineText = prefixText + '> [!soru] ' + afterCaret;
+      } else if (opt.id === 'cevap') {
+        newLineText = prefixText + '> [!cevap] ' + afterCaret;
       } else if (opt.id === 'callout') {
         newLineText = prefixText + '> [!NOTE]\n> ' + afterCaret;
       } else if (opt.id === 'link-note') {
@@ -3460,6 +3484,10 @@ export default function NotesView({
         newCaret = (prefixText + (opt.id === 'todo' ? '- [ ] ' : opt.id === 'bullet' ? '- ' : opt.id === 'numbered' ? '1. ' : opt.id === 'h1' ? '# ' : opt.id === 'h2' ? '## ' : opt.id === 'h3' ? '### ' : '> ')).length;
       } else if (opt.id === 'code') {
         newCaret = lastSlashIdx + 3;
+      } else if (opt.id === 'soru-cevap' || opt.id === 'soru') {
+        newCaret = lastSlashIdx + 10;
+      } else if (opt.id === 'cevap') {
+        newCaret = lastSlashIdx + 11;
       } else if (opt.id === 'callout') {
         newCaret = lastSlashIdx + 11;
       } else if (opt.id === 'link-note') {
@@ -4749,12 +4777,13 @@ export default function NotesView({
 
   const getCalloutInfo = (text: string) => {
     if (!text || typeof text !== 'string') return null;
-    const headerMatch = text.match(/^>\s*\[!(note|tip|important|warning|caution)\]\s*(.*)$/i);
+    const headerMatch = text.match(/^>\s*\[!(note|tip|important|warning|caution|soru|cevap)\]\s*(.*)$/i);
     if (headerMatch) {
+      const qa = /^(soru|cevap)$/i.test(headerMatch[1]);
       return {
         isHeader: true,
         type: headerMatch[1].toLowerCase(),
-        title: headerMatch[2] || headerMatch[1].toUpperCase(),
+        title: headerMatch[2] || (qa ? '' : headerMatch[1].toUpperCase()), // Soru/Cevap'ta başlık = sorunun/cevabın metni
         content: ''
       };
     }
@@ -4784,6 +4813,10 @@ export default function NotesView({
 
   const renderCalloutIcon = (type: string) => {
     switch (type) {
+      case 'soru':
+        return <span className="qa-chip">SORU</span>;
+      case 'cevap':
+        return <span className="qa-chip">CEVAP</span>;
       case 'tip':
         return <Lightbulb size={16} />;
       case 'important':
@@ -4799,8 +4832,9 @@ export default function NotesView({
   };
 
   const getCalloutWeldStyle = (idx: number) => {
-    const prevIsCallout = idx > 0 && lines[idx - 1].startsWith('>');
-    const nextIsCallout = idx < lines.length - 1 && lines[idx + 1].startsWith('>');
+    const isHeaderLine = (l: string) => !!getCalloutInfo(l)?.isHeader;
+    const prevIsCallout = idx > 0 && lines[idx - 1].startsWith('>') && !isHeaderLine(lines[idx]);
+    const nextIsCallout = idx < lines.length - 1 && lines[idx + 1].startsWith('>') && !isHeaderLine(lines[idx + 1]);
     
     const style: React.CSSProperties = {};
     if (prevIsCallout) {
