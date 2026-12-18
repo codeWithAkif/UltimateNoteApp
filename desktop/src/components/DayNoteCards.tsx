@@ -36,7 +36,7 @@ export const parseDayNote = (content: string): Parsed => {
     }
     cur = null;
     if (/^\[durum:[^\]]*\]$/.test(raw.trim())) continue; // uygulamanın iç işareti, kullanıcıya gösterilmez
-    out.free.push(raw.trim());
+    out.free.push(raw.trimEnd());
   }
   return out;
 };
@@ -73,6 +73,64 @@ function CardBody({ body }: { body: Card['body'] }) {
           {all ? 'Daha az göster' : `+${body.length - 4} satır daha`}
         </button>
       )}
+    </div>
+  );
+}
+
+// Serbest metin blokları: '> [!soru] ...' kutuları (devam satırları '> ' ile), maddeler ve başlıklar ham işaretleriyle değil işlenmiş gösterilir.
+type FreeBlock = { kind: 'callout'; type: string; title: string; lines: string[] } | { kind: 'line'; raw: string };
+const CALLOUT_RE = /^>\s*\[!(note|tip|important|warning|caution|soru|cevap)\]\s*(.*)$/i;
+const groupFree = (free: string[]): FreeBlock[] => {
+  const out: FreeBlock[] = [];
+  for (let i = 0; i < free.length; i++) {
+    const m = free[i].trim().match(CALLOUT_RE);
+    if (m) {
+      const lines: string[] = [];
+      while (i + 1 < free.length && /^\s*>/.test(free[i + 1]) && !CALLOUT_RE.test(free[i + 1].trim())) {
+        i++;
+        lines.push(free[i].trim().replace(/^> ?/, ''));
+      }
+      out.push({ kind: 'callout', type: m[1].toLowerCase(), title: m[2], lines });
+    } else {
+      out.push({ kind: 'line', raw: free[i] });
+    }
+  }
+  return out;
+};
+
+const LIST_RE = /^(\s*)([-*•]|\d+[.)])\s+(.*)$/;
+// Madde (- * •) ve numaralı liste satırı; girinti iç içe seviye verir.
+function ListOrText({ raw, color, size }: { raw: string; color?: string; size?: number }) {
+  const lm = raw.match(LIST_RE);
+  const base: React.CSSProperties = { fontSize: `${size ?? 12}px`, lineHeight: 1.55, color: color ?? 'var(--text-secondary)', overflowWrap: 'anywhere' };
+  if (!lm) return <div style={base}>{plain(raw.trim())}</div>;
+  const depth = Math.min(4, Math.floor(lm[1].replace(/\t/g, '  ').length / 2));
+  return (
+    <div style={{ ...base, display: 'flex', gap: '7px', paddingLeft: `${depth * 14}px` }}>
+      <span style={{ flex: 'none', color: 'var(--accent-color)', fontWeight: 700, minWidth: '10px' }}>{/\d/.test(lm[2]) ? lm[2] : '•'}</span>
+      <span style={{ minWidth: 0, flex: 1 }}>{plain(lm[3])}</span>
+    </div>
+  );
+}
+
+function FreeLine({ raw }: { raw: string }) {
+  const t = raw.trim();
+  if (/^#{1,6}\s/.test(t)) return <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-primary)', marginTop: '4px' }}>{plain(t.replace(/^#+\s*/, ''))}</div>;
+  if (/^>\s?/.test(t) && !CALLOUT_RE.test(t)) return <div style={{ borderLeft: '2px solid var(--border-color)', paddingLeft: '8px', fontSize: '12px', lineHeight: 1.55, color: 'var(--text-secondary)', overflowWrap: 'anywhere' }}>{plain(t.replace(/^>\s?/, ''))}</div>;
+  return <ListOrText raw={raw} />;
+}
+
+// Notlardaki kutularla aynı sınıflar (style.css: .obsidian-callout / .callout-soru / .callout-cevap); dar panele göre küçültüldü.
+function CalloutCard({ type, title, lines }: { type: string; title: string; lines: string[] }) {
+  const qa = type === 'soru' || type === 'cevap';
+  const label = qa ? (type === 'soru' ? 'SORU' : 'CEVAP') : type.toUpperCase();
+  return (
+    <div className={`obsidian-callout callout-${type}`} style={{ margin: qa && type === 'cevap' ? '4px 0 8px 14px' : '8px 0', padding: '8px 10px', gap: '3px' }}>
+      <div className="callout-header" style={{ fontSize: '13px' }}>
+        {qa ? <span className="qa-chip">{label}</span> : <span style={{ fontSize: '11px', letterSpacing: '.08em' }}>{label}</span>}
+        {title && <span className="callout-title" style={{ fontSize: '13px' }}>{plain(title)}</span>}
+      </div>
+      {lines.map((l, i) => l.trim() === '' ? null : <ListOrText key={i} raw={l} color="var(--text-primary)" size={12.5} />)}
     </div>
   );
 }
@@ -122,9 +180,9 @@ export default function DayNoteCards({ content, clientBySlug, query }: { content
       })}
       {free.length > 0 && (
         <div style={{ borderTop: '1px solid var(--border-color)', paddingTop: '8px', display: 'flex', flexDirection: 'column', gap: '3px' }}>
-          {free.map((l, i) => /^#{1,6}\s/.test(l)
-            ? <div key={i} style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-primary)', marginTop: '4px' }}>{plain(l.replace(/^#+\s*/, ''))}</div>
-            : <div key={i} style={{ fontSize: '12px', lineHeight: 1.55, color: 'var(--text-secondary)', overflowWrap: 'anywhere' }}>{plain(l)}</div>)}
+          {groupFree(free).map((b, i) => b.kind === 'callout'
+            ? <CalloutCard key={i} type={b.type} title={b.title} lines={b.lines} />
+            : <FreeLine key={i} raw={b.raw} />)}
         </div>
       )}
     </div>

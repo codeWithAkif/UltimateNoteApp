@@ -4191,7 +4191,8 @@ input:focus, textarea:focus, select:focus {
   padding: 0;
   margin: 0;
   field-sizing: content;
-  flex: 1 1 0% !important;
+  /* Electron 29 (Chromium 122) field-sizing'i bilmez: JS'in yazdığı piksel yüksekliği, 'flex: 1 1 0%' yüzünden yok sayılıp satır tek satıra kırpılıyordu (uzun madde/satırlarda yalnız son satır görünüyordu). Yükseklik içerikten gelsin. */
+  flex: 0 0 auto !important;
   box-sizing: border-box !important;
 }
 

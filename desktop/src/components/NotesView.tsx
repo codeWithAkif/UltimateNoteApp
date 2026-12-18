@@ -4787,7 +4787,7 @@ export default function NotesView({
         content: ''
       };
     }
-    const contentMatch = text.match(/^>\s*(.*)$/);
+    const contentMatch = text.match(/^> ?(.*)$/);
     if (contentMatch) {
       return {
         isHeader: false,
@@ -8501,6 +8501,34 @@ export default function NotesView({
     }
 
     // ENTER: Split line and keep bullets/checklists format
+    if (e.key === 'Enter' && fullLine.startsWith('>') && !e.shiftKey && (() => { for (let k = idx; k >= 0; k--) { if (!lines[k].startsWith('>')) return false; if (getCalloutInfo(lines[k])?.isHeader) return true; } return false; })()) {
+      // Soru/Cevap ve diğer kutular: Enter yeni '> ' satırı açar, maddeyse maddeyi sürdürür; boş madde/boş satırda kutudan çıkar
+      e.preventDefault();
+      const cm = fullLine.match(/^> ?(\s*)(?:(?:([-*•])|(\d+)([.)]))\s+)?(.*)$/)!;
+      const indent = cm[1], bullet = cm[2], num = cm[3], numSep = cm[4];
+      const marked = !!(bullet || num);
+      const body = cm[5];
+      const isHeaderLine = !!getCalloutInfo(fullLine)?.isHeader;
+      const newLines2 = [...lines];
+      if (!isHeaderLine && body.trim() === '') {
+        // Boş '> - ' → '> ' (madde biter); boş '> ' → düz satır (kutu biter)
+        newLines2[idx] = marked ? '> ' : '';
+        setEditorContent(newLines2.join('\n'));
+        setFocusedLineIdx(idx);
+        setCaretPos({ lineIdx: idx, charIdx: marked ? 2 : 0 });
+        return;
+      }
+      const before = fullLine.substring(0, caret);
+      const after = fullLine.substring(caret);
+      const cont = marked ? `> ${indent}${bullet ? `${bullet} ` : `${parseInt(num, 10) + 1}${numSep} `}` : `> ${indent}`;
+      newLines2[idx] = before;
+      newLines2.splice(idx + 1, 0, `${cont}${after}`);
+      setEditorContent(newLines2.join('\n'));
+      setFocusedLineIdx(idx + 1);
+      setCaretPos({ lineIdx: idx + 1, charIdx: cont.length });
+      return;
+    }
+
     if (e.key === 'Enter') {
       e.preventDefault();
       
@@ -11053,9 +11081,18 @@ export default function NotesView({
                                   <div className="callout-content">
                                     {isCallout.content.trim() === '' ? (
                                       <span className="line-empty-placeholder">{'\u200B'}</span>
-                                    ) : (
-                                      renderLineWidgets(isCallout.content, idx)
-                                    )}
+                                    ) : (() => {
+                                      // Kutunun içinde madde (- * •) ve numaralı liste (1. 2)) çalışsın; girinti iç içe seviye verir
+                                      const lm = isCallout.content.match(/^(\s*)([-*•]|\d+[.)])\s+(.*)$/);
+                                      if (!lm) return renderLineWidgets(isCallout.content.trim() === isCallout.content ? isCallout.content : isCallout.content.trimStart(), idx);
+                                      const depth = Math.min(4, Math.floor(lm[1].replace(/\t/g, '  ').length / 2));
+                                      return (
+                                        <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', paddingLeft: `${depth * 18}px` }}>
+                                          <span style={{ flex: 'none', color: type === 'cevap' ? 'var(--success-color)' : type === 'soru' ? 'var(--violet)' : 'var(--accent-color)', fontWeight: 700, minWidth: '12px' }}>{/\d/.test(lm[2]) ? lm[2] : '•'}</span>
+                                          <span style={{ minWidth: 0, flex: 1 }}>{renderLineWidgets(lm[3], idx)}</span>
+                                        </div>
+                                      );
+                                    })()}
                                   </div>
                                 )}
                               </div>
