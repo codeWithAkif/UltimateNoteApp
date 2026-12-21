@@ -12,7 +12,9 @@ export interface Followup {
   log: LogEntry[];
 }
 /** Günlük kaydı: t = "YYYY-AA-GG SS:DD" (eski kayıtlarda yalnız tarih olabilir). */
-export interface LogEntry { t: string; text: string }
+export interface LogEntry { t: string; text: string; ek?: LogAttachment[] }
+/** Günlük kaydına eklenen belge: dosya notlar kasasında durur (Ekler/takip/<iş>/…), burada yalnız adı ve yolu tutulur. */
+export interface LogAttachment { name: string; path: string }
 export const NEDENLER = ['müşteri dönüşü', 'onay', 'yetki', 'teslimat', 'bilgi/dosya', 'başkasının işi', 'kendi bekleme noktam'] as const;
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -34,16 +36,20 @@ export const lastTouch = (f: Followup): string => { const l = lastLog(f); return
 const HEADER = `# Takip edilen işler
 
 Bu not Asistan > Takip sekmesi tarafından yönetilir. Her iş bir satırdır; elle düzenleyebilirsiniz.
-Bir işin altındaki girintili '  - YYYY-AA-GG SS:DD · not' satırları işin günlüğüdür (en sonuncusu son durumdur).
+Bir işin altındaki girintili '  - YYYY-AA-GG SS:DD · not' satırları işin günlüğüdür (en sonuncusu son durumdur). Kaydın altındaki '    - ek: [ad](Ekler/takip/…)' satırları o kayda eklenen belgelerdir.
 Biçim: \`- Başlık | kim:… | proje:… | neden:… | basla:YYYY-AA-GG | kontrol:YYYY-AA-GG | durum:bekliyor|geldi|vazgecildi | id:…\`
 
 `;
 
+// Günlük kaydının altındaki belge satırı. Kayıt satırından (LOG_RE) ayrıdır: tarih ile başlamaz.
+const EK_RE = /^\s{3,}[-*]\s+ek:\s*\[([^\]]*)\]\(([^)\s]+)\)\s*$/;
 const LOG_RE = /^\s{2,}[-*]\s+(\d{4}-\d{2}-\d{2})(?:\s+(\d{2}:\d{2}))?\s+·\s+(.*)$/;
 export const parseFollowups = (content: string | undefined): Followup[] => {
   const out: Followup[] = [];
   for (const raw of (content || '').split('\n')) {
     const l = raw.replace(/\r$/, '');
+    const em = EK_RE.exec(l);
+    if (em) { const last = out[out.length - 1]; const le = last && last.log[last.log.length - 1]; if (le) (le.ek ||= []).push({ name: em[1], path: em[2] }); continue; }
     const lm = LOG_RE.exec(l);
     if (lm) { const last = out[out.length - 1]; if (last) last.log.push({ t: lm[2] ? `${lm[1]} ${lm[2]}` : lm[1], text: clean(lm[3]) }); continue; }
     if (!/^\s*-\s+\S/.test(l) || !l.includes('|') && !/durum:/.test(l)) continue;
@@ -65,7 +71,7 @@ export const parseFollowups = (content: string | undefined): Followup[] => {
 };
 
 const line = (f: Followup) => ['- ' + clean(f.baslik), f.kim && `kim:${clean(f.kim)}`, f.proje && `proje:${clean(f.proje)}`, f.neden && `neden:${clean(f.neden)}`, `basla:${f.basla}`, f.kontrol && `kontrol:${f.kontrol}`, `durum:${f.durum}`, f.kapandi && `kapandi:${f.kapandi}`, f.kaynak && `kaynak:${clean(f.kaynak)}`, `id:${f.id}`].filter(Boolean).join(' | ');
-const logLines = (f: Followup): string => f.log.map(e => `\n  - ${e.t} · ${clean(e.text)}`).join('');
+const logLines = (f: Followup): string => f.log.map(e => `\n  - ${e.t} · ${clean(e.text)}` + (e.ek || []).map(a => `\n    - ek: [${a.name.replace(/[\]\r\n]/g, '')}](${a.path})`).join('')).join('');
 export const serializeFollowups = (items: Followup[]): string => HEADER + items.map(f => line(f) + logLines(f)).join('\n') + (items.length ? '\n' : '');
 
 export const addFollowup = (items: Followup[], p: Partial<Followup> & { baslik: string }, now = new Date()): Followup[] => {
@@ -80,11 +86,33 @@ export const closeFollowup = (items: Followup[], id: string, durum: 'geldi' | 'v
 export const reopenFollowup = (items: Followup[], id: string, now = new Date()): Followup[] =>
   items.map(f => (f.id === id ? { ...f, durum: 'bekliyor' as const, kapandi: undefined, log: withLog(f, 'Yeniden açıldı', now) } : f));
 /** İşe günlük notu ekler ("yetki geldi, incelemeye başladım"). Kontrol tarihi verilirse o da güncellenir ve nota işlenir. */
-export const addLog = (items: Followup[], id: string, text: string, now = new Date(), kontrol?: string): Followup[] => {
-  const t = clean(text).slice(0, 400); if (!t) return items;
+export const addLog = (items: Followup[], id: string, text: string, now = new Date(), kontrol?: string, ek?: LogAttachment[]): Followup[] => {
+  const t = clean(text).slice(0, 400); if (!t && !(ek && ek.length)) return items;
   const k = kontrol && parseYmd(kontrol) ? kontrol : undefined;
-  return items.map(f => (f.id === id ? { ...f, kontrol: k ?? f.kontrol, log: withLog(f, k ? `${t} (kontrol: ${shortDay(k)})` : t, now) } : f));
+  return items.map(f => (f.id === id ? { ...f, kontrol: k ?? f.kontrol, log: [...f.log, { t: stamp(now), text: (k ? `${t} (kontrol: ${shortDay(k)})` : t) || 'Belge eklendi', ...(ek && ek.length ? { ek } : {}) }] } : f));
 };
+/** Belge klasörü: her işin dosyaları kendi klasöründe durur; iş silinse bile başka işin dosyasına dokunulmaz. */
+export const followAttachDir = (id: string) => `Ekler/takip/${id.replace(/[^A-Za-z0-9_-]/g, '')}`;
+/** Yalnızca kendi klasörümüzdeki yollar silinebilir (satır elle bozulsa bile başka dosya silinmesin). */
+export const isFollowAttachPath = (p: string) => /^Ekler\/takip\/[A-Za-z0-9_-]+\/[^/\\]+$/.test(p) && !p.includes('..');
+const byTime = (log: LogEntry[]): LogEntry[] => log.map((e, i) => ({ e, i })).sort((a, b) => a.e.t.localeCompare(b.e.t) || a.i - b.i).map(x => x.e);
+const mapLog = (items: Followup[], id: string, fn: (log: LogEntry[]) => LogEntry[]): Followup[] => items.map(f => (f.id === id ? { ...f, log: fn(f.log) } : f));
+const okT = (t: string) => /^\d{4}-\d{2}-\d{2}( \d{2}:\d{2})?$/.test(t) && !!parseYmd(t.slice(0, 10));
+/** Geçmişteki bir kaydın metnini ve/veya zamanını düzeltir. Zaman değişirse kayıtlar yeniden zaman sırasına dizilir (son kayıt = son durum). */
+export const editLog = (items: Followup[], id: string, idx: number, patch: { text?: string; t?: string }): Followup[] =>
+  mapLog(items, id, log => {
+    if (idx < 0 || idx >= log.length) return log;
+    const cur = log[idx], text = patch.text !== undefined ? clean(patch.text).slice(0, 400) : cur.text;
+    const t = patch.t !== undefined && okT(patch.t) ? patch.t : cur.t;
+    if (!text && !(cur.ek && cur.ek.length)) return log;
+    return byTime(log.map((e, i) => (i === idx ? { ...e, text: text || e.text, t } : e)));
+  });
+/** Bir kaydı geçmişten siler. Dosyaları silmek çağıranın işidir (önce kayıttaki yolları okuyun). */
+export const deleteLog = (items: Followup[], id: string, idx: number): Followup[] => mapLog(items, id, log => log.filter((_, i) => i !== idx));
+export const attachToLog = (items: Followup[], id: string, idx: number, ek: LogAttachment[]): Followup[] =>
+  ek.length ? mapLog(items, id, log => log.map((e, i) => (i === idx ? { ...e, ek: [...(e.ek || []), ...ek] } : e))) : items;
+export const detachFromLog = (items: Followup[], id: string, idx: number, path: string): Followup[] =>
+  mapLog(items, id, log => log.map((e, i) => (i === idx ? { ...e, ek: (e.ek || []).filter(a => a.path !== path) } : e)).map(e => (e.ek && e.ek.length === 0 ? { t: e.t, text: e.text } : e)));
 export const postpone = (items: Followup[], id: string, days: number, today: string, now = new Date()): Followup[] => {
   const k = addDays(today, days);
   return items.map(f => (f.id === id ? { ...f, kontrol: k, log: withLog(f, `Kontrol tarihi ${shortDay(k)} olarak ertelendi`, now) } : f));

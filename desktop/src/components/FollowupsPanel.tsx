@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
+import FollowupHistoryModal from './FollowupHistoryModal';
 import { Check, Plus, X, Pencil, Bell, RotateCcw } from 'lucide-react';
 import {
-  type Followup, type Report, type LogEntry, NEDENLER, ymd, addDays, isOpen, classify, daysWaiting, addFollowup, patchFollowup, closeFollowup, reopenFollowup, addLog, latestStatus, postpone, parseQuick, buildWeekly, fold, type Tone,
+  type Followup, type Report, NEDENLER, ymd, addDays, isOpen, classify, daysWaiting, addFollowup, patchFollowup, closeFollowup, reopenFollowup, addLog, latestStatus, postpone, parseQuick, buildWeekly, fold, type Tone,
 } from '../services/assistant/followups';
 
 // Asistan > Takip sekmesi. Bekleyen işler (müşteri dönüşü, onay, başkasının işi…) tek yerde: süreye / müşteriye / projeye göre görünüm, tek satırlık hızlı ekleme,
@@ -46,8 +47,8 @@ export default function FollowupsPanel(p: Props) {
   const [noteFor, setNoteFor] = useState<string | null>(null);
   const [noteText, setNoteText] = useState('');
   const [noteDate, setNoteDate] = useState('');
-  const [histOpen, setHistOpen] = useState<Set<string>>(() => new Set());
-  const toggleHist = (id: string) => setHistOpen(prev => { const n = new Set(prev); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  // Geçmiş penceresi: hangi işin geçmişi açık (sayfanın ortasında zaman çizelgesi)
+  const [histFor, setHistFor] = useState<string | null>(null);
   const [showSet, setShowSet] = useState(false);
   const chooseMode = (m: Mode) => { setMode(m); try { localStorage.setItem('followup_mode_v1', m); } catch { /* yoksay */ } };
 
@@ -101,7 +102,7 @@ export default function FollowupsPanel(p: Props) {
     );
     const meta = [f.kim, f.proje, clientOf(f) && clientOf(f) !== f.kim ? clientOf(f) : '', f.neden].filter(Boolean).join(' · ');
     const son = latestStatus(f);
-    const noting = noteFor === f.id, hist = histOpen.has(f.id);
+    const noting = noteFor === f.id;
     return (
       <div style={{ ...card, display: 'flex', gap: 9, alignItems: 'flex-start', borderLeft: `3px solid ${TONE_COLOR[c.tone]}` }}>
         <div style={{ flex: 1, minWidth: 0 }}>
@@ -114,7 +115,7 @@ export default function FollowupsPanel(p: Props) {
             <select style={{ ...btn, paddingRight: 4 }} value="" aria-label="Ertele" onChange={e => { const n = Number(e.target.value); if (n) p.onChange(postpone(p.items, f.id, n, today)); }}>
               <option value="">Ertele…</option><option value="1">Yarın</option><option value="3">3 gün</option><option value="7">1 hafta</option><option value="14">2 hafta</option>
             </select>
-            {f.log.length > 0 && <button type="button" style={btn} onClick={() => toggleHist(f.id)} aria-expanded={hist}>Geçmiş ({f.log.length})</button>}
+            {f.log.length > 0 && <button type="button" style={btn} onClick={() => setHistFor(f.id)}>Geçmiş ({f.log.length})</button>}
             <button type="button" style={btn} onClick={() => startEdit(f)} aria-label="Düzenle"><Pencil size={12} /></button>
             <button type="button" style={btn} onClick={() => p.onChange(closeFollowup(p.items, f.id, 'vazgecildi', today))} title="Vazgeçildi: listeden kalkar" aria-label="Vazgeç"><X size={12} /> Vazgeç</button>
           </div>
@@ -129,7 +130,6 @@ export default function FollowupsPanel(p: Props) {
               </div>
             </div>
           )}
-          {hist && <LogList log={f.log} />}
         </div>
       </div>
     );
@@ -181,6 +181,7 @@ export default function FollowupsPanel(p: Props) {
         <span style={{ flex: 1 }} />
         <button type="button" style={btn} onClick={() => setShowWeekly(v => !v)}>Haftalık özet</button>
       </div>
+      {histFor && <FollowupHistoryModal items={p.items} followId={histFor} onChange={p.onChange} onClose={() => setHistFor(null)} />}
       {showWeekly && <WeeklyModal w={weekly} open={open} today={today} onClose={() => setShowWeekly(false)} />}
 
       {open.length === 0 && <div style={{ ...card, color: 'var(--text-muted)' }}>Takipte iş yok. Bir konuyu yukarıya yazın (örn. müşteriden yetki dönüşü); ilerledikçe “Durum ekle” ile not düşersiniz, geçmişi saklanır ve sabah raporunda son durumuyla hatırlatılır.</div>}
@@ -198,10 +199,9 @@ export default function FollowupsPanel(p: Props) {
             <div key={f.id} style={{ ...card, opacity: 0.85 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <div style={{ flex: 1, minWidth: 0 }}><div style={{ textDecoration: 'line-through', overflowWrap: 'anywhere' }}>{f.baslik}</div><div style={lab}>{f.durum === 'geldi' ? 'bitti' : 'vazgeçildi'} · {dayLabel(f.kapandi)}{f.kim ? ` · ${f.kim}` : ''}</div></div>
-                {f.log.length > 0 && <button type="button" style={btn} onClick={() => toggleHist(f.id)} aria-expanded={histOpen.has(f.id)}>Geçmiş</button>}
+                {f.log.length > 0 && <button type="button" style={btn} onClick={() => setHistFor(f.id)}>Geçmiş</button>}
                 <button type="button" style={btn} onClick={() => p.onChange(reopenFollowup(p.items, f.id))}><RotateCcw size={12} /> Geri aç</button>
               </div>
-              {histOpen.has(f.id) && <LogList log={f.log} />}
             </div>
           ))}
         </div>
@@ -223,16 +223,6 @@ export default function FollowupsPanel(p: Props) {
 }
 
 // Bir işin geçmişi: en yeni kayıt üstte; her kayıt tarih-saat ve metin olarak ayrı satır.
-function LogList({ log }: { log: LogEntry[] }) {
-  return (
-    <div style={{ marginTop: 8, borderLeft: border, paddingLeft: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
-      {[...log].reverse().map((e, i) => (
-        <div key={i}><div style={lab}>{whenLabel(e.t)}</div><div style={{ overflowWrap: 'anywhere' }}>{e.text}</div></div>
-      ))}
-    </div>
-  );
-}
-
 // Haftalık özet: sayfanın ortasında büyük yazılı pencere. Her madde ayrı bir satır kartı (renkli sol şerit, ayrı boşluk) olduğundan tek tek ayırt edilir. Esc, dışarı tıklama ya da Kapat ile kapanır.
 function WeeklyModal({ w, open, today, onClose }: { w: ReturnType<typeof buildWeekly>; open: Followup[]; today: string; onClose: () => void }) {
   useEffect(() => {
