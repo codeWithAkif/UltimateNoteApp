@@ -1,12 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Check, Plus, X, Pencil, Bell, FileText, RotateCcw } from 'lucide-react';
+import { Check, Plus, X, Pencil, Bell, RotateCcw } from 'lucide-react';
 import {
-  type Followup, type Report, type Suggestion, NEDENLER, ymd, addDays, isOpen, classify, daysWaiting, addFollowup, patchFollowup, closeFollowup, postpone, parseQuick, buildWeekly, fold, type Tone,
+  type Followup, type Report, type LogEntry, NEDENLER, ymd, addDays, isOpen, classify, daysWaiting, addFollowup, patchFollowup, closeFollowup, reopenFollowup, addLog, latestStatus, postpone, parseQuick, buildWeekly, fold, type Tone,
 } from '../services/assistant/followups';
 
 // Asistan > Takip sekmesi. Bekleyen işler (müşteri dönüşü, onay, başkasının işi…) tek yerde: süreye / müşteriye / projeye göre görünüm, tek satırlık hızlı ekleme,
-// sabah raporu, notlardan öneriler. Tüm değişiklikler `onChange` ile Sistem/Takip.md'ye yazılır (üst bileşen).
+// sabah raporu, işin günlüğü (durum notları ve geçmişi). Tüm değişiklikler `onChange` ile Sistem/Takip.md'ye yazılır (üst bileşen).
 
 const border = '1px solid var(--border-color)';
 const btn: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', gap: 5, whiteSpace: 'nowrap', background: 'var(--bg-hover)', border, color: 'var(--text-primary)', borderRadius: 8, padding: '4px 9px', fontSize: 12, cursor: 'pointer', fontFamily: 'inherit' };
@@ -17,6 +17,7 @@ const lab: React.CSSProperties = { fontSize: 11.5, color: 'var(--text-muted)' };
 const TONE_COLOR: Record<Tone, string> = { gecikti: 'var(--danger-color)', bugun: 'var(--warning-color)', yakinda: 'var(--accent-color)', bekliyor: 'var(--text-muted)' };
 const TONE_ORDER: Record<Tone, number> = { gecikti: 0, bugun: 1, yakinda: 2, bekliyor: 3 };
 const TONE_TITLE: Record<Tone, string> = { gecikti: 'Geciken', bugun: 'Bugün kontrol', yakinda: 'Yakında', bekliyor: 'Bekleyen' };
+const whenLabel = (t: string): string => { const d = t.slice(0, 10), hm = t.slice(11, 16); const day = new Date(d + 'T00:00:00'); const dl = isNaN(day.getTime()) ? d : day.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' }); return hm ? `${dl} ${hm}` : dl; };
 const dayLabel = (s?: string) => { const d = s ? new Date(s + 'T00:00:00') : null; return d && !isNaN(d.getTime()) ? d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' }) : ''; };
 
 export interface FollowSettings { time: string; onlyDue: boolean }
@@ -24,8 +25,7 @@ interface Props {
   items: Followup[]; projects: string[]; clients: Map<string, string>;
   report: Report | null; onCloseReport: () => void; onShowReport: () => void;
   settings: FollowSettings; onSettings: (s: FollowSettings) => void;
-  suggestions: Suggestion[]; onAcceptSuggestion: (s: Suggestion) => void; onDismissSuggestion: (s: Suggestion) => void;
-  onChange: (next: Followup[]) => void; onOpenNote: (path: string) => void;
+  onChange: (next: Followup[]) => void;
   /** Dışarıdan (kısayol, "takibe al") açılan form için ön değerler */
   preset?: { baslik?: string; proje?: string } | null;
 }
@@ -42,7 +42,12 @@ export default function FollowupsPanel(p: Props) {
   const [form, setForm] = useState<Form>({ baslik: '', kim: '', proje: '', neden: '', kontrol: '' });
   const [showClosed, setShowClosed] = useState(false);
   const [showWeekly, setShowWeekly] = useState(false);
-  const [showSug, setShowSug] = useState(true);
+  // Durum notu (günlük) formu: hangi işte açık, metni ve isteğe bağlı yeni kontrol tarihi; geçmişi açık olan işler
+  const [noteFor, setNoteFor] = useState<string | null>(null);
+  const [noteText, setNoteText] = useState('');
+  const [noteDate, setNoteDate] = useState('');
+  const [histOpen, setHistOpen] = useState<Set<string>>(() => new Set());
+  const toggleHist = (id: string) => setHistOpen(prev => { const n = new Set(prev); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   const [showSet, setShowSet] = useState(false);
   const chooseMode = (m: Mode) => { setMode(m); try { localStorage.setItem('followup_mode_v1', m); } catch { /* yoksay */ } };
 
@@ -73,6 +78,12 @@ export default function FollowupsPanel(p: Props) {
   const startEdit = (f: Followup) => { setEdit(f.id); setForm({ baslik: f.baslik, kim: f.kim || '', proje: f.proje || '', neden: f.neden || '', kontrol: f.kontrol || '' }); };
   const saveEdit = () => { if (!edit || !form.baslik.trim()) return; p.onChange(patchFollowup(p.items, edit, { baslik: form.baslik.trim(), kim: form.kim.trim() || undefined, proje: form.proje.trim() || undefined, neden: form.neden || undefined, kontrol: form.kontrol || undefined })); setEdit(null); };
 
+  const saveNote = () => {
+    if (!noteFor || !noteText.trim()) return;
+    p.onChange(addLog(p.items, noteFor, noteText, new Date(), noteDate || undefined));
+    setNoteFor(null); setNoteText(''); setNoteDate('');
+  };
+
   // Bileşen değil işlev: iç bileşen her çizimde yeniden oluşup düzenleme kutularının odağını kaybettirirdi
   const renderRow = (f: Followup) => {
     const c = classify(f, today), w = daysWaiting(f, today);
@@ -82,26 +93,43 @@ export default function FollowupsPanel(p: Props) {
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
           <input style={{ ...inp, flex: '1 1 110px' }} value={form.kim} placeholder="Kimden / neyden" onChange={e => setForm({ ...form, kim: e.target.value })} aria-label="Kimden" />
           <input style={{ ...inp, flex: '1 1 110px' }} list="follow-projects" value={form.proje} placeholder="Proje (isteğe bağlı)" onChange={e => setForm({ ...form, proje: e.target.value })} aria-label="Proje" />
-          <select style={inp} value={form.neden} onChange={e => setForm({ ...form, neden: e.target.value })} aria-label="Neden"><option value="">Neden</option>{NEDENLER.map(n => <option key={n} value={n}>{n}</option>)}</select>
+          <select style={inp} value={form.neden} onChange={e => setForm({ ...form, neden: e.target.value })} aria-label="Neden"><option value="">Neden</option>{form.neden && !(NEDENLER as readonly string[]).includes(form.neden) && <option value={form.neden}>{form.neden}</option>}{NEDENLER.map(n => <option key={n} value={n}>{n}</option>)}</select>
           <input style={inp} type="date" value={form.kontrol} onChange={e => setForm({ ...form, kontrol: e.target.value })} aria-label="Kontrol tarihi" />
         </div>
         <div style={{ display: 'flex', gap: 6 }}><button type="button" style={btnP} onClick={saveEdit}><Check size={13} /> Kaydet</button><button type="button" style={btn} onClick={() => setEdit(null)}>İptal</button></div>
       </div>
     );
     const meta = [f.kim, f.proje, clientOf(f) && clientOf(f) !== f.kim ? clientOf(f) : '', f.neden].filter(Boolean).join(' · ');
+    const son = latestStatus(f);
+    const noting = noteFor === f.id, hist = histOpen.has(f.id);
     return (
       <div style={{ ...card, display: 'flex', gap: 9, alignItems: 'flex-start', borderLeft: `3px solid ${TONE_COLOR[c.tone]}` }}>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontWeight: 600, color: 'var(--text-primary)', overflowWrap: 'anywhere' }}>{f.baslik}</div>
-          <div style={lab}>{meta ? meta + ' · ' : ''}{w} gündür bekliyor{f.kontrol ? ` · kontrol ${dayLabel(f.kontrol)}${c.tone === 'gecikti' ? ` (${c.late} gün gecikti)` : ''}` : c.tone === 'gecikti' ? ' · yanıt yok' : ''}</div>
+          {son && <div style={{ marginTop: 2, color: 'var(--text-primary)', overflowWrap: 'anywhere' }}>↳ {son.text}<span style={lab}> · {whenLabel(son.t)}</span></div>}
+          <div style={lab}>{meta ? meta + ' · ' : ''}{w} gündür takipte{f.kontrol ? ` · kontrol ${dayLabel(f.kontrol)}${c.tone === 'gecikti' ? ` (${c.late} gün gecikti)` : ''}` : c.tone === 'gecikti' ? ' · uzun süredir hareket yok' : ''}</div>
           <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', marginTop: 6 }}>
-            <button type="button" style={btnP} onClick={() => p.onChange(closeFollowup(p.items, f.id, 'geldi', today))} title="Beklenen geldi: kapat"><Check size={13} /> Geldi</button>
+            <button type="button" style={btnP} onClick={() => { setNoteFor(noting ? null : f.id); setNoteText(''); setNoteDate(''); }} title="İşin son durumunu yaz (geçmişe eklenir)"><Plus size={13} /> Durum ekle</button>
+            <button type="button" style={btn} onClick={() => p.onChange(closeFollowup(p.items, f.id, 'geldi', today))} title="İş bitti: kapat"><Check size={13} /> Bitti</button>
             <select style={{ ...btn, paddingRight: 4 }} value="" aria-label="Ertele" onChange={e => { const n = Number(e.target.value); if (n) p.onChange(postpone(p.items, f.id, n, today)); }}>
               <option value="">Ertele…</option><option value="1">Yarın</option><option value="3">3 gün</option><option value="7">1 hafta</option><option value="14">2 hafta</option>
             </select>
+            {f.log.length > 0 && <button type="button" style={btn} onClick={() => toggleHist(f.id)} aria-expanded={hist}>Geçmiş ({f.log.length})</button>}
             <button type="button" style={btn} onClick={() => startEdit(f)} aria-label="Düzenle"><Pencil size={12} /></button>
             <button type="button" style={btn} onClick={() => p.onChange(closeFollowup(p.items, f.id, 'vazgecildi', today))} title="Vazgeçildi: listeden kalkar" aria-label="Vazgeç"><X size={12} /> Vazgeç</button>
           </div>
+          {noting && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 8 }}>
+              <input autoFocus style={inp} value={noteText} onChange={e => setNoteText(e.target.value)} placeholder="Ne oldu? Örn: Yetki geldi, incelemeye başladım" aria-label="Durum notu"
+                onKeyDown={e => { if (e.key === 'Enter') saveNote(); else if (e.key === 'Escape') { e.stopPropagation(); setNoteFor(null); } }} />
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+                <label style={{ ...lab, display: 'flex', alignItems: 'center', gap: 6 }}>Yeni kontrol tarihi <input type="date" style={inp} value={noteDate} onChange={e => setNoteDate(e.target.value)} aria-label="Yeni kontrol tarihi" /></label>
+                <button type="button" style={btnP} onClick={saveNote} disabled={!noteText.trim()}><Check size={13} /> Kaydet</button>
+                <button type="button" style={btn} onClick={() => setNoteFor(null)}>İptal</button>
+              </div>
+            </div>
+          )}
+          {hist && <LogList log={f.log} />}
         </div>
       </div>
     );
@@ -132,7 +160,7 @@ export default function FollowupsPanel(p: Props) {
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
         <div style={{ display: 'flex', gap: 6 }}>
-          <input style={{ ...inp, flex: 1 }} value={text} onChange={e => setText(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') add(); }} placeholder="Ne bekliyorsun? Örn: Ahmet'ten teklif onayı, perşembe" aria-label="Yeni takip" />
+          <input style={{ ...inp, flex: 1 }} value={text} onChange={e => setText(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') add(); }} placeholder="Takip konusu. Örn: Ahmet'ten Api yetki dönüşü, perşembe" aria-label="Yeni takip" />
           <button type="button" style={btnP} onClick={add} disabled={!pq.baslik.trim()} aria-label="Ekle"><Plus size={14} /> Ekle</button>
         </div>
         {text.trim() && <div style={lab}>Anlaşılan: <b>{pq.baslik}</b>{pq.kim ? ` · kimden: ${pq.kim}` : ''}{(extra.kontrol || pq.kontrol) ? ` · kontrol: ${dayLabel(extra.kontrol || pq.kontrol)}` : ' · kontrol tarihi yok'}</div>}
@@ -155,7 +183,7 @@ export default function FollowupsPanel(p: Props) {
       </div>
       {showWeekly && <WeeklyModal w={weekly} open={open} today={today} onClose={() => setShowWeekly(false)} />}
 
-      {open.length === 0 && <div style={{ ...card, color: 'var(--text-muted)' }}>Takipte iş yok. Bir müşteriden dönüş ya da onay bekliyorsanız yukarıya yazın; sabah raporunda hatırlatılır.</div>}
+      {open.length === 0 && <div style={{ ...card, color: 'var(--text-muted)' }}>Takipte iş yok. Bir konuyu yukarıya yazın (örn. müşteriden yetki dönüşü); ilerledikçe “Durum ekle” ile not düşersiniz, geçmişi saklanır ve sabah raporunda son durumuyla hatırlatılır.</div>}
       {groups.map(g => (
         <div key={g.key} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
           <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: '.04em', textTransform: 'uppercase', color: mode === 'sure' ? TONE_COLOR[g.key as Tone] : 'var(--text-secondary)' }}>{g.title} · {g.rows.length}</div>
@@ -163,30 +191,17 @@ export default function FollowupsPanel(p: Props) {
         </div>
       ))}
 
-      {p.suggestions.length > 0 && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <button type="button" style={{ ...btn, justifyContent: 'space-between' }} onClick={() => setShowSug(v => !v)} aria-expanded={showSug}><span>Notlarda bulunanlar ({p.suggestions.length}): takibe alınsın mı?</span><span>{showSug ? '−' : '+'}</span></button>
-          {showSug && p.suggestions.map(s => (
-            <div key={s.key} style={card}>
-              <div style={{ fontWeight: 600, overflowWrap: 'anywhere' }}>{s.baslik}</div>
-              <div style={lab}>{[s.kim, s.proje].filter(Boolean).join(' · ')}{s.kim || s.proje ? ' · ' : ''}{s.path.replace(/\.md$/i, '')}</div>
-              <div style={{ display: 'flex', gap: 5, marginTop: 5, flexWrap: 'wrap' }}>
-                <button type="button" style={btnP} onClick={() => p.onAcceptSuggestion(s)}><Plus size={13} /> Takibe al</button>
-                <button type="button" style={btn} onClick={() => p.onDismissSuggestion(s)}>Yoksay</button>
-                <button type="button" style={btn} onClick={() => p.onOpenNote(s.path)}><FileText size={12} /> Notu aç</button>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-
       {closed.length > 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
           <button type="button" style={{ ...btn, justifyContent: 'space-between' }} onClick={() => setShowClosed(v => !v)} aria-expanded={showClosed}><span>Son 14 günde kapananlar ({closed.length})</span><span>{showClosed ? '−' : '+'}</span></button>
           {showClosed && closed.map(f => (
-            <div key={f.id} style={{ ...card, display: 'flex', alignItems: 'center', gap: 8, opacity: 0.8 }}>
-              <div style={{ flex: 1, minWidth: 0 }}><div style={{ textDecoration: 'line-through', overflowWrap: 'anywhere' }}>{f.baslik}</div><div style={lab}>{f.durum === 'geldi' ? 'geldi' : 'vazgeçildi'} · {dayLabel(f.kapandi)}{f.kim ? ` · ${f.kim}` : ''}</div></div>
-              <button type="button" style={btn} onClick={() => p.onChange(patchFollowup(p.items, f.id, { durum: 'bekliyor', kapandi: undefined }))}><RotateCcw size={12} /> Geri aç</button>
+            <div key={f.id} style={{ ...card, opacity: 0.85 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <div style={{ flex: 1, minWidth: 0 }}><div style={{ textDecoration: 'line-through', overflowWrap: 'anywhere' }}>{f.baslik}</div><div style={lab}>{f.durum === 'geldi' ? 'bitti' : 'vazgeçildi'} · {dayLabel(f.kapandi)}{f.kim ? ` · ${f.kim}` : ''}</div></div>
+                {f.log.length > 0 && <button type="button" style={btn} onClick={() => toggleHist(f.id)} aria-expanded={histOpen.has(f.id)}>Geçmiş</button>}
+                <button type="button" style={btn} onClick={() => p.onChange(reopenFollowup(p.items, f.id))}><RotateCcw size={12} /> Geri aç</button>
+              </div>
+              {histOpen.has(f.id) && <LogList log={f.log} />}
             </div>
           ))}
         </div>
@@ -203,6 +218,17 @@ export default function FollowupsPanel(p: Props) {
           </>
         )}
       </div>
+    </div>
+  );
+}
+
+// Bir işin geçmişi: en yeni kayıt üstte; her kayıt tarih-saat ve metin olarak ayrı satır.
+function LogList({ log }: { log: LogEntry[] }) {
+  return (
+    <div style={{ marginTop: 8, borderLeft: border, paddingLeft: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
+      {[...log].reverse().map((e, i) => (
+        <div key={i}><div style={lab}>{whenLabel(e.t)}</div><div style={{ overflowWrap: 'anywhere' }}>{e.text}</div></div>
+      ))}
     </div>
   );
 }
@@ -236,7 +262,7 @@ function WeeklyModal({ w, open, today, onClose }: { w: ReturnType<typeof buildWe
           <button type="button" onClick={onClose} aria-label="Kapat" style={{ ...btn, padding: '6px 9px' }}><X size={16} /></button>
         </div>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 16 }}>
-          {tile(w.kapanan.length, 'kapandı (geldi)', 'var(--success-color)')}
+          {tile(w.kapanan.length, 'bitti', 'var(--success-color)')}
           {tile(w.vazgecilen, 'vazgeçildi', 'var(--text-muted)')}
           {tile(w.bekleyen, 'hâlâ bekliyor', 'var(--warning-color)')}
         </div>

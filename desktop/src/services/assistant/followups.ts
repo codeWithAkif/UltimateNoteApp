@@ -8,8 +8,12 @@ export type FollowStatus = 'bekliyor' | 'geldi' | 'vazgecildi';
 export interface Followup {
   id: string; baslik: string; kim?: string; proje?: string; neden?: string;
   basla: string; kontrol?: string; durum: FollowStatus; kapandi?: string; kaynak?: string;
+  /** İşin günlüğü (eskiden yeniye). Son kayıt işin "son durumu"dur. */
+  log: LogEntry[];
 }
-export const NEDENLER = ['müşteri dönüşü', 'onay', 'ödeme', 'teslimat', 'bilgi/dosya', 'başkasının işi', 'kendi bekleme noktam'] as const;
+/** Günlük kaydı: t = "YYYY-AA-GG SS:DD" (eski kayıtlarda yalnız tarih olabilir). */
+export interface LogEntry { t: string; text: string }
+export const NEDENLER = ['müşteri dönüşü', 'onay', 'yetki', 'teslimat', 'bilgi/dosya', 'başkasının işi', 'kendi bekleme noktam'] as const;
 
 const pad = (n: number) => String(n).padStart(2, '0');
 export const ymd = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -19,22 +23,33 @@ export const daysBetween = (a: string, b: string): number => { const x = parseYm
 export const fold = (s: string) => s.replace(/[İIı]/g, 'i').toLowerCase().replace(/ç/g, 'c').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ö/g, 'o').replace(/ü/g, 'u');
 const clean = (s: string) => s.replace(/[|\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
 export const newFollowId = () => `f${Date.now().toString(36).slice(-4)}${Math.random().toString(36).slice(2, 5)}`;
+export const stamp = (d: Date) => `${ymd(d)} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const shortDay = (s: string): string => { const d = parseYmd(s); return d ? d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' }) : s; };
+export const lastLog = (f: Followup): LogEntry | undefined => f.log[f.log.length - 1];
+/** İlk "Takibe alındı" kaydından başka bir şey yoksa gösterilecek "son durum" yoktur. */
+export const latestStatus = (f: Followup): LogEntry | undefined => { const l = lastLog(f); return l && !(f.log.length === 1 && l.text === 'Takibe alındı') ? l : undefined; };
+/** İşe en son dokunulan gün (son günlük kaydı, yoksa başlangıç): kontrol tarihi olmayan işlerin "yanıt yok" süresi buradan sayılır. */
+export const lastTouch = (f: Followup): string => { const l = lastLog(f); return l ? l.t.slice(0, 10) : f.basla; };
 
 const HEADER = `# Takip edilen işler
 
 Bu not Asistan > Takip sekmesi tarafından yönetilir. Her iş bir satırdır; elle düzenleyebilirsiniz.
+Bir işin altındaki girintili '  - YYYY-AA-GG SS:DD · not' satırları işin günlüğüdür (en sonuncusu son durumdur).
 Biçim: \`- Başlık | kim:… | proje:… | neden:… | basla:YYYY-AA-GG | kontrol:YYYY-AA-GG | durum:bekliyor|geldi|vazgecildi | id:…\`
 
 `;
 
+const LOG_RE = /^\s{2,}[-*]\s+(\d{4}-\d{2}-\d{2})(?:\s+(\d{2}:\d{2}))?\s+·\s+(.*)$/;
 export const parseFollowups = (content: string | undefined): Followup[] => {
   const out: Followup[] = [];
   for (const raw of (content || '').split('\n')) {
     const l = raw.replace(/\r$/, '');
+    const lm = LOG_RE.exec(l);
+    if (lm) { const last = out[out.length - 1]; if (last) last.log.push({ t: lm[2] ? `${lm[1]} ${lm[2]}` : lm[1], text: clean(lm[3]) }); continue; }
     if (!/^\s*-\s+\S/.test(l) || !l.includes('|') && !/durum:/.test(l)) continue;
     const parts = l.replace(/^\s*-\s+/, '').split('|').map(s => s.trim());
     const baslik = clean(parts[0] || ''); if (!baslik) continue;
-    const f: Followup = { id: '', baslik, basla: ymd(new Date()), durum: 'bekliyor' };
+    const f: Followup = { id: '', baslik, basla: ymd(new Date()), durum: 'bekliyor', log: [] };
     for (const p of parts.slice(1)) {
       const m = /^([a-z]+)\s*:\s*(.*)$/i.exec(p); if (!m) continue;
       const k = m[1].toLowerCase(), v = clean(m[2]);
@@ -50,16 +65,30 @@ export const parseFollowups = (content: string | undefined): Followup[] => {
 };
 
 const line = (f: Followup) => ['- ' + clean(f.baslik), f.kim && `kim:${clean(f.kim)}`, f.proje && `proje:${clean(f.proje)}`, f.neden && `neden:${clean(f.neden)}`, `basla:${f.basla}`, f.kontrol && `kontrol:${f.kontrol}`, `durum:${f.durum}`, f.kapandi && `kapandi:${f.kapandi}`, f.kaynak && `kaynak:${clean(f.kaynak)}`, `id:${f.id}`].filter(Boolean).join(' | ');
-export const serializeFollowups = (items: Followup[]): string => HEADER + items.map(line).join('\n') + (items.length ? '\n' : '');
+const logLines = (f: Followup): string => f.log.map(e => `\n  - ${e.t} · ${clean(e.text)}`).join('');
+export const serializeFollowups = (items: Followup[]): string => HEADER + items.map(f => line(f) + logLines(f)).join('\n') + (items.length ? '\n' : '');
 
 export const addFollowup = (items: Followup[], p: Partial<Followup> & { baslik: string }, now = new Date()): Followup[] => {
   const baslik = clean(p.baslik).slice(0, 140); if (!baslik) return items;
-  const f: Followup = { id: newFollowId(), baslik, basla: p.basla && parseYmd(p.basla) ? p.basla : ymd(now), durum: 'bekliyor', kim: p.kim?.trim() || undefined, proje: p.proje?.trim() || undefined, neden: p.neden?.trim() || undefined, kontrol: p.kontrol && parseYmd(p.kontrol) ? p.kontrol : undefined, kaynak: p.kaynak };
+  const f: Followup = { id: newFollowId(), baslik, basla: p.basla && parseYmd(p.basla) ? p.basla : ymd(now), durum: 'bekliyor', log: [{ t: stamp(now), text: 'Takibe alındı' }], kim: p.kim?.trim() || undefined, proje: p.proje?.trim() || undefined, neden: p.neden?.trim() || undefined, kontrol: p.kontrol && parseYmd(p.kontrol) ? p.kontrol : undefined, kaynak: p.kaynak };
   return [...items, f];
 };
 export const patchFollowup = (items: Followup[], id: string, patch: Partial<Followup>): Followup[] => items.map(f => (f.id === id ? { ...f, ...patch } : f));
-export const closeFollowup = (items: Followup[], id: string, durum: 'geldi' | 'vazgecildi', today: string): Followup[] => patchFollowup(items, id, { durum, kapandi: today });
-export const postpone = (items: Followup[], id: string, days: number, today: string): Followup[] => patchFollowup(items, id, { kontrol: addDays(today, days) });
+const withLog = (f: Followup, text: string, now: Date): LogEntry[] => [...f.log, { t: stamp(now), text }];
+export const closeFollowup = (items: Followup[], id: string, durum: 'geldi' | 'vazgecildi', today: string, now = new Date()): Followup[] =>
+  items.map(f => (f.id === id ? { ...f, durum, kapandi: today, log: withLog(f, durum === 'geldi' ? 'Bitti, kapatıldı' : 'Vazgeçildi', now) } : f));
+export const reopenFollowup = (items: Followup[], id: string, now = new Date()): Followup[] =>
+  items.map(f => (f.id === id ? { ...f, durum: 'bekliyor' as const, kapandi: undefined, log: withLog(f, 'Yeniden açıldı', now) } : f));
+/** İşe günlük notu ekler ("yetki geldi, incelemeye başladım"). Kontrol tarihi verilirse o da güncellenir ve nota işlenir. */
+export const addLog = (items: Followup[], id: string, text: string, now = new Date(), kontrol?: string): Followup[] => {
+  const t = clean(text).slice(0, 400); if (!t) return items;
+  const k = kontrol && parseYmd(kontrol) ? kontrol : undefined;
+  return items.map(f => (f.id === id ? { ...f, kontrol: k ?? f.kontrol, log: withLog(f, k ? `${t} (kontrol: ${shortDay(k)})` : t, now) } : f));
+};
+export const postpone = (items: Followup[], id: string, days: number, today: string, now = new Date()): Followup[] => {
+  const k = addDays(today, days);
+  return items.map(f => (f.id === id ? { ...f, kontrol: k, log: withLog(f, `Kontrol tarihi ${shortDay(k)} olarak ertelendi`, now) } : f));
+};
 export const isOpen = (f: Followup) => f.durum === 'bekliyor';
 export const daysWaiting = (f: Followup, today: string) => Math.max(0, daysBetween(f.basla, today));
 
@@ -73,11 +102,11 @@ export const classify = (f: Followup, today: string): { tone: Tone; late: number
     if (d <= 3) return { tone: 'yakinda', late: 0 };
     return { tone: 'bekliyor', late: 0 };
   }
-  const w = daysWaiting(f, today);
+  const w = daysBetween(lastTouch(f), today);
   return w >= 7 ? { tone: 'gecikti', late: w } : { tone: 'bekliyor', late: 0 };
 };
 
-export interface ReportRow { id: string; baslik: string; alt: string; tone: Tone }
+export interface ReportRow { id: string; baslik: string; alt: string; tone: Tone; son?: string }
 export interface ReportSection { key: Tone | 'haftalik'; baslik: string; rows: ReportRow[] }
 export interface Report { ymd: string; open: number; counts: { bugun: number; gecikti: number; yakinda: number }; sections: ReportSection[]; haftalik?: Weekly; title: string; body: string; empty: boolean }
 export interface Weekly { kapanan: Followup[]; vazgecilen: number; bekleyen: number; enUzun: { f: Followup; gun: number }[] }
@@ -86,7 +115,8 @@ const who = (f: Followup) => [f.kim, f.proje && `(${f.proje})`].filter(Boolean).
 const rowOf = (f: Followup, today: string): ReportRow => {
   const c = classify(f, today), w = daysWaiting(f, today);
   const alt = c.tone === 'gecikti' ? (f.kontrol ? `${c.late} gün gecikti · ${w} gündür bekliyor` : `${w} gündür yanıt yok`) : c.tone === 'bugun' ? `bugün kontrol · ${w} gündür bekliyor` : c.tone === 'yakinda' ? `${daysBetween(today, f.kontrol || today)} gün sonra kontrol` : `${w} gündür bekliyor`;
-  return { id: f.id, baslik: [who(f), f.baslik].filter(Boolean).join(' · '), alt, tone: c.tone };
+  const son = latestStatus(f)?.text;
+  return { id: f.id, baslik: [who(f), f.baslik].filter(Boolean).join(' · '), alt: son ? `${son.slice(0, 70)}${son.length > 70 ? '…' : ''} · ${alt}` : alt, tone: c.tone, son };
 };
 
 export const buildWeekly = (items: Followup[], now: Date): Weekly => {
@@ -118,50 +148,6 @@ export const buildReport = (items: Followup[], now: Date, opts: { onlyDue?: bool
   const title = `Takip: ${open.length} iş bekliyor${due ? ` · ${due} ilgilenmeli` : ''}`;
   const body = [parts || (rest ? `${rest} iş sessizce bekliyor` : ''), first ? `${who(first) ? who(first) + ': ' : ''}${first.baslik}` : '', rest && parts ? `+${rest} diğer` : ''].filter(Boolean).join(' · ').slice(0, 160);
   return { ymd: today, open: open.length, counts, sections, haftalik: weekly, title, body, empty };
-};
-
-// ---------------------------------------------------------------- notlardan öneri
-export interface Suggestion { key: string; baslik: string; kim?: string; proje?: string; path: string; satir: string }
-const PATTERNS: RegExp[] = [
-  /\b(donus|cevap|yanit|onay|teyit|haber|imza|odeme|erisim|yetki|dosya|veri)\w*\b[^.]{0,45}\b(bekl\w+|gelecek|gelmedi|gelmeli)/,
-  /\b(bekliyorum|bekliyoruz|bekleniyor|bekletiyor|beklemedeyiz|beklemedeyim)\b/,
-  /\b\w+(den|dan|ten|tan)\b[^.]{0,40}\bbekl\w+/,
-];
-const SKIP_DIR = /^(Sistem|Hatırlatmalar|Kütüphane|Ekler|\.)/;
-const tokens = (s: string) => new Set(fold(s).replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 2));
-const similar = (a: string, b: string) => { const A = tokens(a), B = tokens(b); if (!A.size || !B.size) return false; let n = 0; A.forEach(w => { if (B.has(w)) n++; }); return n / Math.min(A.size, B.size) >= 0.6; };
-const titleOf = (raw: string): string => raw.replace(/^\s*(?:[-*+]|\d+[.)])\s+(?:\[[^\]]\]\s*)?/, '').replace(/\[[^\]]*\]/g, ' ').replace(/#[\wçğıöşüÇĞİÖŞÜ-]+/g, ' ').replace(/[*_=`>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 100);
-const projectOf = (path: string): string | undefined => {
-  const seg = path.split('/'), i = seg.findIndex(s => s.toLowerCase() === 'projeler');
-  if (i < 0 || i >= seg.length - 1) return undefined;
-  return seg.length - 1 === i + 1 ? seg[i + 1].replace(/\.md$/i, '') : seg[i + 1];
-};
-export const suggestionKey = (path: string, title: string) => `${path}|${fold(title).slice(0, 60)}`;
-
-/** Notlardaki "dönüş bekleniyor / onay bekliyorum / X'ten cevap bekle…" cümlelerini ve `[~]` (beklemede) görevleri takip önerisi olarak çıkarır. */
-export const suggestFromNotes = (files: Record<string, string>, items: Followup[], dismissed: Set<string>, max = 10): Suggestion[] => {
-  const out: Suggestion[] = [], seen = new Set<string>(), openTitles = items.map(f => f.baslik);
-  const paths = Object.keys(files).filter(p => /\.md$/i.test(p) && !SKIP_DIR.test(p) && !p.split('/').some(s => s.startsWith('.')));
-  const dateOf = (p: string) => (/Günlükler\/(\d{4}-\d{2}-\d{2})/.exec(p) || [])[1] || '';
-  paths.sort((a, b) => dateOf(b).localeCompare(dateOf(a)) || a.localeCompare(b));
-  for (const path of paths) {
-    let fence = false;
-    for (const raw of (files[path] || '').split('\n')) {
-      if (/^\s*```/.test(raw)) { fence = !fence; continue; }
-      if (fence || /^\s*#{1,6}\s/.test(raw) || raw.length < 12 || raw.length > 260) continue;
-      const f = fold(raw), explicit = /^\s*[-*+]\s+\[[~bp]\]\s+\S/i.test(raw);
-      if (!explicit && !PATTERNS.some(r => r.test(f))) continue;
-      if (/^\s*[-*+]\s+\[[xX]\]/.test(raw)) continue; // bitmiş görev
-      const baslik = titleOf(raw); if (baslik.length < 8) continue;
-      const key = suggestionKey(path, baslik);
-      if (seen.has(key) || dismissed.has(key) || openTitles.some(t => similar(t, baslik))) continue;
-      seen.add(key);
-      const km = /([A-ZÇĞİÖŞÜ][\wçğıöşüÇĞİÖŞÜ]{1,20})['’]?(?:den|dan|ten|tan)\b/.exec(raw);
-      out.push({ key, baslik, kim: km?.[1], proje: projectOf(path), path, satir: raw.trim().slice(0, 140) });
-      if (out.length >= max) return out;
-    }
-  }
-  return out;
 };
 
 // ---------------------------------------------------------------- hızlı ekleme çözümleyici

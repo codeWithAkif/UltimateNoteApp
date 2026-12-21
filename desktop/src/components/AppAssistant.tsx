@@ -2,7 +2,7 @@ import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } fr
 import { isProjectNote } from '../quickSlots';
 import FollowupsPanel, { type FollowSettings } from './FollowupsPanel';
 import FollowupQuickAdd from './FollowupQuickAdd';
-import { FOLLOW_PATH, parseFollowups, serializeFollowups, addFollowup, buildReport, suggestFromNotes, clientMap as followClientMap, isOpen, classify, ymd as fYmd, type Followup, type Report, type Suggestion } from '../services/assistant/followups';
+import { FOLLOW_PATH, parseFollowups, serializeFollowups, addFollowup, buildReport, clientMap as followClientMap, isOpen, classify, ymd as fYmd, type Followup, type Report } from '../services/assistant/followups';
 import { Hand, Orbit, Settings2, Sparkles, X, Send, Check, Mic, Navigation, FileText, Bell, Repeat, MousePointerClick, RefreshCw, Undo2, Trash2, Square } from 'lucide-react';
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
@@ -77,7 +77,6 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
   const [quickPreset, setQuickPreset] = useState<{ baslik?: string; proje?: string } | null>(null);
   const [report, setReport] = useState<Report | null>(null);
   const [followSet, setFollowSetS] = useState<FollowSettings>(() => { try { const v = JSON.parse(localStorage.getItem('followup_settings_v1') || '{}'); return { time: /^\d{2}:\d{2}$/.test(v.time) ? v.time : '08:30', onlyDue: !!v.onlyDue }; } catch { return { time: '08:30', onlyDue: false }; } });
-  const [dismissedSug, setDismissedSug] = useState<Set<string>>(() => { try { return new Set<string>(JSON.parse(localStorage.getItem('followup_dismissed_v1') || '[]')); } catch { return new Set<string>(); } });
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [input, setInput] = useState('');
   const [listening, setListening] = useState(false);
@@ -190,8 +189,6 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
   const followOpen = useMemo(() => followItems.filter(isOpen).length, [followItems]);
   const followProjects = useMemo(() => (view === 'takip' || quickOpen ? Object.entries(fileContents).filter(([p, c]) => /\.md$/i.test(p) && isProjectNote(p, c)).map(([p]) => (p.split('/').pop() || p).replace(/\.md$/i, '')).sort((a, b) => a.localeCompare(b, 'tr')) : []), [view, quickOpen, fileContents]);
   const followClients = useMemo(() => (view === 'takip' ? followClientMap(Object.keys(fileContents)) : new Map<string, string>()), [view, fileContents]);
-  const followSuggestions: Suggestion[] = useMemo(() => (open && view === 'takip' ? suggestFromNotes(fileContents, followItems, dismissedSug) : []), [open, view, fileContents, followItems, dismissedSug]);
-  const dismissSuggestion = (s: Suggestion) => setDismissedSug(prev => { const n = new Set(prev); n.add(s.key); try { localStorage.setItem('followup_dismissed_v1', JSON.stringify([...n].slice(-500))); } catch { /* yoksay */ } return n; });
   const showTakip = () => { setOpenP(true); setView('takip'); };
   // Sabah raporu: ayarlı saatten sonra, o gün henüz verilmediyse (program kapalıydıysa açılışta hemen) rapor kartı + bildirim. Aynı gün ikinci kez verilmez.
   const runReport = (force: boolean) => {
@@ -1258,9 +1255,8 @@ export default function AppAssistant({ ready, tab, onNavigate, activeNotePath, f
 
           {view === 'takip' ? (
             <FollowupsPanel items={followItems} projects={followProjects} clients={followClients} report={report} onCloseReport={() => setReport(null)} onShowReport={() => runReport(true)}
-              settings={followSet} onSettings={setFollowSet} suggestions={followSuggestions} onDismissSuggestion={dismissSuggestion}
-              onAcceptSuggestion={(s) => { void saveFollow(addFollowup(followRef.current, { baslik: s.baslik, kim: s.kim, proje: s.proje, kaynak: s.path })); dismissSuggestion(s); }}
-              onChange={(n) => void saveFollow(n)} onOpenNote={(p) => { void openNote(p); }} preset={quickPreset} />
+              settings={followSet} onSettings={setFollowSet}
+              onChange={(n) => void saveFollow(n)} preset={quickPreset} />
           ) : view === 'kurallar' ? (
             <div style={{ flex: 1, overflowY: 'auto', padding: '12px 14px' }}>
               {formErr && <div style={{ fontSize: '12px', color: 'var(--danger-color)', marginBottom: '8px', overflowWrap: 'anywhere' }}>{formErr}</div>}
