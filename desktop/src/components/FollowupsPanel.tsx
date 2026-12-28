@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import FollowupHistoryModal from './FollowupHistoryModal';
-import { Check, Plus, X, Pencil, Bell, RotateCcw } from 'lucide-react';
+import { Check, Plus, X, Pencil, Bell, RotateCcw, ChevronDown, ChevronRight } from 'lucide-react';
 import {
   type Followup, type Report, NEDENLER, ymd, addDays, isOpen, classify, daysWaiting, addFollowup, patchFollowup, closeFollowup, reopenFollowup, addLog, latestStatus, postpone, parseQuick, buildWeekly, fold, type Tone,
 } from '../services/assistant/followups';
@@ -57,6 +57,14 @@ export default function FollowupsPanel(p: Props) {
   const pq = useMemo(() => parseQuick(text), [text]);
   const clientOf = (f: Followup) => (f.proje && p.clients.get(fold(f.proje))) || '';
   const weekly = useMemo(() => buildWeekly(p.items, new Date()), [p.items]);
+
+  // Kapatılan kategoriler (akordiyon). Görünüme göre ayrı tutulur ve hatırlanır: her açılışta yeniden kapatmak gerekmesin.
+  const [collapsed, setCollapsed] = useState<Set<string>>(() => { try { return new Set<string>(JSON.parse(localStorage.getItem('followup_collapsed_v1') || '[]')); } catch { return new Set(); } });
+  const toggleGroup = (id: string) => setCollapsed(prev => {
+    const n = new Set(prev); if (n.has(id)) n.delete(id); else n.add(id);
+    try { localStorage.setItem('followup_collapsed_v1', JSON.stringify([...n])); } catch { /* yoksay */ }
+    return n;
+  });
 
   const sortRows = (rows: Followup[]) => [...rows].sort((a, b) => { const ca = classify(a, today), cb = classify(b, today); return TONE_ORDER[ca.tone] - TONE_ORDER[cb.tone] || cb.late - ca.late || daysWaiting(b, today) - daysWaiting(a, today); });
   const groups: { key: string; title: string; rows: Followup[] }[] = useMemo(() => {
@@ -185,12 +193,29 @@ export default function FollowupsPanel(p: Props) {
       {showWeekly && <WeeklyModal w={weekly} open={open} today={today} onClose={() => setShowWeekly(false)} />}
 
       {open.length === 0 && <div style={{ ...card, color: 'var(--text-muted)' }}>Takipte iş yok. Bir konuyu yukarıya yazın (örn. müşteriden yetki dönüşü); ilerledikçe “Durum ekle” ile not düşersiniz, geçmişi saklanır ve sabah raporunda son durumuyla hatırlatılır.</div>}
-      {groups.map(g => (
-        <div key={g.key} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: '.04em', textTransform: 'uppercase', color: mode === 'sure' ? TONE_COLOR[g.key as Tone] : 'var(--text-secondary)' }}>{g.title} · {g.rows.length}</div>
-          {g.rows.map(f => <React.Fragment key={f.id}>{renderRow(f)}</React.Fragment>)}
-        </div>
-      ))}
+      {/* Ayraç: üstteki görünüm düğmeleri ile listeyi birbirinden ayırır */}
+      {groups.length > 0 && <div style={{ borderTop: border, marginTop: 6 }} />}
+      {groups.map(g => {
+        const id = `${mode}:${g.key}`, shut = collapsed.has(id);
+        // Kapalı kategoride ivedi iş gözden kaçmasın: geciken ya da bugünkü iş varsa başlıkta renkli nokta durur.
+        const urgent = g.rows.some(f => classify(f, today).tone === 'gecikti') ? TONE_COLOR.gecikti : g.rows.some(f => classify(f, today).tone === 'bugun') ? TONE_COLOR.bugun : '';
+        return (
+          <div key={g.key} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <button type="button" onClick={() => toggleGroup(id)} aria-expanded={!shut}
+              style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', textAlign: 'left', background: 'transparent', border: 'none', borderBottom: border, padding: '8px 2px', cursor: 'pointer', fontFamily: 'inherit', fontSize: 12, fontWeight: 700, letterSpacing: '.04em', textTransform: 'uppercase', color: mode === 'sure' ? TONE_COLOR[g.key as Tone] : 'var(--text-secondary)' }}>
+              {shut ? <ChevronRight size={15} /> : <ChevronDown size={15} />}
+              <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>{g.title} · {g.rows.length}</span>
+              {shut && urgent && <span aria-label="İvedi iş var" style={{ width: 8, height: 8, borderRadius: '50%', background: urgent, flex: 'none' }} />}
+            </button>
+            {!shut && (
+              // İçteki kartlar girintili ve gölgeli: kategorinin altında, bir adım önde dururlar.
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginLeft: 7, paddingLeft: 12, borderLeft: '2px solid var(--border-color)', marginBottom: 4 }}>
+                {g.rows.map(f => <div key={f.id} style={{ borderRadius: 10, boxShadow: '0 4px 14px rgba(var(--sh-rgb), 0.28)' }}>{renderRow(f)}</div>)}
+              </div>
+            )}
+          </div>
+        );
+      })}
 
       {closed.length > 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
